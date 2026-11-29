@@ -1,31 +1,40 @@
 import { useMemo, useState } from 'react'
 import { useData } from '../DataContext'
-import { kcalFor } from '../lib/calc'
-import { fmt, num, uid } from '../lib/format'
-import { MEALS, type Food } from '../types'
+import { entryValues, itemFromFood } from '../lib/calc'
+import { fmt, num } from '../lib/format'
+import { norm } from '../lib/voice'
+import type { Food, MealTemplate } from '../types'
 
-function defaultMeal(): string {
-  const h = new Date().getHours()
-  if (h < 11) return 'Frühstück'
-  if (h < 15) return 'Mittag'
-  if (h >= 17 && h < 22) return 'Abend'
-  return 'Snacks'
+export function searchFoods(foods: Food[], q: string, limit = 12): Food[] {
+  const words = norm(q).split(/\s+/).filter(Boolean)
+  if (!words.length) return []
+  return foods
+    .filter((f) => {
+      const n = norm(f.name + ' ' + f.category)
+      return words.every((w) => n.includes(w))
+    })
+    .sort((a, b) => {
+      const as = norm(a.name).startsWith(words[0]) ? 0 : 1
+      const bs = norm(b.name).startsWith(words[0]) ? 0 : 1
+      return as - bs || a.name.length - b.name.length
+    })
+    .slice(0, limit)
 }
 
-function norm(s: string) {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-}
-
-export default function FoodPicker({ date }: { date: string }) {
+export default function FoodPicker({ date, meal }: { date: string; meal: string }) {
   const d = useData()
   const [q, setQ] = useState('')
   const [sel, setSel] = useState<Food | null>(null)
   const [amount, setAmount] = useState('')
-  const [meal, setMeal] = useState(defaultMeal())
   const [free, setFree] = useState(false)
   const [freeKcal, setFreeKcal] = useState('')
+  const [tab, setTab] = useState<'fav' | 'vorlagen' | 'zuletzt'>('fav')
+  const favIds = d.settingsData.favorites ?? []
+  const templates = d.settingsData.templates ?? []
 
-  // zuletzt benutzte Lebensmittel (für schnelle Auswahl)
+  const favorites = useMemo(() => d.foods.filter((f) => favIds.includes(f.id)).sort((a, b) => a.name.localeCompare(b.name)), [d.foods, favIds])
+
+  // zuletzt benutzte Lebensmittel
   const recent = useMemo(() => {
     const seen = new Set<string>()
     const out: Food[] = []
@@ -37,26 +46,12 @@ export default function FoodPicker({ date }: { date: string }) {
         seen.add(f.id)
         out.push(f)
       }
-      if (out.length >= 8) break
+      if (out.length >= 10) break
     }
     return out
   }, [d.food_entries, d.foods])
 
-  const results = useMemo(() => {
-    const words = norm(q).split(/\s+/).filter(Boolean)
-    if (!words.length) return []
-    return d.foods
-      .filter((f) => {
-        const n = norm(f.name + ' ' + f.category)
-        return words.every((w) => n.includes(w))
-      })
-      .sort((a, b) => {
-        const as = norm(a.name).startsWith(words[0]) ? 0 : 1
-        const bs = norm(b.name).startsWith(words[0]) ? 0 : 1
-        return as - bs || a.name.localeCompare(b.name)
-      })
-      .slice(0, 12)
-  }, [q, d.foods])
+  const results = useMemo(() => searchFoods(d.foods, q), [q, d.foods])
 
   function choose(f: Food) {
     setSel(f)
@@ -73,25 +68,28 @@ export default function FoodPicker({ date }: { date: string }) {
     setFreeKcal('')
   }
 
-  function add() {
-    const created_at = new Date().toISOString()
+  async function add() {
     if (sel) {
       const a = num(amount) ?? 0
       if (a <= 0) return
-      d.save('food_entries', [
-        { id: uid(), date, food_id: sel.id, name: sel.name, unit: sel.unit, amount: a, kcal: Math.round(kcalFor(sel.unit, sel.kcal, a)), meal, created_at },
-      ])
+      await d.addItems(date, meal, [itemFromFood(sel, a)])
     } else if (free) {
       const k = num(freeKcal)
       if (!q.trim() || k === null) return
-      d.save('food_entries', [{ id: uid(), date, food_id: null, name: q.trim(), unit: 'frei', amount: 1, kcal: Math.round(k), meal, created_at }])
+      await d.addItems(date, meal, [{ food_id: null, name: q.trim(), unit: 'frei', amount: 1, kcal: Math.round(k) }])
     }
-    d.showToast('Eingetragen ✓')
+    d.showToast(`Eingetragen in ${meal} ✓`)
     reset()
   }
 
+  async function useTemplate(t: MealTemplate) {
+    await d.addItems(date, meal, t.items)
+    d.showToast(`„${t.name}“ in ${meal} eingetragen ✓`)
+  }
+
   const a = num(amount) ?? 0
-  const preview = sel ? Math.round(kcalFor(sel.unit, sel.kcal, a)) : null
+  const preview = sel ? entryValues(sel, a) : null
+  const isFav = sel ? favIds.includes(sel.id) : false
 
   return (
     <div className="picker">
@@ -106,21 +104,62 @@ export default function FoodPicker({ date }: { date: string }) {
               setFree(false)
             }}
           />
-          {!q && recent.length > 0 && (
-            <div className="chips">
-              {recent.map((f) => (
-                <button key={f.id} className="chip" onClick={() => choose(f)}>
-                  {f.name}
+          {!q && (
+            <>
+              <div className="subtabs">
+                <button className={tab === 'fav' ? 'on' : ''} onClick={() => setTab('fav')}>
+                  ⭐ Favoriten
                 </button>
-              ))}
-            </div>
+                <button className={tab === 'vorlagen' ? 'on' : ''} onClick={() => setTab('vorlagen')}>
+                  📋 Vorlagen
+                </button>
+                <button className={tab === 'zuletzt' ? 'on' : ''} onClick={() => setTab('zuletzt')}>
+                  🕘 Zuletzt
+                </button>
+              </div>
+              <div className="chips">
+                {tab === 'fav' &&
+                  (favorites.length ? (
+                    favorites.map((f) => (
+                      <button key={f.id} className="chip" onClick={() => choose(f)}>
+                        {f.name}
+                      </button>
+                    ))
+                  ) : (
+                    <span className="muted small">Noch keine Favoriten. Wähle ein Lebensmittel und tippe auf ☆.</span>
+                  ))}
+                {tab === 'vorlagen' &&
+                  (templates.length ? (
+                    templates.map((t) => (
+                      <button key={t.id} className="chip" onClick={() => useTemplate(t)}>
+                        {t.name} · {fmt(t.items.reduce((s, i) => s + i.kcal, 0))} kcal
+                      </button>
+                    ))
+                  ) : (
+                    <span className="muted small">Noch keine Vorlagen. Über „⋯“ bei einer Mahlzeit kannst du sie als Vorlage speichern.</span>
+                  ))}
+                {tab === 'zuletzt' &&
+                  (recent.length ? (
+                    recent.map((f) => (
+                      <button key={f.id} className="chip" onClick={() => choose(f)}>
+                        {f.name}
+                      </button>
+                    ))
+                  ) : (
+                    <span className="muted small">Noch nichts eingetragen.</span>
+                  ))}
+              </div>
+            </>
           )}
           {q && !free && (
             <div className="results">
               {results.map((f) => (
                 <button key={f.id} className="result" onClick={() => choose(f)}>
-                  <span className="entry-name">{f.name}</span>
-                  <span className="muted small">
+                  <span className="entry-name">
+                    {favIds.includes(f.id) ? '⭐ ' : ''}
+                    {f.name}
+                  </span>
+                  <span className="muted small nowrap">
                     {fmt(f.kcal)} kcal / {f.unit === 'g' ? '100 g' : 'Stück'}
                   </span>
                 </button>
@@ -137,9 +176,16 @@ export default function FoodPicker({ date }: { date: string }) {
         <div className="picked stack">
           <div className="row-between">
             <b>{sel ? sel.name : q}</b>
-            <button className="icon-btn" onClick={reset} aria-label="Abbrechen">
-              ✕
-            </button>
+            <span>
+              {sel && (
+                <button className="icon-btn" onClick={() => d.toggleFavorite(sel.id)} aria-label="Favorit" title="Favorit">
+                  {isFav ? '⭐' : '☆'}
+                </button>
+              )}
+              <button className="icon-btn" onClick={reset} aria-label="Abbrechen">
+                ✕
+              </button>
+            </span>
           </div>
           {sel ? (
             <>
@@ -150,15 +196,14 @@ export default function FoodPicker({ date }: { date: string }) {
                 </label>
                 <input inputMode="decimal" className="w120" value={amount} onChange={(e) => setAmount(e.target.value)} autoFocus />
               </div>
-              {sel.unit === 'stk' && (
-                <div className="chips">
-                  {['0,5', '1', '2', '3'].map((v) => (
-                    <button key={v} className={'chip' + (amount === v ? ' on' : '')} onClick={() => setAmount(v)}>
-                      {v}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div className="chips">
+                {(sel.unit === 'stk' ? ['0,5', '1', '2', '3'] : ['50', '100', '150', '200', '250']).map((v) => (
+                  <button key={v} className={'chip' + (amount === v ? ' on' : '')} onClick={() => setAmount(v)}>
+                    {v}
+                    {sel.unit === 'g' ? ' g' : ''}
+                  </button>
+                ))}
+              </div>
             </>
           ) : (
             <div className="row">
@@ -166,15 +211,13 @@ export default function FoodPicker({ date }: { date: string }) {
               <input inputMode="numeric" className="w120" value={freeKcal} onChange={(e) => setFreeKcal(e.target.value)} autoFocus />
             </div>
           )}
-          <div className="chips">
-            {MEALS.map((m) => (
-              <button key={m} className={'chip' + (meal === m ? ' on' : '')} onClick={() => setMeal(m)}>
-                {m}
-              </button>
-            ))}
-          </div>
+          {preview && preview.protein != null && (
+            <p className="muted small center-text">
+              Eiweiß {fmt(preview.protein)} g · Kohlenhydrate {fmt(preview.carbs)} g · Fett {fmt(preview.fat)} g
+            </p>
+          )}
           <button className="btn primary" onClick={add}>
-            Hinzufügen{preview !== null ? ` (${fmt(preview)} kcal)` : ''}
+            Zu {meal} hinzufügen{preview ? ` (${fmt(preview.kcal)} kcal)` : ''}
           </button>
         </div>
       )}

@@ -22,9 +22,9 @@ export default function FoodDb() {
   const list = useMemo(() => {
     const words = norm(q).split(/\s+/).filter(Boolean)
     return d.foods
-      .filter((f) => (unit === 'alle' || f.unit === unit) && (!cat || f.category === cat) && words.every((w) => norm(f.name + ' ' + f.category).includes(w)))
+      .filter((f) => (unit === 'alle' || f.unit === unit) && (!cat || f.category === cat || (cat === '__fav' && (d.settingsData.favorites ?? []).includes(f.id))) && words.every((w) => norm(f.name + ' ' + f.category).includes(w)))
       .sort((a, b) => a.name.localeCompare(b.name))
-  }, [d.foods, q, unit, cat])
+  }, [d.foods, q, unit, cat, d.settingsData.favorites])
 
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
@@ -58,6 +58,7 @@ export default function FoodDb() {
         </div>
         <select value={cat} onChange={(e) => setCat(e.target.value)}>
           <option value="">Alle Kategorien</option>
+          <option value="__fav">⭐ Nur Favoriten</option>
           {cats.map((c) => (
             <option key={c}>{c}</option>
           ))}
@@ -66,6 +67,7 @@ export default function FoodDb() {
           {list.map((f) => (
             <button key={f.id} className="entry" onClick={() => setEdit(f)}>
               <span className="entry-name">
+                {(d.settingsData.favorites ?? []).includes(f.id) ? '⭐ ' : ''}
                 {f.name}
                 <span className="muted small block">{f.category}</span>
               </span>
@@ -81,7 +83,7 @@ export default function FoodDb() {
 
       <div className="card">
         <h3>📄 Excel</h3>
-        <p className="muted small">Format wie deine Essensdatenbank: Blatt „pro 100 g“ und Blatt „Stück“ mit den Spalten Kategorie, Produkt, Menge_Gramm, Kalorien_pro_Einheit.</p>
+        <p className="muted small">Format wie deine Essensdatenbank: Blatt „pro 100 g“ und Blatt „Stück“ mit den Spalten Kategorie, Produkt, Menge_Gramm, Kalorien_pro_Einheit und optional Eiweiss_g, Kohlenhydrate_g, Fett_g.</p>
         <div className="row gap">
           <button className="btn grow" onClick={() => exportFoods(d.foods)}>
             ⬇️ Exportieren
@@ -106,6 +108,11 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
   const [unit, setUnit] = useState<Unit>(food.unit)
   const [grams, setGrams] = useState(food.grams?.toString() ?? '')
   const [kcal, setKcal] = useState(food.kcal ? String(food.kcal).replace('.', ',') : '')
+  const str = (v: number | null | undefined) => (v == null ? '' : String(v).replace('.', ','))
+  const [protein, setProtein] = useState(str(food.protein))
+  const [carbs, setCarbs] = useState(str(food.carbs))
+  const [fat, setFat] = useState(str(food.fat))
+  const isFav = (d.settingsData.favorites ?? []).includes(food.id)
   const used = food.id ? d.food_entries.filter((e) => e.food_id === food.id).length : 0
 
   function submit() {
@@ -114,7 +121,9 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
       d.showToast('Bitte Name und Kalorien eintragen.')
       return
     }
-    d.save('foods', [{ id: food.id || uid(), name: name.trim(), category: category.trim(), unit, grams: unit === 'g' ? 100 : num(grams), kcal: k }])
+    d.save('foods', [
+      { ...food, id: food.id || uid(), name: name.trim(), category: category.trim(), unit, grams: unit === 'g' ? 100 : num(grams), kcal: k, protein: num(protein), carbs: num(carbs), fat: num(fat) },
+    ])
     onClose()
   }
 
@@ -146,9 +155,34 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
           <label className="grow">Kalorien {unit === 'g' ? 'pro 100 g' : 'pro Stück'}</label>
           <input inputMode="decimal" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
         </div>
+        {d.hasMacros && (
+          <>
+            <p className="muted small">Makros {unit === 'g' ? 'pro 100 g' : 'pro Stück'} (optional):</p>
+            <div className="grid3 inputs">
+              <label>
+                Eiweiß g
+                <input inputMode="decimal" value={protein} onChange={(e) => setProtein(e.target.value)} />
+              </label>
+              <label>
+                Kohlenh. g
+                <input inputMode="decimal" value={carbs} onChange={(e) => setCarbs(e.target.value)} />
+              </label>
+              <label>
+                Fett g
+                <input inputMode="decimal" value={fat} onChange={(e) => setFat(e.target.value)} />
+              </label>
+            </div>
+          </>
+        )}
+        {food.barcode && <p className="muted small">Barcode: {food.barcode}</p>}
         <button className="btn primary" onClick={submit}>
           Speichern
         </button>
+        {food.id && (
+          <button className="btn" onClick={() => d.toggleFavorite(food.id)}>
+            {isFav ? '⭐ Favorit (entfernen)' : '☆ Als Favorit markieren'}
+          </button>
+        )}
         {food.id && (
           <button
             className="btn danger"

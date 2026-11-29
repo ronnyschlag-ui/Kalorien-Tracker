@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import type { Backend, TableName } from './lib/backend'
-import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow } from './types'
+import { setLegacySchema, type Backend, type TableName } from './lib/backend'
+import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow, TemplateItem } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
 import seed from './data/seedFoods.json'
@@ -15,7 +15,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 2
+const SEED_VERSION = 3
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
@@ -28,8 +28,22 @@ interface DataApi extends Tables {
   saveSettings(patch: Partial<SettingsData>): Promise<void>
   setSteps(date: string, steps: number | null): Promise<void>
   loadSeedFoods(): Promise<number>
-  toast: string | null
-  showToast(msg: string): void
+  toast: Toast | null
+  showToast(msg: string, action?: ToastAction): void
+  /** false, wenn die Cloud-Datenbank noch keine Makro-Spalten hat (update-2.sql fehlt) */
+  hasMacros: boolean
+  addItems(date: string, meal: string, items: TemplateItem[]): Promise<void>
+  removeWithUndo(table: 'food_entries' | 'activities', ids: string[], label: string): Promise<void>
+  toggleFavorite(foodId: string): Promise<void>
+}
+
+export interface ToastAction {
+  label: string
+  fn: () => void
+}
+interface Toast {
+  msg: string
+  action?: ToastAction
 }
 
 const Ctx = createContext<DataApi | null>(null)
@@ -47,19 +61,24 @@ export function seedFoods(): Food[] {
 export function DataProvider({ backend, children }: { backend: Backend; children: ReactNode }) {
   const [t, setT] = useState<Tables>(EMPTY)
   const [loading, setLoading] = useState(true)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<Toast | null>(null)
+  const [hasMacros, setHasMacros] = useState(true)
   const toastTimer = useRef<number | undefined>(undefined)
 
-  const showToast = useCallback((msg: string) => {
-    setToast(msg)
+  const showToast = useCallback((msg: string, action?: ToastAction) => {
+    setToast({ msg, action })
     window.clearTimeout(toastTimer.current)
-    toastTimer.current = window.setTimeout(() => setToast(null), 3500)
+    toastTimer.current = window.setTimeout(() => setToast(null), action ? 6000 : 3500)
   }, [])
 
   const reload = useCallback(async () => {
     const names: TableName[] = ['foods', 'food_entries', 'activities', 'days', 'body_logs', 'settings']
     const res = await Promise.all(names.map((n) => backend.loadAll(n)))
     const next = Object.fromEntries(names.map((n, i) => [n, res[i]])) as unknown as Tables
+    // Alte Cloud-Datenbank ohne Makro-Spalten erkennen
+    const legacy = backend.kind === 'cloud' && next.foods.length > 0 && !('protein' in next.foods[0])
+    setLegacySchema(legacy)
+    setHasMacros(!legacy)
     // Beim allerersten Start die Lebensmittel-Datenbank aus der Excel-Vorlage laden
     if (next.foods.length === 0 && next.settings.length === 0) {
       const foods = seedFoods()
@@ -71,13 +90,33 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     } else if ((next.settings[0]?.data?.seed_version ?? 1) < SEED_VERSION) {
       // Neue Start-Lebensmittel ergänzen, ohne vorhandene zu verändern
       const have = new Set(next.foods.map((f) => `${f.unit}|${f.name.toLowerCase()}`))
-      const add = seedFoods().filter((f) => !have.has(`${f.unit}|${f.name.toLowerCase()}`))
+      const seeds = seedFoods()
+      const add = seeds.filter((f) => !have.has(`${f.unit}|${f.name.toLowerCase()}`))
+      // Makros bei vorhandenen Start-Lebensmitteln ergänzen (nur wenn noch leer, kcal bleiben wie sie sind)
+      if (!legacy) {
+        const seedByKey = new Map(seeds.map((f) => [`${f.unit}|${f.name.toLowerCase()}`, f]))
+        const fill = next.foods
+          .filter((f) => f.protein == null && seedByKey.has(`${f.unit}|${f.name.toLowerCase()}`))
+          .map((f) => {
+            const sd = seedByKey.get(`${f.unit}|${f.name.toLowerCase()}`)!
+            // Makros proportional anpassen, falls kcal geändert wurden
+            const k = sd.kcal ? f.kcal / sd.kcal : 1
+            const r = (v: number | null | undefined) => (v == null ? null : Math.round(v * k * 10) / 10)
+            return { ...f, protein: r(sd.protein), carbs: r(sd.carbs), fat: r(sd.fat) }
+          })
+        if (fill.length) {
+          await backend.upsert('foods', fill as never)
+          const byId = new Map(fill.map((f) => [f.id, f]))
+          next.foods = next.foods.map((f) => byId.get(f.id) ?? f)
+        }
+      }
       if (add.length) {
         await backend.upsert('foods', add as never)
         next.foods = [...next.foods, ...add]
       }
       const row = next.settings[0] ?? { id: uid(), data: DEFAULT_SETTINGS }
-      const s: SettingsRow = { ...row, data: { ...DEFAULT_SETTINGS, ...row.data, seed_version: SEED_VERSION } }
+      // Ohne Makro-Spalten nur Version 2 merken, damit die Makros nach dem Datenbank-Update nachgetragen werden
+      const s: SettingsRow = { ...row, data: { ...DEFAULT_SETTINGS, ...row.data, seed_version: legacy ? 2 : SEED_VERSION } }
       await backend.upsert('settings', [s] as never)
       next.settings = [s]
     }
@@ -151,6 +190,43 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     return add.length
   }, [t.foods, save])
 
+  const addItems = useCallback(
+    async (date: string, meal: string, items: TemplateItem[]) => {
+      const base = Date.now()
+      await save(
+        'food_entries',
+        items.map((it, i) => ({ ...it, id: uid(), date, meal, created_at: new Date(base + i).toISOString() })),
+      )
+    },
+    [save],
+  )
+
+  const removeWithUndo = useCallback(
+    async (table: 'food_entries' | 'activities', ids: string[], label: string) => {
+      const set = new Set(ids)
+      const backup = (t[table] as { id: string }[]).filter((r) => set.has(r.id))
+      await remove(table, ids)
+      showToast(label + ' gelöscht', {
+        label: 'Rückgängig',
+        fn: () => {
+          save(table, backup as never)
+          setToast(null)
+        },
+      })
+    },
+    [t, remove, save, showToast],
+  )
+
+  const toggleFavorite = useCallback(
+    async (foodId: string) => {
+      const fav = new Set(settingsData.favorites ?? [])
+      if (fav.has(foodId)) fav.delete(foodId)
+      else fav.add(foodId)
+      await saveSettings({ favorites: [...fav] })
+    },
+    [settingsData.favorites, saveSettings],
+  )
+
   const value: DataApi = {
     ...t,
     loading,
@@ -163,6 +239,10 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     loadSeedFoods,
     toast,
     showToast,
+    hasMacros,
+    addItems,
+    removeWithUndo,
+    toggleFavorite,
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

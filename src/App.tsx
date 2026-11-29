@@ -43,7 +43,7 @@ function Shell({ email }: { email: string | null }) {
   const [tab, setTab] = useState<Tab>('tracker')
   const [date, setDate] = useState(today())
   const [showSettings, setShowSettings] = useState(false)
-  const { loading, toast, backend } = useData()
+  const { loading, toast, backend, hasMacros } = useData()
 
   return (
     <div className="app">
@@ -55,6 +55,11 @@ function Shell({ email }: { email: string | null }) {
       </header>
       {backend.kind === 'local' && (
         <div className="banner">Lokaler Modus: Daten werden nur in diesem Browser gespeichert.</div>
+      )}
+      {!hasMacros && (
+        <div className="banner">
+          Für Eiweiß/Kohlenhydrate/Fett und den Barcode-Scanner braucht die Datenbank ein kleines Update (supabase/update-2.sql). Bis dahin funktioniert alles andere normal.
+        </div>
       )}
       <main className="page">
         {loading ? (
@@ -88,7 +93,16 @@ function Shell({ email }: { email: string | null }) {
         ))}
       </nav>
       {showSettings && <Settings email={email} onClose={() => setShowSettings(false)} />}
-      {toast && <div className="toast">{toast}</div>}
+      {toast && (
+        <div className="toast">
+          <span>{toast.msg}</span>
+          {toast.action && (
+            <button className="toast-action" onClick={toast.action.fn}>
+              {toast.action.label}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }

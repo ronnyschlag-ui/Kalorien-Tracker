@@ -9,6 +9,11 @@ export interface Food {
   /** Bei 'g' immer 100, bei 'stk' das Gewicht eines Stücks (optional) */
   grams: number | null
   kcal: number
+  /** Makros in Gramm, bezogen auf 100 g bzw. 1 Stück */
+  protein?: number | null
+  carbs?: number | null
+  fat?: number | null
+  barcode?: string | null
 }
 
 export interface FoodEntry {
@@ -21,6 +26,9 @@ export interface FoodEntry {
   amount: number
   kcal: number
   meal: string
+  protein?: number | null
+  carbs?: number | null
+  fat?: number | null
   created_at?: string
 }
 
@@ -59,6 +67,30 @@ export interface SettingsData {
   target_deficit: number
   /** Version der mitgelieferten Lebensmittel-Liste, die schon übernommen wurde */
   seed_version?: number
+  favorites?: string[]
+  templates?: MealTemplate[]
+  /** 'tag' = Tagesziel, 'woche' = Wochenbudget (Ziel × 7, Mo–So) */
+  budget_mode?: 'tag' | 'woche'
+  protein_target?: number | null
+  /** z. B. "19:00" – Hinweis, wenn bis dahin nichts eingetragen ist */
+  reminder_time?: string | null
+}
+
+export interface TemplateItem {
+  food_id: string | null
+  name: string
+  unit: Unit | 'frei'
+  amount: number
+  kcal: number
+  protein?: number | null
+  carbs?: number | null
+  fat?: number | null
+}
+
+export interface MealTemplate {
+  id: string
+  name: string
+  items: TemplateItem[]
 }
 
 export interface SettingsRow {
@@ -74,6 +106,11 @@ export const DEFAULT_SETTINGS: SettingsData = {
   bmr_manual: null,
   kcal_per_1000_steps: 40,
   target_deficit: 500,
+  favorites: [],
+  templates: [],
+  budget_mode: 'tag',
+  protein_target: null,
+  reminder_time: null,
 }
 
 export const MEALS = ['Frühstück', 'Mittag', 'Abend', 'Snacks'] as const
@@ -86,5 +123,7 @@ export const SPORT_TYPES = [
   'Krafttraining',
   'Schwimmen',
   'Fitnessstudio',
+  'Cross-Trainer',
+  'Yoga',
   'Sonstiges',
 ]

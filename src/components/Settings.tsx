@@ -10,9 +10,18 @@ export default function Settings({ email, onClose }: { email: string | null; onC
   const s = d.settingsData
   const [steps, setSteps] = useState(String(s.kcal_per_1000_steps))
   const [target, setTarget] = useState(String(s.target_deficit))
+  const [mode, setMode] = useState<'tag' | 'woche'>(s.budget_mode ?? 'tag')
+  const [protein, setProtein] = useState(s.protein_target?.toString() ?? '')
+  const [reminder, setReminder] = useState(s.reminder_time ?? '')
 
   function save() {
-    d.saveSettings({ kcal_per_1000_steps: num(steps) ?? 40, target_deficit: num(target) ?? 0 })
+    d.saveSettings({
+      kcal_per_1000_steps: num(steps) ?? 40,
+      target_deficit: num(target) ?? 0,
+      budget_mode: mode,
+      protein_target: num(protein),
+      reminder_time: reminder || null,
+    })
     d.showToast('Gespeichert ✓')
     onClose()
   }
@@ -20,7 +29,7 @@ export default function Settings({ email, onClose }: { email: string | null; onC
   function exportEverything() {
     const byDate = <T extends { date: string }>(a: T[]) => [...a].sort((x, y) => x.date.localeCompare(y.date))
     exportAll([
-      { name: 'Essen', rows: [['Datum', 'Mahlzeit', 'Lebensmittel', 'Menge', 'Einheit', 'kcal'], ...byDate(d.food_entries).map((e) => [e.date, e.meal, e.name, e.amount, e.unit, e.kcal])] },
+      { name: 'Essen', rows: [['Datum', 'Mahlzeit', 'Lebensmittel', 'Menge', 'Einheit', 'kcal', 'Eiweiss_g', 'Kohlenhydrate_g', 'Fett_g'], ...byDate(d.food_entries).map((e) => [e.date, e.meal, e.name, e.amount, e.unit, e.kcal, e.protein ?? null, e.carbs ?? null, e.fat ?? null])] },
       { name: 'Sport', rows: [['Datum', 'Art', 'Dauer_min', 'Schritte', 'kcal', 'Notiz'], ...byDate(d.activities).map((a) => [a.date, a.type, a.duration_min, a.steps, a.kcal, a.note])] },
       { name: 'Schritte', rows: [['Datum', 'Gesamtschritte'], ...byDate(d.days).map((x) => [x.date, x.steps])] },
       { name: 'Körper', rows: [['Datum', 'Gewicht_kg', 'Körperfett_%', 'Bauch_cm', 'Notiz'], ...byDate(d.body_logs).map((l) => [l.date, l.weight, l.body_fat, l.waist, l.note])] },
@@ -41,6 +50,27 @@ export default function Settings({ email, onClose }: { email: string | null; onC
         <p className="muted small">
           {fmt(num(target) ?? 0)} kcal Defizit pro Tag ≈ {fmt(((num(target) ?? 0) * 7) / 7000, 2)} kg Fett pro Woche.
         </p>
+        <div className="chips">
+          <button className={'chip' + (mode === 'tag' ? ' on' : '')} onClick={() => setMode('tag')}>
+            Tagesziel
+          </button>
+          <button className={'chip' + (mode === 'woche' ? ' on' : '')} onClick={() => setMode('woche')}>
+            Wochenbudget ({fmt((num(target) ?? 0) * 7)} kcal Mo–So)
+          </button>
+        </div>
+        <p className="muted small">Beim Wochenbudget kannst du einen Restaurantabend an anderen Tagen ausgleichen.</p>
+        <div className="row">
+          <label className="grow">Eiweiß-Ziel pro Tag (g, optional)</label>
+          <input inputMode="numeric" className="w120" value={protein} onChange={(e) => setProtein(e.target.value)} placeholder="z. B. 150" />
+        </div>
+        <div className="row">
+          <label className="grow">Erinnerung ab (Uhrzeit)</label>
+          <input type="time" className="w120" value={reminder} onChange={(e) => setReminder(e.target.value)} />
+        </div>
+        <p className="muted small">Ist bis zu dieser Uhrzeit nichts eingetragen, zeigt die App einen Hinweis. Für eine Erinnerung auf dem Handy, auch wenn die App zu ist:</p>
+        <button className="btn" onClick={() => downloadIcs(reminder || '19:00')}>
+          ⏰ Tägliche Erinnerung in den Kalender
+        </button>
         <button className="btn primary" onClick={save}>
           Speichern
         </button>
@@ -48,6 +78,7 @@ export default function Settings({ email, onClose }: { email: string | null; onC
         <button className="btn" onClick={exportEverything}>
           ⬇️ Alle Daten als Excel sichern
         </button>
+        <TemplatesList />
         <button
           className="btn"
           onClick={async () => {
@@ -71,4 +102,60 @@ export default function Settings({ email, onClose }: { email: string | null; onC
       </div>
     </Modal>
   )
+}
+
+function TemplatesList() {
+  const d = useData()
+  const t = d.settingsData.templates ?? []
+  if (!t.length) return null
+  return (
+    <div>
+      <h3>📋 Meine Vorlagen</h3>
+      {t.map((x) => (
+        <div key={x.id} className="entry">
+          <span className="entry-main">
+            <span className="entry-name">{x.name}</span>
+            <span className="muted small">{x.items.length} Teile</span>
+            <span className="entry-kcal">{fmt(x.items.reduce((s, i) => s + i.kcal, 0))}</span>
+          </span>
+          <button className="icon-btn del" onClick={() => d.saveSettings({ templates: t.filter((y) => y.id !== x.id) })} aria-label="Vorlage löschen">
+            🗑
+          </button>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/** Kalender-Datei mit täglicher Erinnerung (funktioniert ohne Server, auch wenn die App geschlossen ist) */
+function downloadIcs(time: string) {
+  const [h, m] = time.split(':')
+  const d = new Date()
+  const date = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`
+  const url = window.location.origin + window.location.pathname
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Kalorien-Tracker//DE',
+    'BEGIN:VEVENT',
+    `UID:kalorien-tracker-erinnerung@${window.location.host}`,
+    `DTSTAMP:${date}T000000`,
+    `DTSTART:${date}T${h}${m}00`,
+    'DURATION:PT5M',
+    'RRULE:FREQ=DAILY',
+    'SUMMARY:🔥 Kalorien eintragen',
+    `DESCRIPTION:${url}`,
+    `URL:${url}`,
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:Kalorien eintragen',
+    'TRIGGER:PT0M',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
+  a.download = 'Kalorien-Erinnerung.ics'
+  a.click()
 }

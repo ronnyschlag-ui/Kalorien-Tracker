@@ -14,9 +14,18 @@ export interface Backend {
 export const supabase: SupabaseClient | null =
   SUPABASE_URL && SUPABASE_ANON_KEY ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null
 
+/** Spalten, die erst mit supabase/update-2.sql dazukommen */
+const NEW_COLUMNS = ['protein', 'carbs', 'fat', 'barcode']
+let legacySchema = false
+/** Wird gesetzt, wenn die Cloud-Datenbank die Makro-Spalten noch nicht hat */
+export function setLegacySchema(v: boolean) {
+  legacySchema = v
+}
+
 function strip(row: Row): Row {
   // user_id setzt die Datenbank selbst (auth.uid())
   const { user_id: _u, ...rest } = row as Row & { user_id?: unknown }
+  if (legacySchema) for (const k of NEW_COLUMNS) delete (rest as Record<string, unknown>)[k]
   return rest as Row
 }
 

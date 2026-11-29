@@ -4,4451 +4,6359 @@
 "name": "Apfel frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 52
+"kcal": 52,
+"protein": 0.3,
+"carbs": 12.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Banane frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 89
+"kcal": 89,
+"protein": 1.1,
+"carbs": 20.0,
+"fat": 0.3
 },
 {
 "category": "Saucen & Dips",
 "name": "BBQ Soße kalorienarm",
 "unit": "g",
 "grams": 100,
-"kcal": 24
+"kcal": 24,
+"protein": 0.5,
+"carbs": 5.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Birne frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 57
+"kcal": 57,
+"protein": 0.4,
+"carbs": 12.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Brombeeren frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 43
+"kcal": 43,
+"protein": 1.4,
+"carbs": 5.0,
+"fat": 0.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Brot Bäcker",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 8.0,
+"carbs": 46.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Brot eigenes (114 kcal)",
 "unit": "g",
 "grams": 100,
-"kcal": 114
+"kcal": 114,
+"protein": 9.0,
+"carbs": 15.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Brot eigenes (94 kcal)",
 "unit": "g",
 "grams": 100,
-"kcal": 94
+"kcal": 94,
+"protein": 8.0,
+"carbs": 12.0,
+"fat": 1.2
 },
 {
 "category": "Feinkost & Salate",
 "name": "Bruschetta Aufstrich",
 "unit": "g",
 "grams": 100,
-"kcal": 59
+"kcal": 59,
+"protein": 1.5,
+"carbs": 6.0,
+"fat": 3.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Bäcker-Brötchen",
 "unit": "g",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 8.0,
+"carbs": 50.0,
+"fat": 1.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Cashewkerne",
 "unit": "g",
 "grams": 100,
-"kcal": 550
+"kcal": 550,
+"protein": 18.0,
+"carbs": 30.0,
+"fat": 44.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Champignons gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 65
+"kcal": 65,
+"protein": 3.0,
+"carbs": 3.0,
+"fat": 4.5
 },
 {
 "category": "Döner",
 "name": "Chicken / Kalb Döner gemischt ohne Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 17.0,
+"carbs": 3.0,
+"fat": 11.0
 },
 {
 "category": "Döner",
 "name": "Chicken Döner ohne Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 160
+"kcal": 160,
+"protein": 19.0,
+"carbs": 2.0,
+"fat": 8.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Dunkle Schokolade",
 "unit": "g",
 "grams": 100,
-"kcal": 550
+"kcal": 550,
+"protein": 8.0,
+"carbs": 35.0,
+"fat": 40.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Erdbeeren frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 32
+"kcal": 32,
+"protein": 0.7,
+"carbs": 6.0,
+"fat": 0.4
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Erdnüsse geröstet & gesalzen",
 "unit": "g",
 "grams": 100,
-"kcal": 580
+"kcal": 580,
+"protein": 25.0,
+"carbs": 12.0,
+"fat": 49.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Frischkäse mager",
 "unit": "g",
 "grams": 100,
-"kcal": 66
+"kcal": 66,
+"protein": 11.0,
+"carbs": 4.0,
+"fat": 0.5
 },
 {
 "category": "Fisch & Seafood",
 "name": "Garnelen / Scampis",
 "unit": "g",
 "grams": 100,
-"kcal": 85
+"kcal": 85,
+"protein": 19.0,
+"carbs": 0.0,
+"fat": 1.5
 },
 {
 "category": "Feinkost & Salate",
 "name": "Geflügelsalat",
 "unit": "g",
 "grams": 100,
-"kcal": 225
+"kcal": 225,
+"protein": 7.0,
+"carbs": 5.0,
+"fat": 19.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Gemüsebrettchen (Tomate/Gurke/Radieschen)",
 "unit": "g",
 "grams": 100,
-"kcal": 20
+"kcal": 20,
+"protein": 0.8,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Feinkost & Salate",
 "name": "Heringssalat",
 "unit": "g",
 "grams": 100,
-"kcal": 225
+"kcal": 225,
+"protein": 8.0,
+"carbs": 7.0,
+"fat": 18.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "High Protein Joghurt",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 10.0,
+"carbs": 4.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Himbeeren frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 52
+"kcal": 52,
+"protein": 1.3,
+"carbs": 5.0,
+"fat": 0.3
 },
 {
 "category": "Döner",
 "name": "Kalbs Döner ohne Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 17.0,
+"carbs": 3.0,
+"fat": 13.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kesselchips",
 "unit": "g",
 "grams": 100,
-"kcal": 500
+"kcal": 500,
+"protein": 6.0,
+"carbs": 52.0,
+"fat": 30.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kiwi frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 61
+"kcal": 61,
+"protein": 1.0,
+"carbs": 12.0,
+"fat": 0.5
 },
 {
 "category": "Döner",
 "name": "Lamachun Chicken Kalb gemischt",
 "unit": "g",
 "grams": 100,
-"kcal": 195
+"kcal": 195,
+"protein": 11.0,
+"carbs": 20.0,
+"fat": 8.0
 },
 {
 "category": "Döner",
 "name": "Lamachun Chicken ohne Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 11.0,
+"carbs": 20.0,
+"fat": 6.5
 },
 {
 "category": "Döner",
 "name": "Lamachun Kalb ohne Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 210
+"kcal": 210,
+"protein": 11.0,
+"carbs": 20.0,
+"fat": 9.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Macadamia-Nüsse",
 "unit": "g",
 "grams": 100,
-"kcal": 720
+"kcal": 720,
+"protein": 8.0,
+"carbs": 5.0,
+"fat": 76.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Mandeln",
 "unit": "g",
 "grams": 100,
-"kcal": 580
+"kcal": 580,
+"protein": 21.0,
+"carbs": 5.0,
+"fat": 52.0
 },
 {
 "category": "Feinkost & Salate",
 "name": "Meerrettich-Fleischsalat",
 "unit": "g",
 "grams": 100,
-"kcal": 225
+"kcal": 225,
+"protein": 6.0,
+"carbs": 5.0,
+"fat": 20.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Mini-Laugenbrötchen",
 "unit": "g",
 "grams": 100,
-"kcal": 270
+"kcal": 270,
+"protein": 8.0,
+"carbs": 52.0,
+"fat": 3.0
 },
 {
 "category": "Feinkost & Salate",
 "name": "Mixed Pickles Sauergemüse",
 "unit": "g",
 "grams": 100,
-"kcal": 35
+"kcal": 35,
+"protein": 1.0,
+"carbs": 6.0,
+"fat": 0.3
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Netto Magermilch / Geflügelwiener",
 "unit": "g",
 "grams": 100,
-"kcal": 101
+"kcal": 101,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 5.5
 },
 {
 "category": "Saucen & Dips",
 "name": "Neue BBQ Soße ultra-low-cal",
 "unit": "g",
 "grams": 100,
-"kcal": 9
+"kcal": 9,
+"protein": 0.3,
+"carbs": 1.5,
+"fat": 0.1
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Nic Nacs",
 "unit": "g",
 "grams": 100,
-"kcal": 540
+"kcal": 540,
+"protein": 14.0,
+"carbs": 45.0,
+"fat": 34.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Normale Schokolade",
 "unit": "g",
 "grams": 100,
-"kcal": 530
+"kcal": 530,
+"protein": 7.0,
+"carbs": 57.0,
+"fat": 30.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pfirsich frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 39
+"kcal": 39,
+"protein": 0.9,
+"carbs": 9.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pflaume frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 46
+"kcal": 46,
+"protein": 0.6,
+"carbs": 10.0,
+"fat": 0.2
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Pistazien",
 "unit": "g",
 "grams": 100,
-"kcal": 560
+"kcal": 560,
+"protein": 20.0,
+"carbs": 18.0,
+"fat": 45.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Pommbären Original",
 "unit": "g",
 "grams": 100,
-"kcal": 505
+"kcal": 505,
+"protein": 4.0,
+"carbs": 60.0,
+"fat": 27.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Pringles",
 "unit": "g",
 "grams": 100,
-"kcal": 515
+"kcal": 515,
+"protein": 4.0,
+"carbs": 52.0,
+"fat": 31.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Putenbrust / Hähnchenbrust (Aufschnitt & Braten)",
 "unit": "g",
 "grams": 100,
-"kcal": 97
+"kcal": 97,
+"protein": 21.0,
+"carbs": 1.0,
+"fat": 1.2
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Rostbratwurst / Grillwurst",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 27.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Räucherlachs",
 "unit": "g",
 "grams": 100,
-"kcal": 185
+"kcal": 185,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 11.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Rührei Buffet",
 "unit": "g",
 "grams": 100,
-"kcal": 135
+"kcal": 135,
+"protein": 10.0,
+"carbs": 2.0,
+"fat": 10.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Salzstangen",
 "unit": "g",
 "grams": 100,
-"kcal": 390
+"kcal": 390,
+"protein": 10.0,
+"carbs": 78.0,
+"fat": 1.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Saure Apfelringe",
 "unit": "g",
 "grams": 100,
-"kcal": 340
+"kcal": 340,
+"protein": 2.5,
+"carbs": 77.0,
+"fat": 1.5
 },
 {
 "category": "Saucen & Dips",
 "name": "Senf Standard",
 "unit": "g",
 "grams": 100,
-"kcal": 90
+"kcal": 90,
+"protein": 5.0,
+"carbs": 6.0,
+"fat": 5.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Skyr Natur",
 "unit": "g",
 "grams": 100,
-"kcal": 65
+"kcal": 65,
+"protein": 11.0,
+"carbs": 4.0,
+"fat": 0.2
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Studentenfutter",
 "unit": "g",
 "grams": 100,
-"kcal": 490
+"kcal": 490,
+"protein": 14.0,
+"carbs": 35.0,
+"fat": 31.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Walnüsse",
 "unit": "g",
 "grams": 100,
-"kcal": 650
+"kcal": 650,
+"protein": 15.0,
+"carbs": 7.0,
+"fat": 64.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Wassermelone",
 "unit": "g",
 "grams": 100,
-"kcal": 30
+"kcal": 30,
+"protein": 0.6,
+"carbs": 7.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Weintrauben",
 "unit": "g",
 "grams": 100,
-"kcal": 67
+"kcal": 67,
+"protein": 0.7,
+"carbs": 15.0,
+"fat": 0.2
 },
 {
 "category": "Getränke",
 "name": "Alkoholfreies Weizen (0,5l)",
 "unit": "stk",
 "grams": 500,
-"kcal": 120
+"kcal": 120,
+"protein": 1.5,
+"carbs": 27.0,
+"fat": 0.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Apfel (1 Stück)",
 "unit": "stk",
 "grams": 130,
-"kcal": 70
+"kcal": 70,
+"protein": 0.4,
+"carbs": 17.0,
+"fat": 0.3
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Apfelstrudel mit Vanillesauce",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 5.0,
+"carbs": 60.0,
+"fat": 20.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Beilagensalat (Standard Dressing)",
 "unit": "stk",
 "grams": 150,
-"kcal": 150
+"kcal": 150,
+"protein": 2.0,
+"carbs": 8.0,
+"fat": 12.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Belegtes Brötchen Bäcker Käse",
 "unit": "stk",
 "grams": 120,
-"kcal": 370
+"kcal": 370,
+"protein": 17.0,
+"carbs": 40.0,
+"fat": 16.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Belegtes Brötchen Bäcker Salami",
 "unit": "stk",
 "grams": 120,
-"kcal": 350
+"kcal": 350,
+"protein": 13.0,
+"carbs": 40.0,
+"fat": 15.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Belegtes Brötchen Bäcker Schinken",
 "unit": "stk",
 "grams": 120,
-"kcal": 300
+"kcal": 300,
+"protein": 17.0,
+"carbs": 40.0,
+"fat": 9.0
 },
 {
 "category": "Fast Food",
 "name": "Big Mac McDonald's",
 "unit": "stk",
 "grams": 219,
-"kcal": 503
+"kcal": 503,
+"protein": 26.0,
+"carbs": 43.0,
+"fat": 25.0
 },
 {
 "category": "Fast Food",
 "name": "Big Tasty Bacon McDonald's",
 "unit": "stk",
 "grams": 336,
-"kcal": 828
+"kcal": 828,
+"protein": 45.0,
+"carbs": 60.0,
+"fat": 46.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Birne (1 Stück)",
 "unit": "stk",
 "grams": 140,
-"kcal": 80
+"kcal": 80,
+"protein": 0.5,
+"carbs": 19.0,
+"fat": 0.2
 },
 {
 "category": "Warmes",
 "name": "Bockwurst mit Brötchen und Senf",
 "unit": "stk",
 "grams": 150,
-"kcal": 450
+"kcal": 450,
+"protein": 17.0,
+"carbs": 42.0,
+"fat": 23.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Brokkoli in Butter geschwenkt",
 "unit": "stk",
 "grams": 150,
-"kcal": 150
+"kcal": 150,
+"protein": 5.0,
+"carbs": 10.0,
+"fat": 10.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Butter-Croissant (Buffet)",
 "unit": "stk",
 "grams": 70,
-"kcal": 250
+"kcal": 250,
+"protein": 5.0,
+"carbs": 28.0,
+"fat": 13.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Bäckerbrötchen Dunkel",
 "unit": "stk",
 "grams": 60,
-"kcal": 140
+"kcal": 140,
+"protein": 5.0,
+"carbs": 26.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Bäckerbrötchen Hell",
 "unit": "stk",
 "grams": 60,
-"kcal": 150
+"kcal": 150,
+"protein": 5.0,
+"carbs": 29.0,
+"fat": 1.5
 },
 {
 "category": "Fast Food",
 "name": "Cheeseburger BK",
 "unit": "stk",
 "grams": 115,
-"kcal": 280
+"kcal": 280,
+"protein": 15.0,
+"carbs": 28.0,
+"fat": 12.0
 },
 {
 "category": "Fast Food",
 "name": "Cheeseburger McDonald's",
 "unit": "stk",
 "grams": 114,
-"kcal": 302
+"kcal": 302,
+"protein": 16.0,
+"carbs": 30.0,
+"fat": 13.0
 },
 {
 "category": "Döner",
 "name": "Chicken Döner ohne Soße",
 "unit": "stk",
 "grams": 550,
-"kcal": 880
+"kcal": 880,
+"protein": 50.0,
+"carbs": 85.0,
+"fat": 35.0
 },
 {
 "category": "Döner",
 "name": "Chicken/Kalb Döner gemischt ohne Soße",
 "unit": "stk",
 "grams": 550,
-"kcal": 990
+"kcal": 990,
+"protein": 52.0,
+"carbs": 85.0,
+"fat": 45.0
 },
 {
 "category": "Fast Food",
 "name": "Chili Cheese Burger BK",
 "unit": "stk",
 "grams": 110,
-"kcal": 300
+"kcal": 300,
+"protein": 14.0,
+"carbs": 30.0,
+"fat": 13.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Cordon Bleu mit Beilage",
 "unit": "stk",
 "grams": 450,
-"kcal": 1000
+"kcal": 1000,
+"protein": 45.0,
+"carbs": 60.0,
+"fat": 62.0
 },
 {
 "category": "Fast Food",
 "name": "Crispy Chicken BK",
 "unit": "stk",
 "grams": 150,
-"kcal": 430
+"kcal": 430,
+"protein": 17.0,
+"carbs": 42.0,
+"fat": 21.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Currywurst mit Pommes & Mayo",
 "unit": "stk",
 "grams": 400,
-"kcal": 1100
+"kcal": 1100,
+"protein": 25.0,
+"carbs": 90.0,
+"fat": 70.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Eisbecher (Nuss/Schoko)",
 "unit": "stk",
 "grams": 250,
-"kcal": 500
+"kcal": 500,
+"protein": 8.0,
+"carbs": 55.0,
+"fat": 28.0
 },
 {
 "category": "Restaurant - Asiatisch",
 "name": "Ente kross mit Reis & Süß-Sauer",
 "unit": "stk",
 "grams": 500,
-"kcal": 850
+"kcal": 850,
+"protein": 35.0,
+"carbs": 100.0,
+"fat": 33.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Fingermöhren gebraten",
 "unit": "stk",
 "grams": 150,
-"kcal": 100
+"kcal": 100,
+"protein": 1.5,
+"carbs": 12.0,
+"fat": 5.0
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Frikadellen-Brötchen",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 20.0,
+"carbs": 42.0,
+"fat": 22.0
 },
 {
 "category": "Restaurant - Griechisch",
 "name": "Gebackener Schafskäse",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 30.0,
+"carbs": 8.0,
+"fat": 34.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Gebratene Champignons mit Zwiebeln",
 "unit": "stk",
 "grams": 150,
-"kcal": 150
+"kcal": 150,
+"protein": 4.0,
+"carbs": 8.0,
+"fat": 12.0
 },
 {
 "category": "Restaurant - Asiatisch",
 "name": "Gebratene Nudeln mit Huhn (Imbiss)",
 "unit": "stk",
 "grams": 400,
-"kcal": 600
+"kcal": 600,
+"protein": 28.0,
+"carbs": 75.0,
+"fat": 20.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Gebratenes Fischfilet mit Salzkartoffeln",
 "unit": "stk",
 "grams": 400,
-"kcal": 500
+"kcal": 500,
+"protein": 35.0,
+"carbs": 45.0,
+"fat": 18.0
 },
 {
 "category": "Getränke",
 "name": "Glas Wein (0,2l)",
 "unit": "stk",
 "grams": 200,
-"kcal": 150
+"kcal": 150,
+"protein": 0.0,
+"carbs": 5.0,
+"fat": 0.0
 },
 {
 "category": "Restaurant - Griechisch",
 "name": "Griechischer Bauernsalat (mit Feta & Öl)",
 "unit": "stk",
 "grams": 400,
-"kcal": 550
+"kcal": 550,
+"protein": 15.0,
+"carbs": 15.0,
+"fat": 48.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Großes Gemüsebrettchen",
 "unit": "stk",
 "grams": 900,
-"kcal": 180
+"kcal": 180,
+"protein": 7.0,
+"carbs": 35.0,
+"fat": 2.0
 },
 {
 "category": "Restaurant - Griechisch",
 "name": "Gyrosteller komplett (Pommes & Tzatziki)",
 "unit": "stk",
 "grams": 600,
-"kcal": 1100
+"kcal": 1100,
+"protein": 50.0,
+"carbs": 85.0,
+"fat": 60.0
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Halbes Hähnchen (Grillwagen)",
 "unit": "stk",
 "grams": 350,
-"kcal": 600
+"kcal": 600,
+"protein": 55.0,
+"carbs": 1.0,
+"fat": 42.0
 },
 {
 "category": "Fast Food",
 "name": "Hamburger BK",
 "unit": "stk",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 13.0,
+"carbs": 29.0,
+"fat": 9.0
 },
 {
 "category": "Fast Food",
 "name": "Hamburger McDonald's",
 "unit": "stk",
 "grams": 100,
-"kcal": 253
+"kcal": 253,
+"protein": 13.0,
+"carbs": 31.0,
+"fat": 9.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Hartgekochtes Ei (Klasse M)",
 "unit": "stk",
 "grams": 50,
-"kcal": 75
+"kcal": 75,
+"protein": 6.5,
+"carbs": 0.5,
+"fat": 5.5
 },
 {
 "category": "Fisch & Seafood",
 "name": "Heringsbrötchen Bismark",
 "unit": "stk",
 "grams": 150,
-"kcal": 350
+"kcal": 350,
+"protein": 17.0,
+"carbs": 35.0,
+"fat": 15.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Hotelbrötchen Klein Dunkel",
 "unit": "stk",
 "grams": 40,
-"kcal": 90
+"kcal": 90,
+"protein": 3.5,
+"carbs": 17.0,
+"fat": 0.8
 },
 {
 "category": "Brot & Backwaren",
 "name": "Hotelbrötchen Klein Hell",
 "unit": "stk",
 "grams": 40,
-"kcal": 100
+"kcal": 100,
+"protein": 3.5,
+"carbs": 19.0,
+"fat": 0.8
 },
 {
 "category": "Brot & Backwaren",
 "name": "Hotelbrötchen Klein Lauge",
 "unit": "stk",
 "grams": 40,
-"kcal": 110
+"kcal": 110,
+"protein": 3.5,
+"carbs": 20.0,
+"fat": 1.2
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Jägerschnitzel mit Pilzrahmsoße & Pommes",
 "unit": "stk",
 "grams": 500,
-"kcal": 950
+"kcal": 950,
+"protein": 35.0,
+"carbs": 80.0,
+"fat": 52.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Kabanossi",
 "unit": "stk",
 "grams": 50,
-"kcal": 150
+"kcal": 150,
+"protein": 10.0,
+"carbs": 0.5,
+"fat": 12.0
 },
 {
 "category": "Getränke",
 "name": "Kaffee mit Milch (1 Tasse)",
 "unit": "stk",
 "grams": 200,
-"kcal": 40
+"kcal": 40,
+"protein": 1.5,
+"carbs": 2.0,
+"fat": 2.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Kaiserschmarrn (Portion)",
 "unit": "stk",
 "grams": 300,
-"kcal": 700
+"kcal": 700,
+"protein": 18.0,
+"carbs": 90.0,
+"fat": 28.0
 },
 {
 "category": "Döner",
 "name": "Kalbs Döner ohne Soße",
 "unit": "stk",
 "grams": 550,
-"kcal": 1100
+"kcal": 1100,
+"protein": 55.0,
+"carbs": 85.0,
+"fat": 60.0
 },
 {
 "category": "Restaurant - Dips",
 "name": "Ketchup / Mayo (Tütchen)",
 "unit": "stk",
 "grams": 20,
-"kcal": 100
+"kcal": 100,
+"protein": 0.0,
+"carbs": 5.0,
+"fat": 8.5
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Kibbeling mit Joppiesauce",
 "unit": "stk",
 "grams": 250,
-"kcal": 650
+"kcal": 650,
+"protein": 30.0,
+"carbs": 35.0,
+"fat": 43.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Knacker / Knackwurst",
 "unit": "stk",
 "grams": 100,
-"kcal": 320
+"kcal": 320,
+"protein": 12.0,
+"carbs": 1.0,
+"fat": 29.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Knoblauchbrot / Baguette",
 "unit": "stk",
 "grams": 80,
-"kcal": 250
+"kcal": 250,
+"protein": 6.0,
+"carbs": 30.0,
+"fat": 12.0
 },
 {
 "category": "Restaurant - Dips",
 "name": "Kräuterbutter (1 Portion)",
 "unit": "stk",
 "grams": 20,
-"kcal": 140
+"kcal": 140,
+"protein": 0.2,
+"carbs": 0.5,
+"fat": 15.5
 },
 {
 "category": "Fisch & Seafood",
 "name": "Lachsbrötchen",
 "unit": "stk",
 "grams": 120,
-"kcal": 275
+"kcal": 275,
+"protein": 15.0,
+"carbs": 30.0,
+"fat": 10.0
 },
 {
 "category": "Restaurant - Italiener",
 "name": "Lasagne",
 "unit": "stk",
 "grams": 450,
-"kcal": 800
+"kcal": 800,
+"protein": 35.0,
+"carbs": 60.0,
+"fat": 45.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Laugenbretzel",
 "unit": "stk",
 "grams": 85,
-"kcal": 230
+"kcal": 230,
+"protein": 7.0,
+"carbs": 45.0,
+"fat": 2.5
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Leberkäse-Brötchen (LKW)",
 "unit": "stk",
 "grams": 200,
-"kcal": 500
+"kcal": 500,
+"protein": 18.0,
+"carbs": 45.0,
+"fat": 28.0
 },
 {
 "category": "Fast Food",
 "name": "Long Chicken BK",
 "unit": "stk",
 "grams": 210,
-"kcal": 580
+"kcal": 580,
+"protein": 20.0,
+"carbs": 55.0,
+"fat": 32.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Matjesbrötchen",
 "unit": "stk",
 "grams": 150,
-"kcal": 320
+"kcal": 320,
+"protein": 14.0,
+"carbs": 33.0,
+"fat": 15.0
 },
 {
 "category": "Fast Food",
 "name": "McChicken McDonald's",
 "unit": "stk",
 "grams": 173,
-"kcal": 430
+"kcal": 430,
+"protein": 19.0,
+"carbs": 45.0,
+"fat": 19.0
 },
 {
 "category": "Fast Food",
 "name": "McRib McDonald's",
 "unit": "stk",
 "grams": 208,
-"kcal": 480
+"kcal": 480,
+"protein": 21.0,
+"carbs": 46.0,
+"fat": 23.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Mini-Salami / Bifi",
 "unit": "stk",
 "grams": 25,
-"kcal": 130
+"kcal": 130,
+"protein": 6.0,
+"carbs": 0.5,
+"fat": 11.5
 },
 {
 "category": "Müsli & Flakes",
 "name": "Müsli / Cornflakes mit Milch (Schale)",
 "unit": "stk",
 "grams": 200,
-"kcal": 300
+"kcal": 300,
+"protein": 10.0,
+"carbs": 50.0,
+"fat": 6.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Obstschale Hotel Groß",
 "unit": "stk",
 "grams": 500,
-"kcal": 250
+"kcal": 250,
+"protein": 3.0,
+"carbs": 55.0,
+"fat": 1.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Obstschale Hotel Klein",
 "unit": "stk",
 "grams": 250,
-"kcal": 125
+"kcal": 125,
+"protein": 1.5,
+"carbs": 28.0,
+"fat": 0.5
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Ofenkartoffel mit Sour Cream",
 "unit": "stk",
 "grams": 300,
-"kcal": 350
+"kcal": 350,
+"protein": 7.0,
+"carbs": 55.0,
+"fat": 11.0
 },
 {
 "category": "Restaurant - Italiener",
 "name": "Pasta Bolognese",
 "unit": "stk",
 "grams": 450,
-"kcal": 700
+"kcal": 700,
+"protein": 30.0,
+"carbs": 90.0,
+"fat": 24.0
 },
 {
 "category": "Restaurant - Dips",
 "name": "Pfefferrahmsoße",
 "unit": "stk",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 1.5,
+"carbs": 4.0,
+"fat": 14.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pfirsich (1 Stück)",
 "unit": "stk",
 "grams": 100,
-"kcal": 40
+"kcal": 40,
+"protein": 0.9,
+"carbs": 9.0,
+"fat": 0.3
 },
 {
 "category": "Getränke",
 "name": "Pils / Helles (0,5l)",
 "unit": "stk",
 "grams": 500,
-"kcal": 210
+"kcal": 210,
+"protein": 2.5,
+"carbs": 16.0,
+"fat": 0.0
 },
 {
 "category": "Restaurant - Italiener",
 "name": "Pizza Margherita",
 "unit": "stk",
 "grams": 400,
-"kcal": 800
+"kcal": 800,
+"protein": 33.0,
+"carbs": 105.0,
+"fat": 28.0
 },
 {
 "category": "Restaurant - Italiener",
 "name": "Pizza Salami / Speciale (Normal)",
 "unit": "stk",
 "grams": 400,
-"kcal": 900
+"kcal": 900,
+"protein": 38.0,
+"carbs": 105.0,
+"fat": 36.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Pommes frites (Restaurant-Portion)",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 6.0,
+"carbs": 65.0,
+"fat": 20.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes Large McDonald's",
 "unit": "stk",
 "grams": 150,
-"kcal": 434
+"kcal": 434,
+"protein": 5.0,
+"carbs": 57.0,
+"fat": 21.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes Medium McDonald's",
 "unit": "stk",
 "grams": 114,
-"kcal": 330
+"kcal": 330,
+"protein": 4.0,
+"carbs": 42.0,
+"fat": 16.0
 },
 {
 "category": "Restaurant - Steakhaus",
 "name": "Ribeye-Steak (300g)",
 "unit": "stk",
 "grams": 300,
-"kcal": 800
+"kcal": 800,
+"protein": 70.0,
+"carbs": 0.0,
+"fat": 58.0
 },
 {
 "category": "Restaurant - Steakhaus",
 "name": "Rinderfilet (300g)",
 "unit": "stk",
 "grams": 300,
-"kcal": 360
+"kcal": 360,
+"protein": 65.0,
+"carbs": 0.0,
+"fat": 11.0
 },
 {
 "category": "Restaurant - Steakhaus",
 "name": "Rinderfilet (400g)",
 "unit": "stk",
 "grams": 400,
-"kcal": 480
+"kcal": 480,
+"protein": 86.0,
+"carbs": 0.0,
+"fat": 14.0
 },
 {
 "category": "Restaurant - Steakhaus",
 "name": "Rinderfilet (500g)",
 "unit": "stk",
 "grams": 500,
-"kcal": 600
+"kcal": 600,
+"protein": 108.0,
+"carbs": 0.0,
+"fat": 18.0
 },
 {
 "category": "Warmes",
 "name": "Rostbratwurst mit Brötchen und Senf",
 "unit": "stk",
 "grams": 160,
-"kcal": 470
+"kcal": 470,
+"protein": 17.0,
+"carbs": 40.0,
+"fat": 27.0
 },
 {
 "category": "Restaurant - Steakhaus",
 "name": "Rumpsteak mit Fettrand (300g)",
 "unit": "stk",
 "grams": 300,
-"kcal": 650
+"kcal": 650,
+"protein": 65.0,
+"carbs": 0.0,
+"fat": 43.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Röstkartoffeln / Western Wedges",
 "unit": "stk",
 "grams": 200,
-"kcal": 400
+"kcal": 400,
+"protein": 6.0,
+"carbs": 60.0,
+"fat": 15.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Rührei mit Speck (Buffet Portion)",
 "unit": "stk",
 "grams": 150,
-"kcal": 350
+"kcal": 350,
+"protein": 20.0,
+"carbs": 3.0,
+"fat": 29.0
 },
 {
 "category": "Döner",
 "name": "Salat mit Dönerfleisch Chicken ohne Soße",
 "unit": "stk",
 "grams": 500,
-"kcal": 300
+"kcal": 300,
+"protein": 30.0,
+"carbs": 15.0,
+"fat": 12.0
 },
 {
 "category": "Döner",
 "name": "Salat mit Dönerfleisch gemischt ohne Soße",
 "unit": "stk",
 "grams": 500,
-"kcal": 350
+"kcal": 350,
+"protein": 30.0,
+"carbs": 15.0,
+"fat": 16.0
 },
 {
 "category": "Döner",
 "name": "Salat mit Dönerfleisch Kalb ohne Soße",
 "unit": "stk",
 "grams": 500,
-"kcal": 400
+"kcal": 400,
+"protein": 30.0,
+"carbs": 15.0,
+"fat": 20.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Salzstangen Groß",
 "unit": "stk",
 "grams": 250,
-"kcal": 975
+"kcal": 975,
+"protein": 25.0,
+"carbs": 195.0,
+"fat": 4.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Salzstangen Klein",
 "unit": "stk",
 "grams": 125,
-"kcal": 487
+"kcal": 487,
+"protein": 12.0,
+"carbs": 97.0,
+"fat": 2.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Schoko-Croissant (Buffet)",
 "unit": "stk",
 "grams": 80,
-"kcal": 300
+"kcal": 300,
+"protein": 5.0,
+"carbs": 33.0,
+"fat": 16.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Schweineschnitzel Wiener Art mit Pommes",
 "unit": "stk",
 "grams": 400,
-"kcal": 850
+"kcal": 850,
+"protein": 35.0,
+"carbs": 80.0,
+"fat": 42.0
 },
 {
 "category": "Warmes",
 "name": "Schweinesteak mit Brötchen",
 "unit": "stk",
 "grams": 200,
-"kcal": 400
+"kcal": 400,
+"protein": 35.0,
+"carbs": 30.0,
+"fat": 16.0
 },
 {
 "category": "Restaurant - Dips",
 "name": "Sour Cream (Extra)",
 "unit": "stk",
 "grams": 50,
-"kcal": 100
+"kcal": 100,
+"protein": 1.5,
+"carbs": 2.0,
+"fat": 10.0
 },
 {
 "category": "Restaurant - Griechisch",
 "name": "Souvlaki-Spieße mit Reis & Tzatziki",
 "unit": "stk",
 "grams": 500,
-"kcal": 800
+"kcal": 800,
+"protein": 45.0,
+"carbs": 80.0,
+"fat": 30.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Speckbohnen / Prinzessbohnen",
 "unit": "stk",
 "grams": 150,
-"kcal": 200
+"kcal": 200,
+"protein": 5.0,
+"carbs": 10.0,
+"fat": 15.0
 },
 {
 "category": "Getränke",
 "name": "Spezi / Cola zuckerhaltig (0,5l)",
 "unit": "stk",
 "grams": 500,
-"kcal": 210
+"kcal": 210,
+"protein": 0.0,
+"carbs": 53.0,
+"fat": 0.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Standard Wiener Würstchen",
 "unit": "stk",
 "grams": 50,
-"kcal": 140
+"kcal": 140,
+"protein": 6.5,
+"carbs": 0.5,
+"fat": 12.5
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Stück Käsekuchen / Cheesecake",
 "unit": "stk",
 "grams": 150,
-"kcal": 400
+"kcal": 400,
+"protein": 9.0,
+"carbs": 35.0,
+"fat": 25.0
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Sub-Sandwich (15cm Teriyaki)",
 "unit": "stk",
 "grams": 250,
-"kcal": 350
+"kcal": 350,
+"protein": 25.0,
+"carbs": 55.0,
+"fat": 5.0
 },
 {
 "category": "Restaurant - Unterwegs",
 "name": "Sub-Sandwich (30cm Teriyaki)",
 "unit": "stk",
 "grams": 500,
-"kcal": 700
+"kcal": 700,
+"protein": 50.0,
+"carbs": 110.0,
+"fat": 10.0
 },
 {
 "category": "Restaurant - Asiatisch",
 "name": "Sushi-Platte (Mix 12 Stück)",
 "unit": "stk",
 "grams": 350,
-"kcal": 400
+"kcal": 400,
+"protein": 20.0,
+"carbs": 70.0,
+"fat": 5.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Süßkartoffelpommes",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 4.0,
+"carbs": 60.0,
+"fat": 21.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tafel dunkle Schokolade",
 "unit": "stk",
 "grams": 100,
-"kcal": 550
+"kcal": 550,
+"protein": 8.0,
+"carbs": 35.0,
+"fat": 40.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tafel Schokolade",
 "unit": "stk",
 "grams": 100,
-"kcal": 530
+"kcal": 530,
+"protein": 7.0,
+"carbs": 57.0,
+"fat": 30.0
 },
 {
 "category": "Restaurant - Asiatisch",
 "name": "Thai-Curry mit Kokosmilch & Huhn",
 "unit": "stk",
 "grams": 500,
-"kcal": 700
+"kcal": 700,
+"protein": 35.0,
+"carbs": 45.0,
+"fat": 42.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tüte Kesselchips",
 "unit": "stk",
 "grams": 150,
-"kcal": 750
+"kcal": 750,
+"protein": 9.0,
+"carbs": 78.0,
+"fat": 45.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tüte saure Apfelringe",
 "unit": "stk",
 "grams": 200,
-"kcal": 680
+"kcal": 680,
+"protein": 5,
+"carbs": 154,
+"fat": 3
 },
 {
 "category": "Getränke",
 "name": "Weizenbier alkoholhaltig (0,5l)",
 "unit": "stk",
 "grams": 500,
-"kcal": 230
+"kcal": 230,
+"protein": 2.5,
+"carbs": 20.0,
+"fat": 0.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Ananas frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 55
+"kcal": 55,
+"protein": 0.5,
+"carbs": 12.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Aprikose frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 43
+"kcal": 43,
+"protein": 1.0,
+"carbs": 9.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Avocado",
 "unit": "g",
 "grams": 100,
-"kcal": 160
+"kcal": 160,
+"protein": 2.0,
+"carbs": 2.0,
+"fat": 15.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Blaubeeren / Heidelbeeren",
 "unit": "g",
 "grams": 100,
-"kcal": 57
+"kcal": 57,
+"protein": 0.7,
+"carbs": 12.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Clementine / Mandarine",
 "unit": "g",
 "grams": 100,
-"kcal": 47
+"kcal": 47,
+"protein": 0.8,
+"carbs": 10.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Datteln getrocknet",
 "unit": "g",
 "grams": 100,
-"kcal": 282
+"kcal": 282,
+"protein": 2.5,
+"carbs": 65.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Feigen frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 74
+"kcal": 74,
+"protein": 0.8,
+"carbs": 16.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Grapefruit",
 "unit": "g",
 "grams": 100,
-"kcal": 42
+"kcal": 42,
+"protein": 0.8,
+"carbs": 9.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Granatapfel",
 "unit": "g",
 "grams": 100,
-"kcal": 83
+"kcal": 83,
+"protein": 1.7,
+"carbs": 17.0,
+"fat": 1.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Johannisbeeren",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 1.1,
+"carbs": 8.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kirschen süß",
 "unit": "g",
 "grams": 100,
-"kcal": 63
+"kcal": 63,
+"protein": 1.0,
+"carbs": 14.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kiwi",
 "unit": "g",
 "grams": 100,
-"kcal": 61
+"kcal": 61,
+"protein": 1.0,
+"carbs": 12.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Mango",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 0.8,
+"carbs": 14.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Melone Honigmelone",
 "unit": "g",
 "grams": 100,
-"kcal": 36
+"kcal": 36,
+"protein": 0.9,
+"carbs": 8.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Melone Wassermelone",
 "unit": "g",
 "grams": 100,
-"kcal": 30
+"kcal": 30,
+"protein": 0.6,
+"carbs": 7.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Nektarine / Pfirsich",
 "unit": "g",
 "grams": 100,
-"kcal": 42
+"kcal": 42,
+"protein": 0.9,
+"carbs": 9.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Orange",
 "unit": "g",
 "grams": 100,
-"kcal": 47
+"kcal": 47,
+"protein": 0.9,
+"carbs": 10.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pflaumen",
 "unit": "g",
 "grams": 100,
-"kcal": 47
+"kcal": 47,
+"protein": 0.7,
+"carbs": 10.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Rosinen",
 "unit": "g",
 "grams": 100,
-"kcal": 299
+"kcal": 299,
+"protein": 3.0,
+"carbs": 69.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Trauben / Weintrauben",
 "unit": "g",
 "grams": 100,
-"kcal": 69
+"kcal": 69,
+"protein": 0.7,
+"carbs": 16.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Zitrone",
 "unit": "g",
 "grams": 100,
-"kcal": 29
+"kcal": 29,
+"protein": 1.0,
+"carbs": 6.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Apfelmus ungesüßt",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 0.2,
+"carbs": 11.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Obstsalat frisch",
 "unit": "g",
 "grams": 100,
-"kcal": 55
+"kcal": 55,
+"protein": 0.7,
+"carbs": 13.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Aubergine",
 "unit": "g",
 "grams": 100,
-"kcal": 24
+"kcal": 24,
+"protein": 1.2,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Blumenkohl",
 "unit": "g",
 "grams": 100,
-"kcal": 25
+"kcal": 25,
+"protein": 2.0,
+"carbs": 3.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Bohnen grün",
 "unit": "g",
 "grams": 100,
-"kcal": 31
+"kcal": 31,
+"protein": 2.0,
+"carbs": 5.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Brokkoli",
 "unit": "g",
 "grams": 100,
-"kcal": 34
+"kcal": 34,
+"protein": 3.0,
+"carbs": 4.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Champignons roh",
 "unit": "g",
 "grams": 100,
-"kcal": 22
+"kcal": 22,
+"protein": 3.0,
+"carbs": 0.5,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Chinakohl",
 "unit": "g",
 "grams": 100,
-"kcal": 13
+"kcal": 13,
+"protein": 1.2,
+"carbs": 1.5,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Eisbergsalat",
 "unit": "g",
 "grams": 100,
-"kcal": 14
+"kcal": 14,
+"protein": 0.9,
+"carbs": 2.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Erbsen grün (TK)",
 "unit": "g",
 "grams": 100,
-"kcal": 81
+"kcal": 81,
+"protein": 5.5,
+"carbs": 12.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Feldsalat",
 "unit": "g",
 "grams": 100,
-"kcal": 21
+"kcal": 21,
+"protein": 2.0,
+"carbs": 1.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Fenchel",
 "unit": "g",
 "grams": 100,
-"kcal": 31
+"kcal": 31,
+"protein": 1.2,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Gurke",
 "unit": "g",
 "grams": 100,
-"kcal": 15
+"kcal": 15,
+"protein": 0.6,
+"carbs": 2.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Karotten / Möhren",
 "unit": "g",
 "grams": 100,
-"kcal": 41
+"kcal": 41,
+"protein": 0.9,
+"carbs": 8.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kartoffeln gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 72
+"kcal": 72,
+"protein": 2.0,
+"carbs": 15.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kohlrabi",
 "unit": "g",
 "grams": 100,
-"kcal": 27
+"kcal": 27,
+"protein": 2.0,
+"carbs": 4.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kürbis Hokkaido",
 "unit": "g",
 "grams": 100,
-"kcal": 63
+"kcal": 63,
+"protein": 1.7,
+"carbs": 12.0,
+"fat": 0.6
 },
 {
 "category": "Obst & Gemüse",
 "name": "Lauch / Porree",
 "unit": "g",
 "grams": 100,
-"kcal": 31
+"kcal": 31,
+"protein": 2.0,
+"carbs": 3.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Mais (Dose, abgetropft)",
 "unit": "g",
 "grams": 100,
-"kcal": 81
+"kcal": 81,
+"protein": 3.0,
+"carbs": 15.0,
+"fat": 1.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Paprika rot",
 "unit": "g",
 "grams": 100,
-"kcal": 31
+"kcal": 31,
+"protein": 1.0,
+"carbs": 6.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Paprika grün",
 "unit": "g",
 "grams": 100,
-"kcal": 20
+"kcal": 20,
+"protein": 1.0,
+"carbs": 3.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Radieschen",
 "unit": "g",
 "grams": 100,
-"kcal": 16
+"kcal": 16,
+"protein": 1.0,
+"carbs": 2.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Rosenkohl",
 "unit": "g",
 "grams": 100,
-"kcal": 43
+"kcal": 43,
+"protein": 4.5,
+"carbs": 3.5,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Rote Bete gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 44
+"kcal": 44,
+"protein": 1.5,
+"carbs": 8.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Rotkohl",
 "unit": "g",
 "grams": 100,
-"kcal": 29
+"kcal": 29,
+"protein": 1.5,
+"carbs": 4.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Rucola",
 "unit": "g",
 "grams": 100,
-"kcal": 25
+"kcal": 25,
+"protein": 2.5,
+"carbs": 2.0,
+"fat": 0.7
 },
 {
 "category": "Obst & Gemüse",
 "name": "Sauerkraut",
 "unit": "g",
 "grams": 100,
-"kcal": 20
+"kcal": 20,
+"protein": 1.5,
+"carbs": 1.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Sellerie Stange",
 "unit": "g",
 "grams": 100,
-"kcal": 16
+"kcal": 16,
+"protein": 0.7,
+"carbs": 2.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Spargel weiß",
 "unit": "g",
 "grams": 100,
-"kcal": 18
+"kcal": 18,
+"protein": 1.9,
+"carbs": 2.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Spinat",
 "unit": "g",
 "grams": 100,
-"kcal": 23
+"kcal": 23,
+"protein": 2.9,
+"carbs": 1.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Süßkartoffel gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 86
+"kcal": 86,
+"protein": 1.6,
+"carbs": 19.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Tomaten",
 "unit": "g",
 "grams": 100,
-"kcal": 18
+"kcal": 18,
+"protein": 0.9,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Cocktailtomaten",
 "unit": "g",
 "grams": 100,
-"kcal": 20
+"kcal": 20,
+"protein": 1.0,
+"carbs": 3.5,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Zucchini",
 "unit": "g",
 "grams": 100,
-"kcal": 17
+"kcal": 17,
+"protein": 1.5,
+"carbs": 2.0,
+"fat": 0.3
 },
 {
 "category": "Obst & Gemüse",
 "name": "Zwiebeln",
 "unit": "g",
 "grams": 100,
-"kcal": 40
+"kcal": 40,
+"protein": 1.2,
+"carbs": 8.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Knoblauch",
 "unit": "g",
 "grams": 100,
-"kcal": 149
+"kcal": 149,
+"protein": 6.4,
+"carbs": 29.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Oliven grün",
 "unit": "g",
 "grams": 100,
-"kcal": 145
+"kcal": 145,
+"protein": 1.0,
+"carbs": 0.0,
+"fat": 15.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Gewürzgurken",
 "unit": "g",
 "grams": 100,
-"kcal": 20
+"kcal": 20,
+"protein": 0.6,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kopfsalat / Blattsalat",
 "unit": "g",
 "grams": 100,
-"kcal": 14
+"kcal": 14,
+"protein": 1.2,
+"carbs": 1.5,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Mischgemüse (TK)",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 3.0,
+"carbs": 7.0,
+"fat": 0.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Hähnchenbrust roh",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 23.0,
+"carbs": 0.0,
+"fat": 1.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Hähnchenbrust gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 165
+"kcal": 165,
+"protein": 31.0,
+"carbs": 0.0,
+"fat": 4.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Hähnchenschenkel mit Haut gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 25.0,
+"carbs": 0.0,
+"fat": 14.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Putenbrust roh",
 "unit": "g",
 "grams": 100,
-"kcal": 105
+"kcal": 105,
+"protein": 24.0,
+"carbs": 0.0,
+"fat": 1.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Putenbrust gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 30.0,
+"carbs": 0.0,
+"fat": 3.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Rinderhackfleisch",
 "unit": "g",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 19.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Hackfleisch gemischt",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 20.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Rindersteak (Hüfte) gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 28.0,
+"carbs": 0.0,
+"fat": 7.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Rinderfilet",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 21.0,
+"carbs": 0.0,
+"fat": 4.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schweinefilet",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 21.0,
+"carbs": 0.0,
+"fat": 2.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schweinekotelett gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 210
+"kcal": 210,
+"protein": 28.0,
+"carbs": 0.0,
+"fat": 11.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schweinenacken gegrillt",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 24.0,
+"carbs": 0.0,
+"fat": 18.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schweinebauch",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 15.0,
+"carbs": 0.0,
+"fat": 36.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schnitzel paniert gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 20.0,
+"carbs": 12.0,
+"fat": 12.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Gulasch (Fleisch)",
 "unit": "g",
 "grams": 100,
-"kcal": 165
+"kcal": 165,
+"protein": 20.0,
+"carbs": 3.0,
+"fat": 8.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Lammfleisch",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 18.0,
+"carbs": 0.0,
+"fat": 17.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Kochschinken",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 19.0,
+"carbs": 1.0,
+"fat": 3.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Putenbrustaufschnitt",
 "unit": "g",
 "grams": 100,
-"kcal": 100
+"kcal": 100,
+"protein": 20.0,
+"carbs": 1.0,
+"fat": 1.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Salami",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 22.0,
+"carbs": 1.0,
+"fat": 32.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schwarzwälder Schinken",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 26.0,
+"carbs": 1.0,
+"fat": 17.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Lachsschinken",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 22.0,
+"carbs": 1.0,
+"fat": 3.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Leberwurst",
 "unit": "g",
 "grams": 100,
-"kcal": 330
+"kcal": 330,
+"protein": 14.0,
+"carbs": 2.0,
+"fat": 29.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Fleischwurst / Lyoner",
 "unit": "g",
 "grams": 100,
-"kcal": 280
+"kcal": 280,
+"protein": 12.0,
+"carbs": 1.0,
+"fat": 25.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Mortadella",
 "unit": "g",
 "grams": 100,
-"kcal": 310
+"kcal": 310,
+"protein": 15.0,
+"carbs": 1.0,
+"fat": 27.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Bierschinken",
 "unit": "g",
 "grams": 100,
-"kcal": 190
+"kcal": 190,
+"protein": 16.0,
+"carbs": 1.0,
+"fat": 13.5
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Teewurst",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 15.0,
+"carbs": 1.0,
+"fat": 35.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Mettwurst / Mett",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 18.0,
+"carbs": 0.5,
+"fat": 25.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Speck / Bacon",
 "unit": "g",
 "grams": 100,
-"kcal": 450
+"kcal": 450,
+"protein": 15.0,
+"carbs": 1.0,
+"fat": 43.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Bratwurst",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 27.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Wiener Würstchen",
 "unit": "g",
 "grams": 100,
-"kcal": 280
+"kcal": 280,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 25.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Frikadelle / Bulette",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 15.0,
+"carbs": 9.0,
+"fat": 15.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Leberkäse",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 12.0,
+"carbs": 2.0,
+"fat": 27.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Chicken Nuggets",
 "unit": "g",
 "grams": 100,
-"kcal": 270
+"kcal": 270,
+"protein": 15.0,
+"carbs": 17.0,
+"fat": 16.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Gyros (Fleisch)",
 "unit": "g",
 "grams": 100,
-"kcal": 220
+"kcal": 220,
+"protein": 22.0,
+"carbs": 2.0,
+"fat": 14.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Pulled Pork",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 22.0,
+"carbs": 5.0,
+"fat": 10.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Lachs roh",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 13.5
 },
 {
 "category": "Fisch & Seafood",
 "name": "Lachs gebraten",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 25.0,
+"carbs": 0.0,
+"fat": 14.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Thunfisch im eigenen Saft",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 25.0,
+"carbs": 0.0,
+"fat": 1.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Thunfisch in Öl (abgetropft)",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 25.0,
+"carbs": 0.0,
+"fat": 11.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Kabeljau / Seelachs",
 "unit": "g",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 18.0,
+"carbs": 0.0,
+"fat": 0.8
 },
 {
 "category": "Fisch & Seafood",
 "name": "Forelle",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 3.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Matjes",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 16.0,
+"carbs": 0.0,
+"fat": 22.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Hering in Tomatensoße",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 13.0,
+"carbs": 5.0,
+"fat": 12.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Fischstäbchen",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 13.0,
+"carbs": 18.0,
+"fat": 8.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Backfisch paniert",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 14.0,
+"carbs": 15.0,
+"fat": 13.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Makrele geräuchert",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 16.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Surimi",
 "unit": "g",
 "grams": 100,
-"kcal": 95
+"kcal": 95,
+"protein": 8.0,
+"carbs": 13.0,
+"fat": 1.0
 },
 {
 "category": "Fisch & Seafood",
 "name": "Tintenfischringe frittiert",
 "unit": "g",
 "grams": 100,
-"kcal": 210
+"kcal": 210,
+"protein": 11.0,
+"carbs": 17.0,
+"fat": 10.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Milch 1,5 %",
 "unit": "g",
 "grams": 100,
-"kcal": 47
+"kcal": 47,
+"protein": 3.4,
+"carbs": 4.8,
+"fat": 1.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Milch 3,5 %",
 "unit": "g",
 "grams": 100,
-"kcal": 64
+"kcal": 64,
+"protein": 3.3,
+"carbs": 4.7,
+"fat": 3.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Hafermilch / Haferdrink",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 0.5,
+"carbs": 7.0,
+"fat": 1.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Sojadrink",
 "unit": "g",
 "grams": 100,
-"kcal": 39
+"kcal": 39,
+"protein": 3.3,
+"carbs": 2.5,
+"fat": 1.8
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Buttermilch",
 "unit": "g",
 "grams": 100,
-"kcal": 38
+"kcal": 38,
+"protein": 3.3,
+"carbs": 4.0,
+"fat": 0.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Kefir",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 3.3,
+"carbs": 4.0,
+"fat": 3.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Naturjoghurt 1,5 %",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 4.0,
+"carbs": 5.0,
+"fat": 1.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Naturjoghurt 3,5 %",
 "unit": "g",
 "grams": 100,
-"kcal": 66
+"kcal": 66,
+"protein": 3.5,
+"carbs": 4.5,
+"fat": 3.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Griechischer Joghurt 10 %",
 "unit": "g",
 "grams": 100,
-"kcal": 125
+"kcal": 125,
+"protein": 4.0,
+"carbs": 4.0,
+"fat": 10.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Fruchtjoghurt",
 "unit": "g",
 "grams": 100,
-"kcal": 95
+"kcal": 95,
+"protein": 3.5,
+"carbs": 14.0,
+"fat": 2.8
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Magerquark",
 "unit": "g",
 "grams": 100,
-"kcal": 67
+"kcal": 67,
+"protein": 12.0,
+"carbs": 4.0,
+"fat": 0.3
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Quark 20 %",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 12.0,
+"carbs": 3.5,
+"fat": 5.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Speisequark 40 %",
 "unit": "g",
 "grams": 100,
-"kcal": 160
+"kcal": 160,
+"protein": 11.0,
+"carbs": 3.0,
+"fat": 11.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Hüttenkäse",
 "unit": "g",
 "grams": 100,
-"kcal": 98
+"kcal": 98,
+"protein": 12.0,
+"carbs": 3.0,
+"fat": 4.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Frischkäse Doppelrahm",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 5.0,
+"carbs": 3.0,
+"fat": 25.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Mozzarella",
 "unit": "g",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 18.0,
+"carbs": 1.0,
+"fat": 19.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Mozzarella light",
 "unit": "g",
 "grams": 100,
-"kcal": 165
+"kcal": 165,
+"protein": 20.0,
+"carbs": 1.0,
+"fat": 9.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Gouda",
 "unit": "g",
 "grams": 100,
-"kcal": 360
+"kcal": 360,
+"protein": 25.0,
+"carbs": 0.0,
+"fat": 29.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Emmentaler",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 28.0,
+"carbs": 0.0,
+"fat": 30.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Butterkäse",
 "unit": "g",
 "grams": 100,
-"kcal": 330
+"kcal": 330,
+"protein": 21.0,
+"carbs": 0.0,
+"fat": 28.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Camembert",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 20.0,
+"carbs": 0.0,
+"fat": 24.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Feta / Hirtenkäse",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 16.0,
+"carbs": 0.5,
+"fat": 21.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Parmesan",
 "unit": "g",
 "grams": 100,
-"kcal": 390
+"kcal": 390,
+"protein": 33.0,
+"carbs": 0.0,
+"fat": 28.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Harzer Käse",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 27.0,
+"carbs": 0.0,
+"fat": 0.5
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Halloumi",
 "unit": "g",
 "grams": 100,
-"kcal": 320
+"kcal": 320,
+"protein": 21.0,
+"carbs": 2.0,
+"fat": 25.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Käse light (16 % Fett)",
 "unit": "g",
 "grams": 100,
-"kcal": 270
+"kcal": 270,
+"protein": 30.0,
+"carbs": 0.0,
+"fat": 16.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Butter",
 "unit": "g",
 "grams": 100,
-"kcal": 740
+"kcal": 740,
+"protein": 0.7,
+"carbs": 0.6,
+"fat": 83.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Margarine",
 "unit": "g",
 "grams": 100,
-"kcal": 720
+"kcal": 720,
+"protein": 0.2,
+"carbs": 0.4,
+"fat": 80.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Halbfettbutter",
 "unit": "g",
 "grams": 100,
-"kcal": 370
+"kcal": 370,
+"protein": 1.0,
+"carbs": 1.0,
+"fat": 40.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Sahne 30 %",
 "unit": "g",
 "grams": 100,
-"kcal": 290
+"kcal": 290,
+"protein": 2.4,
+"carbs": 3.2,
+"fat": 30.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Saure Sahne / Schmand 24 %",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 2.7,
+"carbs": 3.5,
+"fat": 24.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Crème fraîche",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 2.4,
+"carbs": 2.6,
+"fat": 30.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Kaffeesahne 10 %",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 3.0,
+"carbs": 4.0,
+"fat": 10.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Pudding Schoko",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 3.3,
+"carbs": 17.0,
+"fat": 3.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Milchreis fertig",
 "unit": "g",
 "grams": 100,
-"kcal": 115
+"kcal": 115,
+"protein": 3.5,
+"carbs": 18.0,
+"fat": 3.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Protein-Pudding",
 "unit": "g",
 "grams": 100,
-"kcal": 75
+"kcal": 75,
+"protein": 10.0,
+"carbs": 5.0,
+"fat": 1.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Ei gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 155
+"kcal": 155,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 11.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Rührei mit Butter",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 11.0,
+"carbs": 1.5,
+"fat": 16.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Spiegelei (in Öl)",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 16.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Omelett",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 11.0,
+"carbs": 1.5,
+"fat": 14.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Bratkartoffeln",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 2.5,
+"carbs": 20.0,
+"fat": 6.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Kartoffelpüree",
 "unit": "g",
 "grams": 100,
-"kcal": 85
+"kcal": 85,
+"protein": 2.0,
+"carbs": 13.0,
+"fat": 3.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Pommes frites",
 "unit": "g",
 "grams": 100,
-"kcal": 290
+"kcal": 290,
+"protein": 3.5,
+"carbs": 36.0,
+"fat": 15.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Kroketten",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 3.0,
+"carbs": 25.0,
+"fat": 10.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Kartoffelsalat mit Mayo",
 "unit": "g",
 "grams": 100,
-"kcal": 180
+"kcal": 180,
+"protein": 1.5,
+"carbs": 12.0,
+"fat": 14.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Kartoffelsalat mit Essig & Öl",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 1.8,
+"carbs": 13.0,
+"fat": 6.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Spätzle gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 160
+"kcal": 160,
+"protein": 6.0,
+"carbs": 28.0,
+"fat": 2.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Nudeln gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 5.5,
+"carbs": 30.0,
+"fat": 1.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Nudeln Vollkorn gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 140
+"kcal": 140,
+"protein": 5.5,
+"carbs": 27.0,
+"fat": 1.2
 },
 {
 "category": "Eier & Warmes",
 "name": "Reis gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 130
+"kcal": 130,
+"protein": 2.5,
+"carbs": 29.0,
+"fat": 0.3
 },
 {
 "category": "Eier & Warmes",
 "name": "Basmatireis gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 125
+"kcal": 125,
+"protein": 2.6,
+"carbs": 28.0,
+"fat": 0.3
 },
 {
 "category": "Eier & Warmes",
 "name": "Couscous gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 112
+"kcal": 112,
+"protein": 3.8,
+"carbs": 23.0,
+"fat": 0.2
 },
 {
 "category": "Eier & Warmes",
 "name": "Bulgur gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 85
+"kcal": 85,
+"protein": 3.0,
+"carbs": 19.0,
+"fat": 0.2
 },
 {
 "category": "Eier & Warmes",
 "name": "Quinoa gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 4.4,
+"carbs": 21.0,
+"fat": 1.9
 },
 {
 "category": "Eier & Warmes",
 "name": "Linsen gekocht",
 "unit": "g",
 "grams": 100,
-"kcal": 115
+"kcal": 115,
+"protein": 9.0,
+"carbs": 17.0,
+"fat": 0.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Kichererbsen (Dose)",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 7.0,
+"carbs": 16.0,
+"fat": 2.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Kidneybohnen (Dose)",
 "unit": "g",
 "grams": 100,
-"kcal": 95
+"kcal": 95,
+"protein": 7.0,
+"carbs": 14.0,
+"fat": 0.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Tofu natur",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 14.0,
+"carbs": 1.0,
+"fat": 7.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Spaghetti Bolognese",
 "unit": "g",
 "grams": 100,
-"kcal": 140
+"kcal": 140,
+"protein": 7.0,
+"carbs": 17.0,
+"fat": 5.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Lasagne",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 8.0,
+"carbs": 13.0,
+"fat": 7.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Chili con Carne",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 8.0,
+"carbs": 9.0,
+"fat": 4.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Gulaschsuppe",
 "unit": "g",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 5.0,
+"carbs": 5.0,
+"fat": 4.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Erbsensuppe / Linseneintopf",
 "unit": "g",
 "grams": 100,
-"kcal": 90
+"kcal": 90,
+"protein": 5.0,
+"carbs": 10.0,
+"fat": 3.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Kartoffelsuppe",
 "unit": "g",
 "grams": 100,
-"kcal": 70
+"kcal": 70,
+"protein": 2.0,
+"carbs": 9.0,
+"fat": 3.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Hühnersuppe mit Nudeln",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 3.0,
+"carbs": 5.0,
+"fat": 1.3
 },
 {
 "category": "Eier & Warmes",
 "name": "Tomatensuppe",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 1.2,
+"carbs": 7.0,
+"fat": 2.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Gemüsepfanne",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 2.0,
+"carbs": 6.0,
+"fat": 3.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Risotto",
 "unit": "g",
 "grams": 100,
-"kcal": 140
+"kcal": 140,
+"protein": 3.0,
+"carbs": 22.0,
+"fat": 4.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Käsespätzle",
 "unit": "g",
 "grams": 100,
-"kcal": 210
+"kcal": 210,
+"protein": 9.0,
+"carbs": 22.0,
+"fat": 10.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Maultaschen",
 "unit": "g",
 "grams": 100,
-"kcal": 190
+"kcal": 190,
+"protein": 8.0,
+"carbs": 22.0,
+"fat": 8.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Pizza Margherita",
 "unit": "g",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 10.0,
+"carbs": 30.0,
+"fat": 9.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Pizza Salami",
 "unit": "g",
 "grams": 100,
-"kcal": 270
+"kcal": 270,
+"protein": 11.0,
+"carbs": 29.0,
+"fat": 12.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Tiefkühlpizza",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 9.0,
+"carbs": 28.0,
+"fat": 10.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Flammkuchen",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 8.0,
+"carbs": 28.0,
+"fat": 13.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Gebratene Nudeln (Asia)",
 "unit": "g",
 "grams": 100,
-"kcal": 170
+"kcal": 170,
+"protein": 6.0,
+"carbs": 24.0,
+"fat": 5.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Gebratener Reis (Asia)",
 "unit": "g",
 "grams": 100,
-"kcal": 165
+"kcal": 165,
+"protein": 5.0,
+"carbs": 24.0,
+"fat": 5.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Curry mit Hähnchen und Reis",
 "unit": "g",
 "grams": 100,
-"kcal": 140
+"kcal": 140,
+"protein": 8.0,
+"carbs": 15.0,
+"fat": 5.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Sushi gemischt",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 6.0,
+"carbs": 28.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Vollkornbrot",
 "unit": "g",
 "grams": 100,
-"kcal": 220
+"kcal": 220,
+"protein": 7.0,
+"carbs": 39.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Roggenmischbrot",
 "unit": "g",
 "grams": 100,
-"kcal": 215
+"kcal": 215,
+"protein": 6.5,
+"carbs": 43.0,
+"fat": 1.2
 },
 {
 "category": "Brot & Backwaren",
 "name": "Weizenmischbrot",
 "unit": "g",
 "grams": 100,
-"kcal": 235
+"kcal": 235,
+"protein": 7.5,
+"carbs": 46.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Toastbrot",
 "unit": "g",
 "grams": 100,
-"kcal": 265
+"kcal": 265,
+"protein": 8.0,
+"carbs": 48.0,
+"fat": 4.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Vollkorntoast",
 "unit": "g",
 "grams": 100,
-"kcal": 245
+"kcal": 245,
+"protein": 9.0,
+"carbs": 41.0,
+"fat": 4.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Pumpernickel",
 "unit": "g",
 "grams": 100,
-"kcal": 190
+"kcal": 190,
+"protein": 5.5,
+"carbs": 38.0,
+"fat": 1.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Knäckebrot",
 "unit": "g",
 "grams": 100,
-"kcal": 340
+"kcal": 340,
+"protein": 10.0,
+"carbs": 65.0,
+"fat": 2.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Baguette",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 8.5,
+"carbs": 52.0,
+"fat": 1.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Ciabatta",
 "unit": "g",
 "grams": 100,
-"kcal": 270
+"kcal": 270,
+"protein": 9.0,
+"carbs": 52.0,
+"fat": 3.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Laugengebäck",
 "unit": "g",
 "grams": 100,
-"kcal": 290
+"kcal": 290,
+"protein": 8.0,
+"carbs": 57.0,
+"fat": 2.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Wrap / Tortilla",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 8.0,
+"carbs": 50.0,
+"fat": 7.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Fladenbrot",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 8.5,
+"carbs": 50.0,
+"fat": 2.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Zwieback",
 "unit": "g",
 "grams": 100,
-"kcal": 390
+"kcal": 390,
+"protein": 10.0,
+"carbs": 72.0,
+"fat": 5.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Reiswaffeln",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 8.0,
+"carbs": 80.0,
+"fat": 3.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Haferflocken",
 "unit": "g",
 "grams": 100,
-"kcal": 370
+"kcal": 370,
+"protein": 13.5,
+"carbs": 59.0,
+"fat": 7.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Müsli ungesüßt",
 "unit": "g",
 "grams": 100,
-"kcal": 360
+"kcal": 360,
+"protein": 10.0,
+"carbs": 60.0,
+"fat": 7.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Knuspermüsli",
 "unit": "g",
 "grams": 100,
-"kcal": 440
+"kcal": 440,
+"protein": 8.0,
+"carbs": 64.0,
+"fat": 16.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Cornflakes",
 "unit": "g",
 "grams": 100,
-"kcal": 370
+"kcal": 370,
+"protein": 7.0,
+"carbs": 84.0,
+"fat": 0.9
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Granola",
 "unit": "g",
 "grams": 100,
-"kcal": 450
+"kcal": 450,
+"protein": 10.0,
+"carbs": 60.0,
+"fat": 18.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Chiasamen",
 "unit": "g",
 "grams": 100,
-"kcal": 490
+"kcal": 490,
+"protein": 17.0,
+"carbs": 8.0,
+"fat": 31.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Leinsamen",
 "unit": "g",
 "grams": 100,
-"kcal": 530
+"kcal": 530,
+"protein": 18.0,
+"carbs": 2.0,
+"fat": 42.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Nudeln roh",
 "unit": "g",
 "grams": 100,
-"kcal": 355
+"kcal": 355,
+"protein": 12.5,
+"carbs": 71.0,
+"fat": 1.5
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Reis roh",
 "unit": "g",
 "grams": 100,
-"kcal": 350
+"kcal": 350,
+"protein": 7.0,
+"carbs": 78.0,
+"fat": 0.6
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Mehl Weizen",
 "unit": "g",
 "grams": 100,
-"kcal": 340
+"kcal": 340,
+"protein": 10.0,
+"carbs": 71.0,
+"fat": 1.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Zucker",
 "unit": "g",
 "grams": 100,
-"kcal": 400
+"kcal": 400,
+"protein": 0.0,
+"carbs": 100.0,
+"fat": 0.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Honig",
 "unit": "g",
 "grams": 100,
-"kcal": 305
+"kcal": 305,
+"protein": 0.4,
+"carbs": 81.0,
+"fat": 0.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Marmelade / Konfitüre",
 "unit": "g",
 "grams": 100,
-"kcal": 250
+"kcal": 250,
+"protein": 0.4,
+"carbs": 61.0,
+"fat": 0.1
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Nuss-Nougat-Creme",
 "unit": "g",
 "grams": 100,
-"kcal": 540
+"kcal": 540,
+"protein": 6.0,
+"carbs": 57.0,
+"fat": 31.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Erdnussbutter",
 "unit": "g",
 "grams": 100,
-"kcal": 600
+"kcal": 600,
+"protein": 25.0,
+"carbs": 13.0,
+"fat": 50.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Proteinpulver (Whey)",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 75.0,
+"carbs": 8.0,
+"fat": 5.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Haselnüsse",
 "unit": "g",
 "grams": 100,
-"kcal": 640
+"kcal": 640,
+"protein": 15.0,
+"carbs": 10.0,
+"fat": 61.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kürbiskerne",
 "unit": "g",
 "grams": 100,
-"kcal": 560
+"kcal": 560,
+"protein": 30.0,
+"carbs": 5.0,
+"fat": 49.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Sonnenblumenkerne",
 "unit": "g",
 "grams": 100,
-"kcal": 580
+"kcal": 580,
+"protein": 21.0,
+"carbs": 12.0,
+"fat": 50.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kartoffelchips",
 "unit": "g",
 "grams": 100,
-"kcal": 540
+"kcal": 540,
+"protein": 6.0,
+"carbs": 50.0,
+"fat": 35.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tortilla-Chips",
 "unit": "g",
 "grams": 100,
-"kcal": 490
+"kcal": 490,
+"protein": 7.0,
+"carbs": 60.0,
+"fat": 25.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Salzstangen / Brezeln",
 "unit": "g",
 "grams": 100,
-"kcal": 380
+"kcal": 380,
+"protein": 10.0,
+"carbs": 78.0,
+"fat": 1.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Popcorn gesalzen",
 "unit": "g",
 "grams": 100,
-"kcal": 480
+"kcal": 480,
+"protein": 9.0,
+"carbs": 55.0,
+"fat": 25.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Popcorn süß",
 "unit": "g",
 "grams": 100,
-"kcal": 460
+"kcal": 460,
+"protein": 4.0,
+"carbs": 74.0,
+"fat": 16.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Vollmilchschokolade",
 "unit": "g",
 "grams": 100,
-"kcal": 540
+"kcal": 540,
+"protein": 7.0,
+"carbs": 56.0,
+"fat": 31.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Weiße Schokolade",
 "unit": "g",
 "grams": 100,
-"kcal": 560
+"kcal": 560,
+"protein": 6.0,
+"carbs": 58.0,
+"fat": 33.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Gummibärchen",
 "unit": "g",
 "grams": 100,
-"kcal": 340
+"kcal": 340,
+"protein": 7.0,
+"carbs": 77.0,
+"fat": 0.2
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Lakritz",
 "unit": "g",
 "grams": 100,
-"kcal": 350
+"kcal": 350,
+"protein": 4.0,
+"carbs": 80.0,
+"fat": 0.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kekse / Butterkekse",
 "unit": "g",
 "grams": 100,
-"kcal": 440
+"kcal": 440,
+"protein": 7.0,
+"carbs": 72.0,
+"fat": 13.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Schokokekse",
 "unit": "g",
 "grams": 100,
-"kcal": 490
+"kcal": 490,
+"protein": 6.0,
+"carbs": 65.0,
+"fat": 23.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Waffeln mit Schokolade",
 "unit": "g",
 "grams": 100,
-"kcal": 520
+"kcal": 520,
+"protein": 6.0,
+"carbs": 60.0,
+"fat": 28.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Müsliriegel",
 "unit": "g",
 "grams": 100,
-"kcal": 420
+"kcal": 420,
+"protein": 6.0,
+"carbs": 66.0,
+"fat": 14.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Proteinriegel",
 "unit": "g",
 "grams": 100,
-"kcal": 360
+"kcal": 360,
+"protein": 30.0,
+"carbs": 35.0,
+"fat": 12.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Speiseeis Milcheis",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 3.5,
+"carbs": 24.0,
+"fat": 10.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Sorbet",
 "unit": "g",
 "grams": 100,
-"kcal": 130
+"kcal": 130,
+"protein": 0.3,
+"carbs": 32.0,
+"fat": 0.1
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Marmorkuchen",
 "unit": "g",
 "grams": 100,
-"kcal": 400
+"kcal": 400,
+"protein": 5.5,
+"carbs": 50.0,
+"fat": 20.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Käsekuchen",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 7.0,
+"carbs": 28.0,
+"fat": 13.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Obstkuchen (Hefeteig)",
 "unit": "g",
 "grams": 100,
-"kcal": 200
+"kcal": 200,
+"protein": 4.0,
+"carbs": 32.0,
+"fat": 6.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Schwarzwälder Kirschtorte",
 "unit": "g",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 4.0,
+"carbs": 30.0,
+"fat": 18.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Apfelkuchen",
 "unit": "g",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 3.0,
+"carbs": 35.0,
+"fat": 10.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Donut",
 "unit": "g",
 "grams": 100,
-"kcal": 420
+"kcal": 420,
+"protein": 5.0,
+"carbs": 50.0,
+"fat": 22.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Croissant",
 "unit": "g",
 "grams": 100,
-"kcal": 410
+"kcal": 410,
+"protein": 8.0,
+"carbs": 45.0,
+"fat": 21.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Berliner / Krapfen",
 "unit": "g",
 "grams": 100,
-"kcal": 340
+"kcal": 340,
+"protein": 6.0,
+"carbs": 47.0,
+"fat": 14.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tiramisu",
 "unit": "g",
 "grams": 100,
-"kcal": 280
+"kcal": 280,
+"protein": 5.0,
+"carbs": 28.0,
+"fat": 16.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Ketchup",
 "unit": "g",
 "grams": 100,
-"kcal": 110
+"kcal": 110,
+"protein": 1.2,
+"carbs": 25.0,
+"fat": 0.2
 },
 {
 "category": "Saucen & Dips",
 "name": "Mayonnaise",
 "unit": "g",
 "grams": 100,
-"kcal": 680
+"kcal": 680,
+"protein": 1.0,
+"carbs": 2.0,
+"fat": 75.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Salatmayonnaise 50 %",
 "unit": "g",
 "grams": 100,
-"kcal": 480
+"kcal": 480,
+"protein": 1.0,
+"carbs": 6.0,
+"fat": 50.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Senf",
 "unit": "g",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 6.0,
+"carbs": 5.0,
+"fat": 4.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Remoulade",
 "unit": "g",
 "grams": 100,
-"kcal": 500
+"kcal": 500,
+"protein": 1.0,
+"carbs": 6.0,
+"fat": 52.0
 },
 {
 "category": "Saucen & Dips",
 "name": "BBQ Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 1.0,
+"carbs": 35.0,
+"fat": 0.5
 },
 {
 "category": "Saucen & Dips",
 "name": "Currysauce / Curryketchup",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 1.2,
+"carbs": 27.0,
+"fat": 0.5
 },
 {
 "category": "Saucen & Dips",
 "name": "Knoblauchsoße / Tzatziki",
 "unit": "g",
 "grams": 100,
-"kcal": 130
+"kcal": 130,
+"protein": 4.0,
+"carbs": 4.0,
+"fat": 10.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Kräuterquark",
 "unit": "g",
 "grams": 100,
-"kcal": 120
+"kcal": 120,
+"protein": 9.0,
+"carbs": 4.0,
+"fat": 7.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Hummus",
 "unit": "g",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 8.0,
+"carbs": 14.0,
+"fat": 19.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Pesto Genovese",
 "unit": "g",
 "grams": 100,
-"kcal": 480
+"kcal": 480,
+"protein": 5.0,
+"carbs": 6.0,
+"fat": 48.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Tomatensoße (Glas)",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 1.5,
+"carbs": 8.0,
+"fat": 2.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Bratensoße",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 1.5,
+"carbs": 6.0,
+"fat": 2.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Sojasoße",
 "unit": "g",
 "grams": 100,
-"kcal": 60
+"kcal": 60,
+"protein": 8.0,
+"carbs": 7.0,
+"fat": 0.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Salatdressing Joghurt",
 "unit": "g",
 "grams": 100,
-"kcal": 130
+"kcal": 130,
+"protein": 2.0,
+"carbs": 8.0,
+"fat": 10.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Salatdressing French / Caesar",
 "unit": "g",
 "grams": 100,
-"kcal": 400
+"kcal": 400,
+"protein": 1.0,
+"carbs": 8.0,
+"fat": 40.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Olivenöl / Rapsöl",
 "unit": "g",
 "grams": 100,
-"kcal": 880
+"kcal": 880,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 100.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Sweet-Chili-Soße",
 "unit": "g",
 "grams": 100,
-"kcal": 210
+"kcal": 210,
+"protein": 0.5,
+"carbs": 50.0,
+"fat": 0.5
 },
 {
 "category": "Saucen & Dips",
 "name": "Hollandaise",
 "unit": "g",
 "grams": 100,
-"kcal": 480
+"kcal": 480,
+"protein": 2.0,
+"carbs": 3.0,
+"fat": 50.0
 },
 {
 "category": "Getränke",
 "name": "Cola",
 "unit": "g",
 "grams": 100,
-"kcal": 42
+"kcal": 42,
+"protein": 0.0,
+"carbs": 10.6,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Cola Zero / Light",
 "unit": "g",
 "grams": 100,
-"kcal": 1
+"kcal": 1,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Limonade / Fanta",
 "unit": "g",
 "grams": 100,
-"kcal": 40
+"kcal": 40,
+"protein": 0.0,
+"carbs": 10.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Apfelschorle",
 "unit": "g",
 "grams": 100,
-"kcal": 24
+"kcal": 24,
+"protein": 0.0,
+"carbs": 6.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Apfelsaft",
 "unit": "g",
 "grams": 100,
-"kcal": 46
+"kcal": 46,
+"protein": 0.1,
+"carbs": 11.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Orangensaft",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 0.7,
+"carbs": 9.5,
+"fat": 0.2
 },
 {
 "category": "Getränke",
 "name": "Multivitaminsaft",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 0.3,
+"carbs": 12.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Eistee",
 "unit": "g",
 "grams": 100,
-"kcal": 28
+"kcal": 28,
+"protein": 0.0,
+"carbs": 7.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Energy Drink",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 0.0,
+"carbs": 11.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Bier Pils",
 "unit": "g",
 "grams": 100,
-"kcal": 42
+"kcal": 42,
+"protein": 0.5,
+"carbs": 3.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Bier alkoholfrei",
 "unit": "g",
 "grams": 100,
-"kcal": 25
+"kcal": 25,
+"protein": 0.4,
+"carbs": 5.5,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Radler",
 "unit": "g",
 "grams": 100,
-"kcal": 35
+"kcal": 35,
+"protein": 0.3,
+"carbs": 6.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Weißbier / Weizen",
 "unit": "g",
 "grams": 100,
-"kcal": 45
+"kcal": 45,
+"protein": 0.5,
+"carbs": 3.5,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Rotwein",
 "unit": "g",
 "grams": 100,
-"kcal": 85
+"kcal": 85,
+"protein": 0.1,
+"carbs": 0.5,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Weißwein trocken",
 "unit": "g",
 "grams": 100,
-"kcal": 75
+"kcal": 75,
+"protein": 0.1,
+"carbs": 0.5,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Sekt",
 "unit": "g",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 0.2,
+"carbs": 5.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Aperol Spritz",
 "unit": "g",
 "grams": 100,
-"kcal": 90
+"kcal": 90,
+"protein": 0.0,
+"carbs": 9.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Spirituosen 40 %",
 "unit": "g",
 "grams": 100,
-"kcal": 230
+"kcal": 230,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Kaffee schwarz",
 "unit": "g",
 "grams": 100,
-"kcal": 2
+"kcal": 2,
+"protein": 0.2,
+"carbs": 0.2,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Cappuccino",
 "unit": "g",
 "grams": 100,
-"kcal": 35
+"kcal": 35,
+"protein": 1.8,
+"carbs": 2.5,
+"fat": 1.8
 },
 {
 "category": "Getränke",
 "name": "Latte Macchiato",
 "unit": "g",
 "grams": 100,
-"kcal": 50
+"kcal": 50,
+"protein": 2.5,
+"carbs": 3.5,
+"fat": 2.6
 },
 {
 "category": "Getränke",
 "name": "Kakao (mit Milch)",
 "unit": "g",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 3.5,
+"carbs": 11.0,
+"fat": 3.0
 },
 {
 "category": "Getränke",
 "name": "Smoothie",
 "unit": "g",
 "grams": 100,
-"kcal": 55
+"kcal": 55,
+"protein": 0.6,
+"carbs": 12.0,
+"fat": 0.2
 },
 {
 "category": "Getränke",
 "name": "Proteinshake (mit Wasser)",
 "unit": "g",
 "grams": 100,
-"kcal": 35
+"kcal": 35,
+"protein": 7.5,
+"carbs": 1.0,
+"fat": 0.5
 },
 {
 "category": "Getränke",
 "name": "Wasser / Tee ungesüßt",
 "unit": "g",
 "grams": 100,
-"kcal": 0
+"kcal": 0,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Banane (1 Stück, mittel)",
 "unit": "stk",
 "grams": 120,
-"kcal": 105
+"kcal": 105,
+"protein": 1.3,
+"carbs": 24.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Orange (1 Stück)",
 "unit": "stk",
 "grams": 180,
-"kcal": 85
+"kcal": 85,
+"protein": 1.6,
+"carbs": 18.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Mandarine / Clementine (1 Stück)",
 "unit": "stk",
 "grams": 70,
-"kcal": 33
+"kcal": 33,
+"protein": 0.6,
+"carbs": 7.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kiwi (1 Stück)",
 "unit": "stk",
 "grams": 75,
-"kcal": 46
+"kcal": 46,
+"protein": 0.8,
+"carbs": 9.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pfirsich / Nektarine (1 Stück)",
 "unit": "stk",
 "grams": 150,
-"kcal": 63
+"kcal": 63,
+"protein": 1.4,
+"carbs": 14.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Pflaume (1 Stück)",
 "unit": "stk",
 "grams": 35,
-"kcal": 16
+"kcal": 16,
+"protein": 0.3,
+"carbs": 3.5,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Mango (1 Stück)",
 "unit": "stk",
 "grams": 300,
-"kcal": 180
+"kcal": 180,
+"protein": 2.4,
+"carbs": 42.0,
+"fat": 1.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Avocado (1 Stück)",
 "unit": "stk",
 "grams": 150,
-"kcal": 240
+"kcal": 240,
+"protein": 3.0,
+"carbs": 3.0,
+"fat": 22.0
 },
 {
 "category": "Obst & Gemüse",
 "name": "Handvoll Weintrauben",
 "unit": "stk",
 "grams": 80,
-"kcal": 55
+"kcal": 55,
+"protein": 0.6,
+"carbs": 13.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Schale Erdbeeren",
 "unit": "stk",
 "grams": 150,
-"kcal": 48
+"kcal": 48,
+"protein": 1.0,
+"carbs": 9.0,
+"fat": 0.6
 },
 {
 "category": "Obst & Gemüse",
 "name": "Karotte (1 Stück)",
 "unit": "stk",
 "grams": 80,
-"kcal": 33
+"kcal": 33,
+"protein": 0.7,
+"carbs": 6.5,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Tomate (1 Stück)",
 "unit": "stk",
 "grams": 100,
-"kcal": 18
+"kcal": 18,
+"protein": 0.9,
+"carbs": 3.0,
+"fat": 0.2
 },
 {
 "category": "Obst & Gemüse",
 "name": "Paprika (1 Stück)",
 "unit": "stk",
 "grams": 160,
-"kcal": 50
+"kcal": 50,
+"protein": 1.6,
+"carbs": 10.0,
+"fat": 0.5
 },
 {
 "category": "Obst & Gemüse",
 "name": "Gurke (1 Stück)",
 "unit": "stk",
 "grams": 400,
-"kcal": 60
+"kcal": 60,
+"protein": 2.4,
+"carbs": 8.0,
+"fat": 0.4
 },
 {
 "category": "Obst & Gemüse",
 "name": "Kartoffel (1 mittel, gekocht)",
 "unit": "stk",
 "grams": 100,
-"kcal": 72
+"kcal": 72,
+"protein": 2.0,
+"carbs": 15.0,
+"fat": 0.1
 },
 {
 "category": "Obst & Gemüse",
 "name": "Maiskolben gekocht",
 "unit": "stk",
 "grams": 200,
-"kcal": 190
+"kcal": 190,
+"protein": 6.0,
+"carbs": 38.0,
+"fat": 2.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Ei (1 Stück, M)",
 "unit": "stk",
 "grams": 58,
-"kcal": 85
+"kcal": 85,
+"protein": 7.5,
+"carbs": 0.5,
+"fat": 6.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Rührei aus 2 Eiern",
 "unit": "stk",
 "grams": 130,
-"kcal": 230
+"kcal": 230,
+"protein": 15.0,
+"carbs": 2.0,
+"fat": 17.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Spiegelei (1 Stück)",
 "unit": "stk",
 "grams": 60,
-"kcal": 110
+"kcal": 110,
+"protein": 7.5,
+"carbs": 0.5,
+"fat": 9.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Nudeln (gekocht)",
 "unit": "stk",
 "grams": 250,
-"kcal": 375
+"kcal": 375,
+"protein": 14.0,
+"carbs": 75.0,
+"fat": 2.5
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Reis (gekocht)",
 "unit": "stk",
 "grams": 200,
-"kcal": 260
+"kcal": 260,
+"protein": 5.0,
+"carbs": 58.0,
+"fat": 0.6
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Pommes (mittel)",
 "unit": "stk",
 "grams": 150,
-"kcal": 435
+"kcal": 435,
+"protein": 5.0,
+"carbs": 54.0,
+"fat": 22.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Bratkartoffeln",
 "unit": "stk",
 "grams": 200,
-"kcal": 300
+"kcal": 300,
+"protein": 5.0,
+"carbs": 40.0,
+"fat": 13.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Kartoffelsalat (Mayo)",
 "unit": "stk",
 "grams": 200,
-"kcal": 360
+"kcal": 360,
+"protein": 3.0,
+"carbs": 24.0,
+"fat": 28.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Teller Spaghetti Bolognese",
 "unit": "stk",
 "grams": 450,
-"kcal": 630
+"kcal": 630,
+"protein": 32.0,
+"carbs": 77.0,
+"fat": 22.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Lasagne",
 "unit": "stk",
 "grams": 400,
-"kcal": 600
+"kcal": 600,
+"protein": 32.0,
+"carbs": 52.0,
+"fat": 30.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Teller Chili con Carne",
 "unit": "stk",
 "grams": 400,
-"kcal": 440
+"kcal": 440,
+"protein": 32.0,
+"carbs": 36.0,
+"fat": 18.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Teller Suppe/Eintopf",
 "unit": "stk",
 "grams": 350,
-"kcal": 300
+"kcal": 300,
+"protein": 14.0,
+"carbs": 30.0,
+"fat": 12.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Käsespätzle",
 "unit": "stk",
 "grams": 350,
-"kcal": 735
+"kcal": 735,
+"protein": 32.0,
+"carbs": 77.0,
+"fat": 35.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Maultaschen (3 Stück)",
 "unit": "stk",
 "grams": 240,
-"kcal": 456
+"kcal": 456,
+"protein": 19.0,
+"carbs": 53.0,
+"fat": 19.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Pizza Margherita (ganze)",
 "unit": "stk",
 "grams": 350,
-"kcal": 875
+"kcal": 875,
+"protein": 35.0,
+"carbs": 105.0,
+"fat": 33.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Pizza Salami (ganze)",
 "unit": "stk",
 "grams": 380,
-"kcal": 1030
+"kcal": 1030,
+"protein": 42.0,
+"carbs": 110.0,
+"fat": 46.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Tiefkühlpizza (ganze)",
 "unit": "stk",
 "grams": 350,
-"kcal": 840
+"kcal": 840,
+"protein": 32.0,
+"carbs": 98.0,
+"fat": 35.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Flammkuchen (ganzer)",
 "unit": "stk",
 "grams": 300,
-"kcal": 780
+"kcal": 780,
+"protein": 24.0,
+"carbs": 84.0,
+"fat": 39.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Sushi (8 Stück Maki)",
 "unit": "stk",
 "grams": 200,
-"kcal": 300
+"kcal": 300,
+"protein": 10.0,
+"carbs": 60.0,
+"fat": 2.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Portion Gebratene Nudeln",
 "unit": "stk",
 "grams": 400,
-"kcal": 680
+"kcal": 680,
+"protein": 24.0,
+"carbs": 96.0,
+"fat": 22.0
 },
 {
 "category": "Eier & Warmes",
 "name": "Fischstäbchen (1 Stück)",
 "unit": "stk",
 "grams": 30,
-"kcal": 60
+"kcal": 60,
+"protein": 4.0,
+"carbs": 5.4,
+"fat": 2.4
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Bratwurst (1 Stück)",
 "unit": "stk",
 "grams": 100,
-"kcal": 300
+"kcal": 300,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 27.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Wiener Würstchen (1 Paar)",
 "unit": "stk",
 "grams": 100,
-"kcal": 280
+"kcal": 280,
+"protein": 13.0,
+"carbs": 1.0,
+"fat": 25.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Frikadelle (1 Stück)",
 "unit": "stk",
 "grams": 100,
-"kcal": 240
+"kcal": 240,
+"protein": 15.0,
+"carbs": 9.0,
+"fat": 15.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Schnitzel paniert (1 Stück)",
 "unit": "stk",
 "grams": 180,
-"kcal": 430
+"kcal": 430,
+"protein": 36.0,
+"carbs": 22.0,
+"fat": 22.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Hähnchenbrustfilet gebraten (1 Stück)",
 "unit": "stk",
 "grams": 150,
-"kcal": 248
+"kcal": 248,
+"protein": 46.0,
+"carbs": 0.0,
+"fat": 6.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Scheibe Kochschinken",
 "unit": "stk",
 "grams": 20,
-"kcal": 22
+"kcal": 22,
+"protein": 3.8,
+"carbs": 0.2,
+"fat": 0.7
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Scheibe Salami",
 "unit": "stk",
 "grams": 8,
-"kcal": 30
+"kcal": 30,
+"protein": 1.8,
+"carbs": 0.1,
+"fat": 2.6
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Scheibe Leberkäse",
 "unit": "stk",
 "grams": 120,
-"kcal": 360
+"kcal": 360,
+"protein": 14.0,
+"carbs": 2.4,
+"fat": 32.0
 },
 {
 "category": "Fleisch & Wurst",
 "name": "Leberkäsbrötchen",
 "unit": "stk",
 "grams": 200,
-"kcal": 540
+"kcal": 540,
+"protein": 20.0,
+"carbs": 45.0,
+"fat": 28.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Scheibe Gouda",
 "unit": "stk",
 "grams": 25,
-"kcal": 90
+"kcal": 90,
+"protein": 6.3,
+"carbs": 0.0,
+"fat": 7.3
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Scheibe Käse light",
 "unit": "stk",
 "grams": 25,
-"kcal": 68
+"kcal": 68,
+"protein": 7.5,
+"carbs": 0.0,
+"fat": 4.0
 },
 {
 "category": "Milchprodukte & Snacks",
-"name": "Becher Joghurt 150 g",
+"name": "Becher Naturjoghurt 1,5 % (150 g)",
 "unit": "stk",
 "grams": 150,
-"kcal": 100
+"kcal": 75,
+"protein": 6.0,
+"carbs": 7.5,
+"fat": 2.3
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Becher Fruchtjoghurt 150 g",
 "unit": "stk",
 "grams": 150,
-"kcal": 143
+"kcal": 143,
+"protein": 5.3,
+"carbs": 21.0,
+"fat": 4.2
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Becher Skyr 450 g",
 "unit": "stk",
 "grams": 450,
-"kcal": 284
+"kcal": 284,
+"protein": 50.0,
+"carbs": 18.0,
+"fat": 1.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Becher Magerquark 250 g",
 "unit": "stk",
 "grams": 250,
-"kcal": 168
+"kcal": 168,
+"protein": 30.0,
+"carbs": 10.0,
+"fat": 0.8
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Kugel Mozzarella 125 g",
 "unit": "stk",
 "grams": 125,
-"kcal": 313
+"kcal": 313,
+"protein": 23.0,
+"carbs": 1.0,
+"fat": 24.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Butter für 1 Scheibe Brot",
 "unit": "stk",
 "grams": 10,
-"kcal": 74
+"kcal": 74,
+"protein": 0.1,
+"carbs": 0.1,
+"fat": 8.3
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Glas Milch 1,5 % (200 ml)",
 "unit": "stk",
 "grams": 200,
-"kcal": 94
+"kcal": 94,
+"protein": 6.8,
+"carbs": 9.6,
+"fat": 3.0
 },
 {
 "category": "Milchprodukte & Snacks",
 "name": "Becher Pudding",
 "unit": "stk",
 "grams": 125,
-"kcal": 138
+"kcal": 138,
+"protein": 4.0,
+"carbs": 21.0,
+"fat": 3.8
 },
 {
 "category": "Brot & Backwaren",
 "name": "Scheibe Vollkornbrot",
 "unit": "stk",
 "grams": 50,
-"kcal": 110
+"kcal": 110,
+"protein": 3.5,
+"carbs": 19.5,
+"fat": 0.8
 },
 {
 "category": "Brot & Backwaren",
 "name": "Scheibe Mischbrot",
 "unit": "stk",
 "grams": 45,
-"kcal": 100
+"kcal": 100,
+"protein": 3.0,
+"carbs": 19.5,
+"fat": 0.6
 },
 {
 "category": "Brot & Backwaren",
 "name": "Scheibe Toast",
 "unit": "stk",
 "grams": 25,
-"kcal": 66
+"kcal": 66,
+"protein": 2.0,
+"carbs": 12.0,
+"fat": 1.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Scheibe Knäckebrot",
 "unit": "stk",
 "grams": 10,
-"kcal": 34
+"kcal": 34,
+"protein": 1.0,
+"carbs": 6.5,
+"fat": 0.2
 },
 {
 "category": "Brot & Backwaren",
 "name": "Laugenbrezel",
 "unit": "stk",
 "grams": 80,
-"kcal": 230
+"kcal": 230,
+"protein": 6.5,
+"carbs": 46.0,
+"fat": 2.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Laugenbrötchen",
 "unit": "stk",
 "grams": 70,
-"kcal": 200
+"kcal": 200,
+"protein": 5.5,
+"carbs": 40.0,
+"fat": 1.8
 },
 {
 "category": "Brot & Backwaren",
 "name": "Vollkornbrötchen",
 "unit": "stk",
 "grams": 70,
-"kcal": 170
+"kcal": 170,
+"protein": 6.0,
+"carbs": 30.0,
+"fat": 2.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Mehrkornbrötchen",
 "unit": "stk",
 "grams": 70,
-"kcal": 190
+"kcal": 190,
+"protein": 6.5,
+"carbs": 31.0,
+"fat": 3.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Wrap / Tortilla (1 Stück)",
 "unit": "stk",
 "grams": 60,
-"kcal": 180
+"kcal": 180,
+"protein": 5.0,
+"carbs": 30.0,
+"fat": 4.5
 },
 {
 "category": "Brot & Backwaren",
 "name": "Reiswaffel (1 Stück)",
 "unit": "stk",
 "grams": 8,
-"kcal": 30
+"kcal": 30,
+"protein": 0.6,
+"carbs": 6.4,
+"fat": 0.2
 },
 {
 "category": "Brot & Backwaren",
 "name": "Belegtes Brötchen Bäcker Ei",
 "unit": "stk",
 "grams": 130,
-"kcal": 330
+"kcal": 330,
+"protein": 13.0,
+"carbs": 36.0,
+"fat": 14.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Belegtes Brötchen Bäcker Mett",
 "unit": "stk",
 "grams": 130,
-"kcal": 380
+"kcal": 380,
+"protein": 20.0,
+"carbs": 35.0,
+"fat": 17.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Fischbrötchen Matjes",
 "unit": "stk",
 "grams": 150,
-"kcal": 380
+"kcal": 380,
+"protein": 15.0,
+"carbs": 35.0,
+"fat": 16.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Fischbrötchen Backfisch",
 "unit": "stk",
 "grams": 180,
-"kcal": 450
+"kcal": 450,
+"protein": 18.0,
+"carbs": 50.0,
+"fat": 19.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Franzbrötchen",
 "unit": "stk",
 "grams": 90,
-"kcal": 340
+"kcal": 340,
+"protein": 5.0,
+"carbs": 45.0,
+"fat": 15.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Rosinenbrötchen",
 "unit": "stk",
 "grams": 70,
-"kcal": 200
+"kcal": 200,
+"protein": 5.5,
+"carbs": 38.0,
+"fat": 3.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Schokocroissant",
 "unit": "stk",
 "grams": 80,
-"kcal": 340
+"kcal": 340,
+"protein": 5.5,
+"carbs": 38.0,
+"fat": 18.0
 },
 {
 "category": "Brot & Backwaren",
 "name": "Laugencroissant",
 "unit": "stk",
 "grams": 80,
-"kcal": 310
+"kcal": 310,
+"protein": 7.0,
+"carbs": 33.0,
+"fat": 17.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Portion Haferflocken (50 g)",
 "unit": "stk",
 "grams": 50,
-"kcal": 185
+"kcal": 185,
+"protein": 6.8,
+"carbs": 30.0,
+"fat": 3.5
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Portion Müsli (60 g)",
 "unit": "stk",
 "grams": 60,
-"kcal": 240
+"kcal": 240,
+"protein": 6.0,
+"carbs": 36.0,
+"fat": 4.2
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Schüssel Cornflakes mit Milch",
 "unit": "stk",
 "grams": 230,
-"kcal": 260
+"kcal": 260,
+"protein": 8.5,
+"carbs": 46.0,
+"fat": 4.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Teelöffel Honig",
 "unit": "stk",
 "grams": 10,
-"kcal": 31
+"kcal": 31,
+"protein": 0.0,
+"carbs": 8.0,
+"fat": 0.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Esslöffel Marmelade",
 "unit": "stk",
 "grams": 20,
-"kcal": 50
+"kcal": 50,
+"protein": 0.1,
+"carbs": 12.0,
+"fat": 0.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Esslöffel Nuss-Nougat-Creme",
 "unit": "stk",
 "grams": 20,
-"kcal": 108
+"kcal": 108,
+"protein": 1.2,
+"carbs": 11.0,
+"fat": 6.2
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Esslöffel Erdnussbutter",
 "unit": "stk",
 "grams": 15,
-"kcal": 90
+"kcal": 90,
+"protein": 3.8,
+"carbs": 2.0,
+"fat": 7.5
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Teelöffel Zucker",
 "unit": "stk",
 "grams": 5,
-"kcal": 20
+"kcal": 20,
+"protein": 0.0,
+"carbs": 5.0,
+"fat": 0.0
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Messlöffel Proteinpulver",
 "unit": "stk",
 "grams": 30,
-"kcal": 114
+"kcal": 114,
+"protein": 22.5,
+"carbs": 2.4,
+"fat": 1.5
 },
 {
 "category": "Getreide & Frühstück",
 "name": "Overnight Oats (Glas)",
 "unit": "stk",
 "grams": 250,
-"kcal": 350
+"kcal": 350,
+"protein": 15.0,
+"carbs": 45.0,
+"fat": 11.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Handvoll Nüsse",
 "unit": "stk",
 "grams": 30,
-"kcal": 190
+"kcal": 190,
+"protein": 5.0,
+"carbs": 4.0,
+"fat": 17.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Riegel Schokolade (Rippe)",
 "unit": "stk",
 "grams": 5,
-"kcal": 27
+"kcal": 27,
+"protein": 0.4,
+"carbs": 2.8,
+"fat": 1.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tafel Schokolade 100 g",
 "unit": "stk",
 "grams": 100,
-"kcal": 540
+"kcal": 540,
+"protein": 7.0,
+"carbs": 56.0,
+"fat": 31.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Schokoriegel (Snickers/Mars)",
 "unit": "stk",
 "grams": 50,
-"kcal": 245
+"kcal": 245,
+"protein": 4.0,
+"carbs": 30.0,
+"fat": 12.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kitkat (1 Riegel 4 Finger)",
 "unit": "stk",
 "grams": 42,
-"kcal": 218
+"kcal": 218,
+"protein": 3.0,
+"carbs": 25.0,
+"fat": 11.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tüte Gummibärchen 200 g",
 "unit": "stk",
 "grams": 200,
-"kcal": 680
+"kcal": 680,
+"protein": 14.0,
+"carbs": 154.0,
+"fat": 0.4
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Tüte Chips 175 g",
 "unit": "stk",
 "grams": 175,
-"kcal": 945
+"kcal": 945,
+"protein": 10.0,
+"carbs": 88.0,
+"fat": 61.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Proteinriegel (1 Stück)",
 "unit": "stk",
 "grams": 60,
-"kcal": 210
+"kcal": 210,
+"protein": 18.0,
+"carbs": 21.0,
+"fat": 7.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Müsliriegel (1 Stück)",
 "unit": "stk",
 "grams": 25,
-"kcal": 105
+"kcal": 105,
+"protein": 1.5,
+"carbs": 16.5,
+"fat": 3.5
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Keks (1 Stück)",
 "unit": "stk",
 "grams": 8,
-"kcal": 35
+"kcal": 35,
+"protein": 0.6,
+"carbs": 5.8,
+"fat": 1.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Kugel Eis",
 "unit": "stk",
 "grams": 60,
-"kcal": 120
+"kcal": 120,
+"protein": 2.0,
+"carbs": 14.0,
+"fat": 6.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Magnum / Eis am Stiel",
 "unit": "stk",
 "grams": 90,
-"kcal": 260
+"kcal": 260,
+"protein": 3.5,
+"carbs": 25.0,
+"fat": 16.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Stück Kuchen",
 "unit": "stk",
 "grams": 120,
-"kcal": 360
+"kcal": 360,
+"protein": 5.0,
+"carbs": 50.0,
+"fat": 16.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Stück Torte",
 "unit": "stk",
 "grams": 130,
-"kcal": 400
+"kcal": 400,
+"protein": 6.0,
+"carbs": 45.0,
+"fat": 22.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Stück Käsekuchen",
 "unit": "stk",
 "grams": 130,
-"kcal": 340
+"kcal": 340,
+"protein": 9.0,
+"carbs": 36.0,
+"fat": 17.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Muffin",
 "unit": "stk",
 "grams": 100,
-"kcal": 400
+"kcal": 400,
+"protein": 5.0,
+"carbs": 50.0,
+"fat": 20.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Donut (1 Stück)",
 "unit": "stk",
 "grams": 60,
-"kcal": 250
+"kcal": 250,
+"protein": 3.0,
+"carbs": 30.0,
+"fat": 13.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Berliner / Krapfen (1 Stück)",
 "unit": "stk",
 "grams": 80,
-"kcal": 270
+"kcal": 270,
+"protein": 5.0,
+"carbs": 38.0,
+"fat": 11.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Waffel (1 Stück)",
 "unit": "stk",
 "grams": 50,
-"kcal": 200
+"kcal": 200,
+"protein": 3.5,
+"carbs": 24.0,
+"fat": 10.0
 },
 {
 "category": "Nüsse & Snacks",
 "name": "Crêpe mit Nutella",
 "unit": "stk",
 "grams": 150,
-"kcal": 400
+"kcal": 400,
+"protein": 8.0,
+"carbs": 50.0,
+"fat": 18.0
 },
 {
 "category": "Getränke",
 "name": "Kaffee schwarz (Tasse)",
 "unit": "stk",
 "grams": 200,
-"kcal": 4
+"kcal": 4,
+"protein": 0.4,
+"carbs": 0.4,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Kaffee mit Milch (Tasse)",
 "unit": "stk",
 "grams": 200,
-"kcal": 25
+"kcal": 25,
+"protein": 1.4,
+"carbs": 2.0,
+"fat": 1.0
 },
 {
 "category": "Getränke",
 "name": "Kaffee mit Milch & Zucker (Tasse)",
 "unit": "stk",
 "grams": 210,
-"kcal": 45
+"kcal": 45,
+"protein": 1.4,
+"carbs": 7.0,
+"fat": 1.0
 },
 {
 "category": "Getränke",
 "name": "Cappuccino (Tasse)",
 "unit": "stk",
 "grams": 200,
-"kcal": 70
+"kcal": 70,
+"protein": 3.5,
+"carbs": 5.0,
+"fat": 3.5
 },
 {
 "category": "Getränke",
 "name": "Latte Macchiato (Glas)",
 "unit": "stk",
 "grams": 300,
-"kcal": 150
+"kcal": 150,
+"protein": 7.5,
+"carbs": 11.0,
+"fat": 7.8
 },
 {
 "category": "Getränke",
 "name": "Flat White",
 "unit": "stk",
 "grams": 200,
-"kcal": 110
+"kcal": 110,
+"protein": 6.0,
+"carbs": 8.0,
+"fat": 6.0
 },
 {
 "category": "Getränke",
 "name": "Kakao (Becher)",
 "unit": "stk",
 "grams": 250,
-"kcal": 200
+"kcal": 200,
+"protein": 8.5,
+"carbs": 28.0,
+"fat": 7.5
 },
 {
 "category": "Getränke",
 "name": "Cola 0,33 l",
 "unit": "stk",
 "grams": 330,
-"kcal": 139
+"kcal": 139,
+"protein": 0.0,
+"carbs": 35.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Cola 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 210
+"kcal": 210,
+"protein": 0.0,
+"carbs": 53.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Cola Zero 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 2
+"kcal": 2,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Limonade 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 200
+"kcal": 200,
+"protein": 0.0,
+"carbs": 50.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Apfelschorle 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 120
+"kcal": 120,
+"protein": 0.0,
+"carbs": 30.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Glas Orangensaft (200 ml)",
 "unit": "stk",
 "grams": 200,
-"kcal": 90
+"kcal": 90,
+"protein": 1.4,
+"carbs": 19.0,
+"fat": 0.4
 },
 {
 "category": "Getränke",
 "name": "Energy Drink 0,25 l",
 "unit": "stk",
 "grams": 250,
-"kcal": 113
+"kcal": 113,
+"protein": 0.0,
+"carbs": 27.5,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Energy Drink zuckerfrei 0,25 l",
 "unit": "stk",
 "grams": 250,
-"kcal": 5
+"kcal": 5,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Bier Pils 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 210
+"kcal": 210,
+"protein": 2.5,
+"carbs": 15.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Bier Pils 0,33 l",
 "unit": "stk",
 "grams": 330,
-"kcal": 140
+"kcal": 140,
+"protein": 1.6,
+"carbs": 10.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Weizenbier 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 225
+"kcal": 225,
+"protein": 2.5,
+"carbs": 17.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Radler 0,5 l",
 "unit": "stk",
 "grams": 500,
-"kcal": 175
+"kcal": 175,
+"protein": 1.5,
+"carbs": 30.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Glas Rotwein (0,2 l)",
 "unit": "stk",
 "grams": 200,
-"kcal": 170
+"kcal": 170,
+"protein": 0.2,
+"carbs": 1.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Glas Weißwein (0,2 l)",
 "unit": "stk",
 "grams": 200,
-"kcal": 150
+"kcal": 150,
+"protein": 0.2,
+"carbs": 1.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Glas Sekt (0,1 l)",
 "unit": "stk",
 "grams": 100,
-"kcal": 80
+"kcal": 80,
+"protein": 0.2,
+"carbs": 5.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Aperol Spritz (Glas)",
 "unit": "stk",
 "grams": 200,
-"kcal": 180
+"kcal": 180,
+"protein": 0.0,
+"carbs": 18.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Schnaps (2 cl)",
 "unit": "stk",
 "grams": 20,
-"kcal": 46
+"kcal": 46,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Longdrink (z. B. Cuba Libre)",
 "unit": "stk",
 "grams": 300,
-"kcal": 200
+"kcal": 200,
+"protein": 0.0,
+"carbs": 25.0,
+"fat": 0.0
 },
 {
 "category": "Getränke",
 "name": "Proteinshake mit Milch",
 "unit": "stk",
 "grams": 330,
-"kcal": 250
+"kcal": 250,
+"protein": 30.0,
+"carbs": 18.0,
+"fat": 6.0
 },
 {
 "category": "Getränke",
 "name": "Smoothie (Flasche 250 ml)",
 "unit": "stk",
 "grams": 250,
-"kcal": 138
+"kcal": 138,
+"protein": 1.5,
+"carbs": 30.0,
+"fat": 0.5
 },
 {
 "category": "Fast Food",
 "name": "Chicken McNuggets 6 Stück",
 "unit": "stk",
 "grams": 100,
-"kcal": 260
+"kcal": 260,
+"protein": 15.0,
+"carbs": 16.0,
+"fat": 15.0
 },
 {
 "category": "Fast Food",
 "name": "Chicken McNuggets 9 Stück",
 "unit": "stk",
 "grams": 150,
-"kcal": 390
+"kcal": 390,
+"protein": 23.0,
+"carbs": 24.0,
+"fat": 23.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes klein McDonald's",
 "unit": "stk",
 "grams": 80,
-"kcal": 230
+"kcal": 230,
+"protein": 3.0,
+"carbs": 29.0,
+"fat": 11.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes mittel McDonald's",
 "unit": "stk",
 "grams": 114,
-"kcal": 330
+"kcal": 330,
+"protein": 4.0,
+"carbs": 42.0,
+"fat": 16.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes groß McDonald's",
 "unit": "stk",
 "grams": 150,
-"kcal": 440
+"kcal": 440,
+"protein": 5.0,
+"carbs": 57.0,
+"fat": 21.0
 },
 {
 "category": "Fast Food",
 "name": "McFlurry",
 "unit": "stk",
 "grams": 200,
-"kcal": 380
+"kcal": 380,
+"protein": 8.0,
+"carbs": 58.0,
+"fat": 13.0
 },
 {
 "category": "Fast Food",
 "name": "Whopper BK",
 "unit": "stk",
 "grams": 290,
-"kcal": 660
+"kcal": 660,
+"protein": 28.0,
+"carbs": 50.0,
+"fat": 38.0
 },
 {
 "category": "Fast Food",
 "name": "Whopper Jr. BK",
 "unit": "stk",
 "grams": 150,
-"kcal": 330
+"kcal": 330,
+"protein": 14.0,
+"carbs": 28.0,
+"fat": 18.0
 },
 {
 "category": "Fast Food",
 "name": "Subway Sandwich 15 cm (Chicken Teriyaki)",
 "unit": "stk",
 "grams": 250,
-"kcal": 370
+"kcal": 370,
+"protein": 25.0,
+"carbs": 55.0,
+"fat": 5.0
 },
 {
 "category": "Fast Food",
 "name": "Subway Sandwich 15 cm (Italian BMT)",
 "unit": "stk",
 "grams": 230,
-"kcal": 410
+"kcal": 410,
+"protein": 19.0,
+"carbs": 44.0,
+"fat": 17.0
 },
 {
 "category": "Fast Food",
 "name": "Pizza-Stück (Straßenverkauf)",
 "unit": "stk",
 "grams": 150,
-"kcal": 400
+"kcal": 400,
+"protein": 16.0,
+"carbs": 48.0,
+"fat": 15.0
 },
 {
 "category": "Fast Food",
 "name": "Hotdog",
 "unit": "stk",
 "grams": 150,
-"kcal": 350
+"kcal": 350,
+"protein": 12.0,
+"carbs": 35.0,
+"fat": 18.0
 },
 {
 "category": "Fast Food",
 "name": "Burrito",
 "unit": "stk",
 "grams": 350,
-"kcal": 700
+"kcal": 700,
+"protein": 28.0,
+"carbs": 85.0,
+"fat": 27.0
 },
 {
 "category": "Fast Food",
 "name": "Wrap mit Hähnchen (Imbiss)",
 "unit": "stk",
 "grams": 300,
-"kcal": 550
+"kcal": 550,
+"protein": 28.0,
+"carbs": 50.0,
+"fat": 26.0
 },
 {
 "category": "Fast Food",
 "name": "Currywurst ohne Pommes",
 "unit": "stk",
 "grams": 200,
-"kcal": 450
+"kcal": 450,
+"protein": 18.0,
+"carbs": 20.0,
+"fat": 33.0
 },
 {
 "category": "Fast Food",
 "name": "Pommes rot-weiß (Imbiss)",
 "unit": "stk",
 "grams": 250,
-"kcal": 800
+"kcal": 800,
+"protein": 9.0,
+"carbs": 75.0,
+"fat": 52.0
 },
 {
 "category": "Döner",
 "name": "Döner mit Soße (Kalb)",
 "unit": "stk",
 "grams": 450,
-"kcal": 750
+"kcal": 750,
+"protein": 35.0,
+"carbs": 65.0,
+"fat": 38.0
 },
 {
 "category": "Döner",
 "name": "Dürüm Döner",
 "unit": "stk",
 "grams": 450,
-"kcal": 800
+"kcal": 800,
+"protein": 38.0,
+"carbs": 70.0,
+"fat": 40.0
 },
 {
 "category": "Döner",
 "name": "Döner Teller mit Pommes",
 "unit": "stk",
 "grams": 600,
-"kcal": 1150
+"kcal": 1150,
+"protein": 55.0,
+"carbs": 90.0,
+"fat": 62.0
 },
 {
 "category": "Döner",
 "name": "Lahmacun mit Salat",
 "unit": "stk",
 "grams": 250,
-"kcal": 450
+"kcal": 450,
+"protein": 17.0,
+"carbs": 60.0,
+"fat": 15.0
 },
 {
 "category": "Döner",
 "name": "Falafel im Brot",
 "unit": "stk",
 "grams": 350,
-"kcal": 650
+"kcal": 650,
+"protein": 20.0,
+"carbs": 80.0,
+"fat": 27.0
 },
 {
 "category": "Döner",
 "name": "Pide mit Käse & Sucuk",
 "unit": "stk",
 "grams": 350,
-"kcal": 900
+"kcal": 900,
+"protein": 38.0,
+"carbs": 90.0,
+"fat": 42.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Schweineschnitzel mit Pommes",
 "unit": "stk",
 "grams": 500,
-"kcal": 1100
+"kcal": 1100,
+"protein": 45.0,
+"carbs": 90.0,
+"fat": 60.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Jägerschnitzel mit Spätzle",
 "unit": "stk",
 "grams": 550,
-"kcal": 1100
+"kcal": 1100,
+"protein": 45.0,
+"carbs": 90.0,
+"fat": 60.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Rinderroulade mit Klößen & Rotkohl",
 "unit": "stk",
 "grams": 600,
-"kcal": 900
+"kcal": 900,
+"protein": 45.0,
+"carbs": 85.0,
+"fat": 40.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Schweinebraten mit Knödel",
 "unit": "stk",
 "grams": 550,
-"kcal": 1000
+"kcal": 1000,
+"protein": 50.0,
+"carbs": 80.0,
+"fat": 50.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Bratwurst mit Sauerkraut & Püree",
 "unit": "stk",
 "grams": 500,
-"kcal": 750
+"kcal": 750,
+"protein": 25.0,
+"carbs": 45.0,
+"fat": 52.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Hähnchen halbes mit Pommes",
 "unit": "stk",
 "grams": 600,
-"kcal": 1200
+"kcal": 1200,
+"protein": 70.0,
+"carbs": 65.0,
+"fat": 70.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Burger mit Pommes (Restaurant)",
 "unit": "stk",
 "grams": 550,
-"kcal": 1300
+"kcal": 1300,
+"protein": 50.0,
+"carbs": 120.0,
+"fat": 68.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Steak 250 g mit Beilage",
 "unit": "stk",
 "grams": 550,
-"kcal": 950
+"kcal": 950,
+"protein": 70.0,
+"carbs": 50.0,
+"fat": 52.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Lachsfilet mit Gemüse & Kartoffeln",
 "unit": "stk",
 "grams": 500,
-"kcal": 650
+"kcal": 650,
+"protein": 40.0,
+"carbs": 40.0,
+"fat": 35.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Caesar Salad mit Hähnchen",
 "unit": "stk",
 "grams": 350,
-"kcal": 550
+"kcal": 550,
+"protein": 35.0,
+"carbs": 20.0,
+"fat": 36.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Großer gemischter Salat mit Dressing",
 "unit": "stk",
 "grams": 350,
-"kcal": 300
+"kcal": 300,
+"protein": 5.0,
+"carbs": 15.0,
+"fat": 24.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Spaghetti Carbonara (Restaurant)",
 "unit": "stk",
 "grams": 450,
-"kcal": 900
+"kcal": 900,
+"protein": 35.0,
+"carbs": 90.0,
+"fat": 44.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Pasta mit Tomatensoße (Restaurant)",
 "unit": "stk",
 "grams": 400,
-"kcal": 600
+"kcal": 600,
+"protein": 18.0,
+"carbs": 100.0,
+"fat": 14.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Asiatisches Curry mit Reis",
 "unit": "stk",
 "grams": 500,
-"kcal": 750
+"kcal": 750,
+"protein": 30.0,
+"carbs": 90.0,
+"fat": 29.0
 },
 {
 "category": "Restaurant - Gutbürgerlich",
 "name": "Kantinenessen (Durchschnitt)",
 "unit": "stk",
 "grams": 450,
-"kcal": 750
+"kcal": 750,
+"protein": 35.0,
+"carbs": 80.0,
+"fat": 32.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Portion Kroketten",
 "unit": "stk",
 "grams": 150,
-"kcal": 300
+"kcal": 300,
+"protein": 4.5,
+"carbs": 37.0,
+"fat": 15.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Portion Reis (Restaurant)",
 "unit": "stk",
 "grams": 200,
-"kcal": 260
+"kcal": 260,
+"protein": 5.0,
+"carbs": 58.0,
+"fat": 0.6
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Portion Kartoffelpüree",
 "unit": "stk",
 "grams": 200,
-"kcal": 200
+"kcal": 200,
+"protein": 4.0,
+"carbs": 26.0,
+"fat": 6.0
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Kloß / Knödel (1 Stück)",
 "unit": "stk",
 "grams": 100,
-"kcal": 150
+"kcal": 150,
+"protein": 3.0,
+"carbs": 32.0,
+"fat": 0.5
 },
 {
 "category": "Restaurant - Beilagen",
 "name": "Knoblauchbrot (2 Scheiben)",
 "unit": "stk",
 "grams": 80,
-"kcal": 280
+"kcal": 280,
+"protein": 6.0,
+"carbs": 36.0,
+"fat": 11.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Tiramisu (Portion)",
 "unit": "stk",
 "grams": 150,
-"kcal": 420
+"kcal": 420,
+"protein": 7.5,
+"carbs": 42.0,
+"fat": 24.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Panna Cotta",
 "unit": "stk",
 "grams": 150,
-"kcal": 330
+"kcal": 330,
+"protein": 4.0,
+"carbs": 30.0,
+"fat": 21.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Crème brûlée",
 "unit": "stk",
 "grams": 130,
-"kcal": 350
+"kcal": 350,
+"protein": 5.0,
+"carbs": 30.0,
+"fat": 23.0
 },
 {
 "category": "Restaurant - Desserts",
 "name": "Schokoladenkuchen mit flüssigem Kern",
 "unit": "stk",
 "grams": 120,
-"kcal": 450
+"kcal": 450,
+"protein": 6.0,
+"carbs": 45.0,
+"fat": 27.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Esslöffel Olivenöl",
 "unit": "stk",
 "grams": 10,
-"kcal": 88
+"kcal": 88,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 10.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Esslöffel Mayonnaise",
 "unit": "stk",
 "grams": 15,
-"kcal": 102
+"kcal": 102,
+"protein": 0.2,
+"carbs": 0.3,
+"fat": 11.3
 },
 {
 "category": "Saucen & Dips",
 "name": "Esslöffel Ketchup",
 "unit": "stk",
 "grams": 15,
-"kcal": 17
+"kcal": 17,
+"protein": 0.2,
+"carbs": 3.8,
+"fat": 0.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Portion Ketchup (Imbiss)",
 "unit": "stk",
 "grams": 20,
-"kcal": 22
+"kcal": 22,
+"protein": 0.2,
+"carbs": 5.0,
+"fat": 0.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Portion Mayo (Imbiss)",
 "unit": "stk",
 "grams": 20,
-"kcal": 136
+"kcal": 136,
+"protein": 0.2,
+"carbs": 0.4,
+"fat": 15.0
 },
 {
 "category": "Saucen & Dips",
 "name": "Esslöffel Pesto",
 "unit": "stk",
 "grams": 15,
-"kcal": 72
+"kcal": 72,
+"protein": 0.8,
+"carbs": 0.9,
+"fat": 7.2
 },
 {
 "category": "Saucen & Dips",
 "name": "Portion Dressing (Restaurant)",
 "unit": "stk",
 "grams": 40,
-"kcal": 160
+"kcal": 160,
+"protein": 0.5,
+"carbs": 3.0,
+"fat": 16.0
 }
 ]

@@ -1,30 +1,64 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useData } from '../DataContext'
-import { calcBmr, kcalFor, summarizeDay } from '../lib/calc'
+import { calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/calc'
+import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
+import { parseSportText } from '../lib/voice'
 import { MEALS, SPORT_TYPES, type Activity, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
 import FoodPicker from './FoodPicker'
 import Modal from './Modal'
+import VoiceButton from './VoiceButton'
+import VoiceFoodDialog from './VoiceFoodDialog'
+import BarcodeDialog from './BarcodeDialog'
+
+function defaultMeal(): string {
+  const h = new Date().getHours()
+  if (h < 11) return 'Frühstück'
+  if (h < 15) return 'Mittag'
+  if (h >= 17 && h < 22) return 'Abend'
+  return 'Snacks'
+}
+
+export function useSummaries() {
+  const d = useData()
+  return useCallback(
+    (date: string) => summarizeDay(date, d.food_entries, d.activities, d.days, d.settingsData, d.body_logs),
+    [d.food_entries, d.activities, d.days, d.settingsData, d.body_logs],
+  )
+}
 
 export default function Tracker({ date, setDate }: { date: string; setDate: (d: string) => void }) {
   const d = useData()
-  const s = useMemo(
-    () => summarizeDay(date, d.food_entries, d.activities, d.days, d.settingsData, d.body_logs),
-    [date, d.food_entries, d.activities, d.days, d.settingsData, d.body_logs],
-  )
+  const summ = useSummaries()
+  const s = useMemo(() => summ(date), [summ, date])
   const bmrMissing = calcBmr(d.settingsData, d.body_logs, date).value === null
+  const target = d.settingsData.target_deficit
+  const firstDate = useMemo(() => d.food_entries.reduce<string | null>((m, e) => (!m || e.date < m ? e.date : m), null), [d.food_entries])
+  const st = useMemo(() => streak(summ, target, firstDate), [summ, target, firstDate])
+  const wb = d.settingsData.budget_mode === 'woche' ? weekBudget(summ, date, target) : null
 
   return (
     <>
+      <Reminder date={date} hasFood={s.hasFood} />
       <DateNav date={date} setDate={setDate} />
-      <Summary s={s} target={d.settingsData.target_deficit} bmrMissing={bmrMissing} />
+      <Summary s={s} target={target} bmrMissing={bmrMissing} week={wb} streak={st} proteinTarget={d.settingsData.protein_target ?? null} />
       <FoodCard date={date} />
       <StepsCard key={'steps' + date} date={date} sportSteps={s.sportSteps} dailySteps={s.dailySteps} stepsKcal={s.stepsKcal} />
       <SportCard date={date} />
     </>
   )
+}
+
+function Reminder({ date, hasFood }: { date: string; hasFood: boolean }) {
+  const d = useData()
+  const t = d.settingsData.reminder_time
+  if (!t || hasFood || date !== today()) return null
+  const now = new Date()
+  const [h, m] = t.split(':').map(Number)
+  if (now.getHours() * 60 + now.getMinutes() < h * 60 + (m || 0)) return null
+  return <div className="banner">⏰ Heute ist noch nichts eingetragen. Kurz nachtragen?</div>
 }
 
 function StepsCard({ date, sportSteps, dailySteps, stepsKcal }: { date: string; sportSteps: number; dailySteps: number; stepsKcal: number }) {
@@ -54,7 +88,13 @@ function StepsCard({ date, sportSteps, dailySteps, stepsKcal }: { date: string; 
 
 function FoodCard({ date }: { date: string }) {
   const d = useData()
+  const [meal, setMeal] = useState(defaultMeal())
   const [edit, setEdit] = useState<FoodEntry | null>(null)
+  const [voiceText, setVoiceText] = useState<string | null>(null)
+  const [scan, setScan] = useState(false)
+  const [quick, setQuick] = useState(false)
+  const [mealMenu, setMealMenu] = useState<string | null>(null)
+  const [copyDay, setCopyDay] = useState(false)
   const entries = d.food_entries
     .filter((e) => e.date === date)
     .sort((a, b) => (a.created_at ?? '').localeCompare(b.created_at ?? ''))
@@ -62,29 +102,224 @@ function FoodCard({ date }: { date: string }) {
   return (
     <div className="card">
       <h3>🍽️ Essen &amp; Trinken</h3>
-      <FoodPicker date={date} />
-      {MEALS.map((meal) => {
-        const list = entries.filter((e) => (e.meal || 'Snacks') === meal)
+      <div className="chips meal-chips">
+        {MEALS.map((m) => (
+          <button key={m} className={'chip' + (meal === m ? ' on' : '')} onClick={() => setMeal(m)}>
+            {m}
+          </button>
+        ))}
+      </div>
+      <div className="toolbar">
+        <button className="btn" onClick={() => setQuick(true)}>
+          ⚡ Nur kcal
+        </button>
+        <VoiceButton onText={setVoiceText} />
+        <button className="btn" onClick={() => setScan(true)}>
+          📷 Barcode
+        </button>
+      </div>
+      <FoodPicker date={date} meal={meal} />
+      {MEALS.map((m) => {
+        const list = entries.filter((e) => (e.meal || 'Snacks') === m)
         if (!list.length) return null
         return (
-          <div key={meal} className="meal">
+          <div key={m} className="meal">
             <div className="meal-head">
-              <span>{meal}</span>
-              <span>{fmt(list.reduce((s, e) => s + e.kcal, 0))} kcal</span>
+              <span>{m}</span>
+              <span>
+                {fmt(list.reduce((s, e) => s + e.kcal, 0))} kcal
+                <button className="icon-btn small-icon" onClick={() => setMealMenu(m)} aria-label={`${m} Optionen`}>
+                  ⋯
+                </button>
+              </span>
             </div>
             {list.map((e) => (
-              <button key={e.id} className="entry" onClick={() => setEdit(e)}>
-                <span className="entry-name">{e.name}</span>
-                <span className="muted small">{e.unit === 'g' ? `${fmt(e.amount)} g` : e.unit === 'stk' ? `${fmt(e.amount, e.amount % 1 ? 1 : 0)} Stk.` : ''}</span>
-                <span className="entry-kcal">{fmt(e.kcal)}</span>
-              </button>
+              <div key={e.id} className="entry">
+                <button className="entry-main" onClick={() => setEdit(e)}>
+                  <span className="entry-name">{e.name}</span>
+                  <span className="muted small nowrap">{e.unit === 'g' ? `${fmt(e.amount)} g` : e.unit === 'stk' ? `${fmt(e.amount, e.amount % 1 ? 1 : 0)} Stk.` : ''}</span>
+                  <span className="entry-kcal">{fmt(e.kcal)}</span>
+                </button>
+                <button className="icon-btn del" onClick={() => d.removeWithUndo('food_entries', [e.id], e.name)} aria-label="Löschen">
+                  🗑
+                </button>
+              </div>
             ))}
           </div>
         )
       })}
-      {!entries.length && <p className="muted small">Noch nichts eingetragen.</p>}
+      {!entries.length && (
+        <div className="stack" style={{ marginTop: 10 }}>
+          <p className="muted small">Noch nichts eingetragen.</p>
+          {d.food_entries.some((e) => e.date === addDays(date, -1)) && (
+            <button className="btn" onClick={() => copyEntries(d, d.food_entries.filter((e) => e.date === addDays(date, -1)), date)}>
+              📋 Alles von gestern übernehmen
+            </button>
+          )}
+        </div>
+      )}
+      <button className="link small" style={{ marginTop: 10 }} onClick={() => setCopyDay(true)}>
+        📋 Von anderem Tag kopieren …
+      </button>
       {edit && <EditEntry entry={edit} onClose={() => setEdit(null)} />}
+      {voiceText !== null && <VoiceFoodDialog text={voiceText} date={date} meal={meal} onClose={() => setVoiceText(null)} />}
+      {scan && <BarcodeDialog date={date} meal={meal} onClose={() => setScan(false)} />}
+      {quick && <QuickKcal date={date} meal={meal} onClose={() => setQuick(false)} />}
+      {mealMenu && <MealMenu date={date} meal={mealMenu} entries={entries.filter((e) => (e.meal || 'Snacks') === mealMenu)} onClose={() => setMealMenu(null)} />}
+      {copyDay && <CopyDayDialog date={date} onClose={() => setCopyDay(false)} />}
     </div>
+  )
+}
+
+function copyEntries(d: ReturnType<typeof useData>, list: FoodEntry[], toDate: string, meal?: string) {
+  const base = Date.now()
+  d.save(
+    'food_entries',
+    list.map((e, i) => ({ ...e, id: uid(), date: toDate, meal: meal ?? e.meal, created_at: new Date(base + i).toISOString() })),
+  )
+  d.showToast(`${list.length} Einträge kopiert ✓`)
+}
+
+function QuickKcal({ date, meal: m0, onClose }: { date: string; meal: string; onClose: () => void }) {
+  const d = useData()
+  const [meal, setMeal] = useState(m0)
+  const [kcal, setKcal] = useState('')
+  const [label, setLabel] = useState('')
+  async function submit() {
+    const k = num(kcal)
+    if (k === null || k <= 0) return
+    await d.addItems(date, meal, [{ food_id: null, name: label.trim() || `${meal} (nur kcal)`, unit: 'frei', amount: 1, kcal: Math.round(k) }])
+    d.showToast(`${fmt(k)} kcal in ${meal} ✓`)
+    onClose()
+  }
+  return (
+    <Modal title="⚡ Nur Kalorien eintragen" onClose={onClose}>
+      <div className="stack">
+        <div className="chips">
+          {MEALS.map((x) => (
+            <button key={x} className={'chip' + (meal === x ? ' on' : '')} onClick={() => setMeal(x)}>
+              {x}
+            </button>
+          ))}
+        </div>
+        <input inputMode="numeric" className="big-input" placeholder="kcal" value={kcal} onChange={(e) => setKcal(e.target.value)} autoFocus onKeyDown={(e) => e.key === 'Enter' && submit()} />
+        <input placeholder="Beschreibung (optional, z. B. Kantine)" value={label} onChange={(e) => setLabel(e.target.value)} />
+        <button className="btn primary" onClick={submit}>
+          Eintragen
+        </button>
+      </div>
+    </Modal>
+  )
+}
+
+function MealMenu({ date, meal, entries, onClose }: { date: string; meal: string; entries: FoodEntry[]; onClose: () => void }) {
+  const d = useData()
+  const [name, setName] = useState(meal === 'Frühstück' ? 'Mein Frühstück' : `Mein ${meal}`)
+  const [to, setTo] = useState(date === today() ? addDays(date, 1) : today())
+  const [toMeal, setToMeal] = useState(meal)
+
+  function saveTemplate() {
+    const t = {
+      id: uid(),
+      name: name.trim() || meal,
+      items: entries.map((e) => ({ food_id: e.food_id, name: e.name, unit: e.unit, amount: e.amount, kcal: e.kcal, protein: e.protein ?? null, carbs: e.carbs ?? null, fat: e.fat ?? null })),
+    }
+    d.saveSettings({ templates: [...(d.settingsData.templates ?? []), t] })
+    d.showToast(`Vorlage „${t.name}“ gespeichert ✓`)
+    onClose()
+  }
+
+  return (
+    <Modal title={`${meal} · ${formatLong(date)}`} onClose={onClose}>
+      <div className="stack">
+        <h3>📋 Als Vorlage speichern</h3>
+        <div className="row">
+          <input value={name} onChange={(e) => setName(e.target.value)} />
+          <button className="btn primary" onClick={saveTemplate}>
+            Speichern
+          </button>
+        </div>
+        <hr />
+        <h3>📅 Kopieren auf anderen Tag</h3>
+        <div className="row">
+          <input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          <select value={toMeal} onChange={(e) => setToMeal(e.target.value)} style={{ marginBottom: 0 }}>
+            {MEALS.map((m) => (
+              <option key={m}>{m}</option>
+            ))}
+          </select>
+        </div>
+        <button
+          className="btn"
+          onClick={() => {
+            copyEntries(d, entries, to, toMeal)
+            onClose()
+          }}
+        >
+          Kopieren
+        </button>
+        <hr />
+        <button
+          className="btn danger"
+          onClick={() => {
+            d.removeWithUndo('food_entries', entries.map((e) => e.id), meal)
+            onClose()
+          }}
+        >
+          🗑 Ganze Mahlzeit löschen
+        </button>
+      </div>
+    </Modal>
+  )
+}
+
+function CopyDayDialog({ date, onClose }: { date: string; onClose: () => void }) {
+  const d = useData()
+  const [from, setFrom] = useState(addDays(date, -1))
+  const list = d.food_entries.filter((e) => e.date === from)
+  const [sel, setSel] = useState<Set<string>>(new Set(MEALS))
+  const chosen = list.filter((e) => sel.has(e.meal || 'Snacks'))
+  return (
+    <Modal title="📋 Von anderem Tag kopieren" onClose={onClose}>
+      <div className="stack">
+        <div className="row">
+          <label className="grow">Von Tag</label>
+          <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+        </div>
+        <div className="chips">
+          {MEALS.map((m) => {
+            const n = list.filter((e) => (e.meal || 'Snacks') === m).length
+            return (
+              <button
+                key={m}
+                className={'chip' + (sel.has(m) ? ' on' : '')}
+                onClick={() => {
+                  const s = new Set(sel)
+                  if (s.has(m)) s.delete(m)
+                  else s.add(m)
+                  setSel(s)
+                }}
+              >
+                {m} ({n})
+              </button>
+            )
+          })}
+        </div>
+        <p className="muted small">
+          {chosen.length} Einträge, {fmt(chosen.reduce((s, e) => s + e.kcal, 0))} kcal → nach {formatLong(date)}
+        </p>
+        <button
+          className="btn primary"
+          disabled={!chosen.length}
+          onClick={() => {
+            copyEntries(d, chosen, date)
+            onClose()
+          }}
+        >
+          Kopieren
+        </button>
+      </div>
+    </Modal>
   )
 }
 
@@ -94,9 +329,10 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
   const [amount, setAmount] = useState(String(entry.amount).replace('.', ','))
   const [kcal, setKcal] = useState(String(entry.kcal))
   const [meal, setMeal] = useState(entry.meal || 'Snacks')
+  const [date, setDate] = useState(entry.date)
   const byFood = food && entry.unit !== 'frei'
   const a = num(amount) ?? 0
-  const newKcal = byFood ? Math.round(kcalFor(food.unit, food.kcal, a)) : num(kcal) ?? 0
+  const vals = byFood ? entryValues(food, a) : { kcal: num(kcal) ?? 0, protein: entry.protein, carbs: entry.carbs, fat: entry.fat }
 
   return (
     <Modal title={entry.name} onClose={onClose}>
@@ -112,18 +348,24 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
             <input inputMode="numeric" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
           </div>
         )}
-        <select value={meal} onChange={(e) => setMeal(e.target.value)}>
+        <div className="chips">
           {MEALS.map((m) => (
-            <option key={m}>{m}</option>
+            <button key={m} className={'chip' + (meal === m ? ' on' : '')} onClick={() => setMeal(m)}>
+              {m}
+            </button>
           ))}
-        </select>
+        </div>
+        <div className="row">
+          <label className="grow">Datum</label>
+          <input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
+        </div>
         <p className="center-text">
-          <b>{fmt(newKcal)} kcal</b>
+          <b>{fmt(vals.kcal)} kcal</b>
         </p>
         <button
           className="btn primary"
           onClick={() => {
-            d.save('food_entries', [{ ...entry, amount: byFood ? a : 1, kcal: newKcal, meal }])
+            d.save('food_entries', [{ ...entry, amount: byFood ? a : 1, ...vals, meal, date }])
             onClose()
           }}
         >
@@ -132,11 +374,11 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
         <button
           className="btn danger"
           onClick={() => {
-            d.remove('food_entries', [entry.id])
+            d.removeWithUndo('food_entries', [entry.id], entry.name)
             onClose()
           }}
         >
-          Löschen
+          🗑 Löschen
         </button>
       </div>
     </Modal>
@@ -147,25 +389,41 @@ function SportCard({ date }: { date: string }) {
   const d = useData()
   const acts = d.activities.filter((a) => a.date === date)
   const [edit, setEdit] = useState<Activity | null>(null)
+  const empty = (): Activity => ({ id: '', date, type: 'Laufen', duration_min: null, steps: null, kcal: 0, note: null })
 
   return (
     <div className="card">
       <div className="row-between">
         <h3>🏃 Sport</h3>
-        <button className="btn small primary" onClick={() => setEdit({ id: '', date, type: 'Laufen', duration_min: null, steps: null, kcal: 0, note: null })}>
-          + Einheit
-        </button>
+        <span className="row" style={{ marginBottom: 0 }}>
+          <VoiceButton
+            className="btn small"
+            label="🎤"
+            onText={(t) => {
+              const p = parseSportText(t)
+              setEdit({ ...empty(), type: p.type ?? 'Sonstiges', duration_min: p.duration_min, steps: p.steps, kcal: p.kcal ?? 0, note: null })
+            }}
+          />
+          <button className="btn small primary" onClick={() => setEdit(empty())}>
+            + Einheit
+          </button>
+        </span>
       </div>
       {acts.map((a) => (
-        <button key={a.id} className="entry" onClick={() => setEdit(a)}>
-          <span className="entry-name">{a.type}</span>
-          <span className="muted small">
-            {a.duration_min ? `${fmt(a.duration_min)} min` : ''} {a.steps ? `· ${fmt(a.steps)} Schritte` : ''}
-          </span>
-          <span className="entry-kcal">{fmt(a.kcal)}</span>
-        </button>
+        <div key={a.id} className="entry">
+          <button className="entry-main" onClick={() => setEdit(a)}>
+            <span className="entry-name">{a.type}</span>
+            <span className="muted small">
+              {a.duration_min ? `${fmt(a.duration_min)} min` : ''} {a.steps ? `· ${fmt(a.steps)} Schritte` : ''}
+            </span>
+            <span className="entry-kcal">{fmt(a.kcal)}</span>
+          </button>
+          <button className="icon-btn del" onClick={() => d.removeWithUndo('activities', [a.id], a.type)} aria-label="Löschen">
+            🗑
+          </button>
+        </div>
       ))}
-      {!acts.length && <p className="muted small">Keine Sporteinheit eingetragen.</p>}
+      {!acts.length && <p className="muted small">Keine Sporteinheit eingetragen. Tipp: 🎤 und z. B. „Laufen 30 Minuten 312 Kalorien“ sagen.</p>}
       {edit && <SportForm act={edit} onClose={() => setEdit(null)} />}
     </div>
   )
@@ -216,11 +474,11 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
           <button
             className="btn danger"
             onClick={() => {
-              d.remove('activities', [act.id])
+              d.removeWithUndo('activities', [act.id], act.type)
               onClose()
             }}
           >
-            Löschen
+            🗑 Löschen
           </button>
         )}
       </div>

@@ -1,4 +1,5 @@
-import type { Activity, BodyLog, Day, FoodEntry, SettingsData } from '../types'
+import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, TemplateItem } from '../types'
+import { addDays, startOfWeek, today } from './date'
 
 export interface BmrInfo {
   value: number | null
@@ -60,6 +61,11 @@ export interface DaySummary {
   /** positiv = Defizit (weniger gegessen als verbraucht) */
   deficit: number
   hasFood: boolean
+  protein: number
+  carbs: number
+  fat: number
+  /** true, wenn alle Einträge Makro-Werte haben */
+  macrosComplete: boolean
 }
 
 export function summarizeDay(
@@ -70,7 +76,8 @@ export function summarizeDay(
   settings: SettingsData,
   logs: BodyLog[],
 ): DaySummary {
-  const intake = entries.filter((e) => e.date === date).reduce((s, e) => s + (e.kcal || 0), 0)
+  const list = entries.filter((e) => e.date === date)
+  const intake = list.reduce((s, e) => s + (e.kcal || 0), 0)
   const acts = activities.filter((a) => a.date === date)
   const sportKcal = acts.reduce((s, a) => s + (a.kcal || 0), 0)
   const sportSteps = acts.reduce((s, a) => s + (a.steps || 0), 0)
@@ -90,7 +97,11 @@ export function summarizeDay(
     sportKcal: Math.round(sportKcal),
     expenditure: Math.round(expenditure),
     deficit: Math.round(expenditure - intake),
-    hasFood: entries.some((e) => e.date === date),
+    hasFood: list.length > 0,
+    protein: Math.round(list.reduce((s, e) => s + (e.protein || 0), 0)),
+    carbs: Math.round(list.reduce((s, e) => s + (e.carbs || 0), 0)),
+    fat: Math.round(list.reduce((s, e) => s + (e.fat || 0), 0)),
+    macrosComplete: list.every((e) => e.protein != null),
   }
 }
 
@@ -99,5 +110,61 @@ export function kcalFor(unit: 'g' | 'stk', foodKcal: number, amount: number): nu
   return unit === 'g' ? (foodKcal * amount) / 100 : foodKcal * amount
 }
 
+const r1 = (n: number) => Math.round(n * 10) / 10
+
+/** Werte eines Eintrags (kcal + Makros) aus Lebensmittel und Menge */
+export function entryValues(f: Food, amount: number): Pick<FoodEntry, 'kcal' | 'protein' | 'carbs' | 'fat'> {
+  const factor = f.unit === 'g' ? amount / 100 : amount
+  const m = (v: number | null | undefined) => (v == null ? null : r1(v * factor))
+  return { kcal: Math.round(f.kcal * factor), protein: m(f.protein), carbs: m(f.carbs), fat: m(f.fat) }
+}
+
+export function itemFromFood(f: Food, amount: number): TemplateItem {
+  return { food_id: f.id, name: f.name, unit: f.unit, amount, ...entryValues(f, amount) }
+}
+
 /** ca. 7.000 kcal entsprechen 1 kg Körperfett */
 export const KCAL_PER_KG_FAT = 7000
+
+type Summ = (date: string) => DaySummary
+
+/** Anzahl Tage in Folge (bis gestern bzw. heute, falls heute schon erreicht) mit Ziel erreicht */
+export function streak(summ: Summ, target: number, firstDate: string | null): number {
+  if (!firstDate) return 0
+  let n = 0
+  let d = today()
+  const t = summ(d)
+  if (!(t.hasFood && t.deficit >= target)) d = addDays(d, -1)
+  while (d >= firstDate) {
+    const s = summ(d)
+    if (!s.hasFood || s.deficit < target) break
+    n++
+    d = addDays(d, -1)
+  }
+  return n
+}
+
+export interface WeekBudget {
+  from: string
+  budget: number
+  achieved: number
+  /** erfasste Tage bis einschließlich date */
+  trackedDays: number
+  daysLeft: number
+}
+
+/** Wochenbudget Mo–So: Summe der Defizite der Woche bis einschließlich date */
+export function weekBudget(summ: Summ, date: string, target: number): WeekBudget {
+  const from = startOfWeek(date)
+  let achieved = 0
+  let tracked = 0
+  for (let d = from; d <= date; d = addDays(d, 1)) {
+    const s = summ(d)
+    if (s.hasFood) {
+      achieved += s.deficit
+      tracked++
+    }
+  }
+  const idx = Math.round((new Date(date).getTime() - new Date(from).getTime()) / 86400000)
+  return { from, budget: target * 7, achieved, trackedDays: tracked, daysLeft: 6 - idx }
+}

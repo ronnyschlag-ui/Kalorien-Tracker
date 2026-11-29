@@ -9,6 +9,10 @@ create table if not exists public.foods (
   unit text not null check (unit in ('g', 'stk')),
   grams numeric,
   kcal numeric not null,
+  protein numeric,
+  carbs numeric,
+  fat numeric,
+  barcode text,
   created_at timestamptz default now()
 );
 
@@ -22,6 +26,9 @@ create table if not exists public.food_entries (
   amount numeric not null default 1,
   kcal numeric not null,
   meal text,
+  protein numeric,
+  carbs numeric,
+  fat numeric,
   created_at timestamptz default now()
 );
 

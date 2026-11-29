@@ -1,22 +1,57 @@
-import type { DaySummary } from '../lib/calc'
+import type { DaySummary, WeekBudget } from '../lib/calc'
 import { fmt } from '../lib/format'
 
-export default function Summary({ s, target, bmrMissing }: { s: DaySummary; target: number; bmrMissing: boolean }) {
+export default function Summary({
+  s,
+  target,
+  bmrMissing,
+  week = null,
+  streak = 0,
+  proteinTarget = null,
+}: {
+  s: DaySummary
+  target: number
+  bmrMissing: boolean
+  week?: WeekBudget | null
+  streak?: number
+  proteinTarget?: number | null
+}) {
   const good = s.deficit >= 0
   const pct = target > 0 ? Math.max(0, Math.min(100, (s.deficit / target) * 100)) : 0
+  const wpct = week && week.budget > 0 ? Math.max(0, Math.min(100, (week.achieved / week.budget) * 100)) : 0
+  const rest = week ? week.budget - week.achieved : 0
   return (
     <div className="card">
       <div className="summary-main">
         <div className={'big ' + (good ? 'green' : 'red')}>{fmt(Math.abs(s.deficit))}</div>
         <div className="muted">{good ? 'kcal Defizit' : 'kcal Überschuss'}</div>
+        {streak > 1 && <div className="streak">🔥 {streak} Tage in Folge Ziel erreicht</div>}
       </div>
-      {target > 0 && (
-        <div className="progress" title={`Ziel: ${fmt(target)} kcal Defizit`}>
-          <div className="progress-fill" style={{ width: pct + '%' }} />
-          <span className="progress-label">
-            Ziel {fmt(target)} kcal Defizit {s.deficit >= target ? '✅' : ''}
-          </span>
-        </div>
+      {week ? (
+        <>
+          <div className="progress" title={`Wochenbudget: ${fmt(week.budget)} kcal Defizit`}>
+            <div className="progress-fill" style={{ width: wpct + '%' }} />
+            <span className="progress-label">
+              Woche: {fmt(week.achieved)} von {fmt(week.budget)} kcal {week.achieved >= week.budget ? '✅' : ''}
+            </span>
+          </div>
+          <p className="muted small center-text">
+            {rest > 0
+              ? week.daysLeft > 0
+                ? `Noch ${fmt(rest)} kcal Defizit in ${week.daysLeft} Tagen (≈ ${fmt(rest / week.daysLeft)} pro Tag)`
+                : `Noch ${fmt(rest)} kcal bis zum Wochenziel`
+              : 'Wochenziel erreicht 🎉'}
+          </p>
+        </>
+      ) : (
+        target > 0 && (
+          <div className="progress" title={`Ziel: ${fmt(target)} kcal Defizit`}>
+            <div className="progress-fill" style={{ width: pct + '%' }} />
+            <span className="progress-label">
+              Ziel {fmt(target)} kcal Defizit {s.deficit >= target ? '✅' : ''}
+            </span>
+          </div>
+        )
       )}
       <div className="grid3">
         <div>
@@ -35,6 +70,21 @@ export default function Summary({ s, target, bmrMissing }: { s: DaySummary; targ
           </div>
         </div>
       </div>
+      {s.hasFood && (
+        <div className="macros">
+          <span>
+            Eiweiß <b>{fmt(s.protein)} g</b>
+            {proteinTarget ? <span className="muted"> / {fmt(proteinTarget)}</span> : null}
+          </span>
+          <span>
+            KH <b>{fmt(s.carbs)} g</b>
+          </span>
+          <span>
+            Fett <b>{fmt(s.fat)} g</b>
+          </span>
+          {!s.macrosComplete && <span className="muted small block-full">ohne Einträge mit „nur kcal“</span>}
+        </div>
+      )}
       <div className="breakdown">
         <span>Grundumsatz {fmt(s.bmr)}</span>
         <span>Alltag {fmt(s.stepsKcal)}</span>

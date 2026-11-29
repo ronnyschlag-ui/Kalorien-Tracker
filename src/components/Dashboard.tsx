@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData } from '../DataContext'
-import { KCAL_PER_KG_FAT, summarizeDay, type DaySummary } from '../lib/calc'
+import { KCAL_PER_KG_FAT, streak, summarizeDay, type DaySummary } from '../lib/calc'
 import { addDays, addMonths, daysInRange, formatShort, monthName, startOfMonth, startOfWeek, today, weekday } from '../lib/date'
 import { fmt } from '../lib/format'
+import { useSummaries } from './Tracker'
 import Summary from './Summary'
 import DateNav from './DateNav'
 import { MiniLine } from './Body'
@@ -38,7 +39,15 @@ export default function Dashboard({ date }: { date: string }) {
   const sumDef = tracked.reduce((s, x) => s + x.deficit, 0)
   const avg = (f: (x: DaySummary) => number) => (tracked.length ? tracked.reduce((s, x) => s + f(x), 0) / tracked.length : null)
   const target = d.settingsData.target_deficit
+  const weekMode = d.settingsData.budget_mode === 'woche'
   const hit = tracked.filter((x) => x.deficit >= target).length
+  const budget = target * days.length
+  const best = tracked.length ? tracked.reduce((a, b) => (b.deficit > a.deficit ? b : a)) : null
+  const worst = tracked.length ? tracked.reduce((a, b) => (b.deficit < a.deficit ? b : a)) : null
+  const summ = useSummaries()
+  const firstDate = useMemo(() => d.food_entries.reduce<string | null>((m, e) => (!m || e.date < m ? e.date : m), null), [d.food_entries])
+  const st = useMemo(() => streak(summ, target, firstDate), [summ, target, firstDate])
+  const label = (x: DaySummary) => `${weekday(x.date)} ${formatShort(x.date)}`
 
   const chart = days.map((x) => ({
     label: mode === 'woche' ? weekday(x.date) : formatShort(x.date),
@@ -71,7 +80,7 @@ export default function Dashboard({ date }: { date: string }) {
       {mode === 'tag' ? (
         <>
           <DateNav date={anchor} setDate={setAnchor} />
-          <Summary s={days[0]} target={target} bmrMissing={false} />
+          <Summary s={days[0]} target={target} bmrMissing={false} proteinTarget={d.settingsData.protein_target ?? null} />
         </>
       ) : (
         <>
@@ -112,12 +121,58 @@ export default function Dashboard({ date }: { date: string }) {
                 <div className="val">{fmt(avg((x) => x.deficit))}</div>
               </div>
             </div>
+            {weekMode && target > 0 && (
+              <div className="progress" style={{ marginTop: 10 }}>
+                <div className="progress-fill" style={{ width: Math.max(0, Math.min(100, (sumDef / budget) * 100)) + '%' }} />
+                <span className="progress-label">
+                  Budget {fmt(sumDef)} von {fmt(budget)} kcal {sumDef >= budget ? '✅' : ''}
+                </span>
+              </div>
+            )}
+            <div className="macros">
+              <span>
+                Ø Eiweiß <b>{fmt(avg((x) => x.protein))} g</b>
+              </span>
+              <span>
+                Ø KH <b>{fmt(avg((x) => x.carbs))} g</b>
+              </span>
+              <span>
+                Ø Fett <b>{fmt(avg((x) => x.fat))} g</b>
+              </span>
+            </div>
             <div className="breakdown">
               <span>Ziel erreicht: {hit} Tage</span>
               <span>Ø Schritte {fmt(avg((x) => x.totalSteps))}</span>
               <span>Sport {fmt(tracked.reduce((s, x) => s + x.sportKcal, 0))} kcal</span>
             </div>
           </div>
+
+          {tracked.length > 0 && (
+            <div className="card">
+              <h3>🏆 Rückblick</h3>
+              <div className="review">
+                <div>
+                  <div className="label">Bester Tag</div>
+                  <div className="val green">{best ? fmt(best.deficit) : '–'}</div>
+                  <div className="muted small">{best ? label(best) : ''}</div>
+                </div>
+                <div>
+                  <div className="label">Schwächster Tag</div>
+                  <div className={'val ' + (worst && worst.deficit < 0 ? 'red' : '')}>{worst ? fmt(worst.deficit) : '–'}</div>
+                  <div className="muted small">{worst ? label(worst) : ''}</div>
+                </div>
+                <div>
+                  <div className="label">Serie aktuell</div>
+                  <div className="val">🔥 {st}</div>
+                  <div className="muted small">Tage Ziel erreicht</div>
+                </div>
+              </div>
+              <p className="muted small center-text">
+                {hit} von {tracked.length} erfassten Tagen mit Ziel ({fmt(target)} kcal) · Sport {tracked.filter((x) => x.sportKcal > 0).length}× ·{' '}
+                {fmt(tracked.reduce((s2, x) => s2 + x.sportKcal, 0))} kcal
+              </p>
+            </div>
+          )}
 
           <div className="card">
             <h3>Gegessen und Verbrauch (kcal)</h3>
