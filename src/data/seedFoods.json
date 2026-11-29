@@ -1,0 +1,1143 @@
+[
+{
+"category": "Obst & Gemüse",
+"name": "Apfel frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 52
+},
+{
+"category": "Obst & Gemüse",
+"name": "Banane frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 89
+},
+{
+"category": "Saucen & Dips",
+"name": "BBQ Soße kalorienarm",
+"unit": "g",
+"grams": 100,
+"kcal": 24
+},
+{
+"category": "Obst & Gemüse",
+"name": "Birne frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 57
+},
+{
+"category": "Obst & Gemüse",
+"name": "Brombeeren frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 43
+},
+{
+"category": "Brot & Backwaren",
+"name": "Brot Bäcker",
+"unit": "g",
+"grams": 100,
+"kcal": 240
+},
+{
+"category": "Brot & Backwaren",
+"name": "Brot eigenes (114 kcal)",
+"unit": "g",
+"grams": 100,
+"kcal": 114
+},
+{
+"category": "Brot & Backwaren",
+"name": "Brot eigenes (94 kcal)",
+"unit": "g",
+"grams": 100,
+"kcal": 94
+},
+{
+"category": "Feinkost & Salate",
+"name": "Bruschetta Aufstrich",
+"unit": "g",
+"grams": 100,
+"kcal": 59
+},
+{
+"category": "Brot & Backwaren",
+"name": "Bäcker-Brötchen",
+"unit": "g",
+"grams": 100,
+"kcal": 250
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Cashewkerne",
+"unit": "g",
+"grams": 100,
+"kcal": 550
+},
+{
+"category": "Eier & Warmes",
+"name": "Champignons gebraten",
+"unit": "g",
+"grams": 100,
+"kcal": 65
+},
+{
+"category": "Döner",
+"name": "Chicken / Kalb Döner gemischt ohne Soße",
+"unit": "g",
+"grams": 100,
+"kcal": 180
+},
+{
+"category": "Döner",
+"name": "Chicken Döner ohne Soße",
+"unit": "g",
+"grams": 100,
+"kcal": 160
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Dunkle Schokolade",
+"unit": "g",
+"grams": 100,
+"kcal": 550
+},
+{
+"category": "Obst & Gemüse",
+"name": "Erdbeeren frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 32
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Erdnüsse geröstet & gesalzen",
+"unit": "g",
+"grams": 100,
+"kcal": 580
+},
+{
+"category": "Milchprodukte & Snacks",
+"name": "Frischkäse mager",
+"unit": "g",
+"grams": 100,
+"kcal": 66
+},
+{
+"category": "Fisch & Seafood",
+"name": "Garnelen / Scampis",
+"unit": "g",
+"grams": 100,
+"kcal": 85
+},
+{
+"category": "Feinkost & Salate",
+"name": "Geflügelsalat",
+"unit": "g",
+"grams": 100,
+"kcal": 225
+},
+{
+"category": "Obst & Gemüse",
+"name": "Gemüsebrettchen (Tomate/Gurke/Radieschen)",
+"unit": "g",
+"grams": 100,
+"kcal": 20
+},
+{
+"category": "Feinkost & Salate",
+"name": "Heringssalat",
+"unit": "g",
+"grams": 100,
+"kcal": 225
+},
+{
+"category": "Milchprodukte & Snacks",
+"name": "High Protein Joghurt",
+"unit": "g",
+"grams": 100,
+"kcal": 60
+},
+{
+"category": "Obst & Gemüse",
+"name": "Himbeeren frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 52
+},
+{
+"category": "Döner",
+"name": "Kalbs Döner ohne Soße",
+"unit": "g",
+"grams": 100,
+"kcal": 200
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Kesselchips",
+"unit": "g",
+"grams": 100,
+"kcal": 500
+},
+{
+"category": "Obst & Gemüse",
+"name": "Kiwi frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 61
+},
+{
+"category": "Döner",
+"name": "Lamachun Chicken Kalb gemischt",
+"unit": "g",
+"grams": 100,
+"kcal": 195
+},
+{
+"category": "Döner",
+"name": "Lamachun Chicken ohne Soße",
+"unit": "g",
+"grams": 100,
+"kcal": 180
+},
+{
+"category": "Döner",
+"name": "Lamachun Kalb ohne Soße",
+"unit": "g",
+"grams": 100,
+"kcal": 210
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Macadamia-Nüsse",
+"unit": "g",
+"grams": 100,
+"kcal": 720
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Mandeln",
+"unit": "g",
+"grams": 100,
+"kcal": 580
+},
+{
+"category": "Feinkost & Salate",
+"name": "Meerrettich-Fleischsalat",
+"unit": "g",
+"grams": 100,
+"kcal": 225
+},
+{
+"category": "Brot & Backwaren",
+"name": "Mini-Laugenbrötchen",
+"unit": "g",
+"grams": 100,
+"kcal": 270
+},
+{
+"category": "Feinkost & Salate",
+"name": "Mixed Pickles Sauergemüse",
+"unit": "g",
+"grams": 100,
+"kcal": 35
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Netto Magermilch / Geflügelwiener",
+"unit": "g",
+"grams": 100,
+"kcal": 101
+},
+{
+"category": "Saucen & Dips",
+"name": "Neue BBQ Soße ultra-low-cal",
+"unit": "g",
+"grams": 100,
+"kcal": 9
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Nic Nacs",
+"unit": "g",
+"grams": 100,
+"kcal": 540
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Normale Schokolade",
+"unit": "g",
+"grams": 100,
+"kcal": 530
+},
+{
+"category": "Obst & Gemüse",
+"name": "Pfirsich frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 39
+},
+{
+"category": "Obst & Gemüse",
+"name": "Pflaume frisch",
+"unit": "g",
+"grams": 100,
+"kcal": 46
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Pistazien",
+"unit": "g",
+"grams": 100,
+"kcal": 560
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Pommbären Original",
+"unit": "g",
+"grams": 100,
+"kcal": 505
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Pringles",
+"unit": "g",
+"grams": 100,
+"kcal": 515
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Putenbrust / Hähnchenbrust (Aufschnitt & Braten)",
+"unit": "g",
+"grams": 100,
+"kcal": 97
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Rostbratwurst / Grillwurst",
+"unit": "g",
+"grams": 100,
+"kcal": 300
+},
+{
+"category": "Fisch & Seafood",
+"name": "Räucherlachs",
+"unit": "g",
+"grams": 100,
+"kcal": 185
+},
+{
+"category": "Eier & Warmes",
+"name": "Rührei Buffet",
+"unit": "g",
+"grams": 100,
+"kcal": 135
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Salzstangen",
+"unit": "g",
+"grams": 100,
+"kcal": 390
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Saure Apfelringe",
+"unit": "g",
+"grams": 100,
+"kcal": 340
+},
+{
+"category": "Saucen & Dips",
+"name": "Senf Standard",
+"unit": "g",
+"grams": 100,
+"kcal": 90
+},
+{
+"category": "Milchprodukte & Snacks",
+"name": "Skyr Natur",
+"unit": "g",
+"grams": 100,
+"kcal": 65
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Studentenfutter",
+"unit": "g",
+"grams": 100,
+"kcal": 490
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Walnüsse",
+"unit": "g",
+"grams": 100,
+"kcal": 650
+},
+{
+"category": "Obst & Gemüse",
+"name": "Wassermelone",
+"unit": "g",
+"grams": 100,
+"kcal": 30
+},
+{
+"category": "Obst & Gemüse",
+"name": "Weintrauben",
+"unit": "g",
+"grams": 100,
+"kcal": 67
+},
+{
+"category": "Getränke",
+"name": "Alkoholfreies Weizen (0,5l)",
+"unit": "stk",
+"grams": 500,
+"kcal": 120
+},
+{
+"category": "Obst & Gemüse",
+"name": "Apfel (1 Stück)",
+"unit": "stk",
+"grams": 130,
+"kcal": 70
+},
+{
+"category": "Restaurant - Desserts",
+"name": "Apfelstrudel mit Vanillesauce",
+"unit": "stk",
+"grams": 200,
+"kcal": 450
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Beilagensalat (Standard Dressing)",
+"unit": "stk",
+"grams": 150,
+"kcal": 150
+},
+{
+"category": "Brot & Backwaren",
+"name": "Belegtes Brötchen Bäcker Käse",
+"unit": "stk",
+"grams": 120,
+"kcal": 370
+},
+{
+"category": "Brot & Backwaren",
+"name": "Belegtes Brötchen Bäcker Salami",
+"unit": "stk",
+"grams": 120,
+"kcal": 350
+},
+{
+"category": "Brot & Backwaren",
+"name": "Belegtes Brötchen Bäcker Schinken",
+"unit": "stk",
+"grams": 120,
+"kcal": 300
+},
+{
+"category": "Fast Food",
+"name": "Big Mac McDonald's",
+"unit": "stk",
+"grams": 219,
+"kcal": 503
+},
+{
+"category": "Fast Food",
+"name": "Big Tasty Bacon McDonald's",
+"unit": "stk",
+"grams": 336,
+"kcal": 828
+},
+{
+"category": "Obst & Gemüse",
+"name": "Birne (1 Stück)",
+"unit": "stk",
+"grams": 140,
+"kcal": 80
+},
+{
+"category": "Warmes",
+"name": "Bockwurst mit Brötchen und Senf",
+"unit": "stk",
+"grams": 150,
+"kcal": 450
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Brokkoli in Butter geschwenkt",
+"unit": "stk",
+"grams": 150,
+"kcal": 150
+},
+{
+"category": "Brot & Backwaren",
+"name": "Butter-Croissant (Buffet)",
+"unit": "stk",
+"grams": 70,
+"kcal": 250
+},
+{
+"category": "Brot & Backwaren",
+"name": "Bäckerbrötchen Dunkel",
+"unit": "stk",
+"grams": 60,
+"kcal": 140
+},
+{
+"category": "Brot & Backwaren",
+"name": "Bäckerbrötchen Hell",
+"unit": "stk",
+"grams": 60,
+"kcal": 150
+},
+{
+"category": "Fast Food",
+"name": "Cheeseburger BK",
+"unit": "stk",
+"grams": 115,
+"kcal": 280
+},
+{
+"category": "Fast Food",
+"name": "Cheeseburger McDonald's",
+"unit": "stk",
+"grams": 114,
+"kcal": 302
+},
+{
+"category": "Döner",
+"name": "Chicken Döner ohne Soße",
+"unit": "stk",
+"grams": 550,
+"kcal": 880
+},
+{
+"category": "Döner",
+"name": "Chicken/Kalb Döner gemischt ohne Soße",
+"unit": "stk",
+"grams": 550,
+"kcal": 990
+},
+{
+"category": "Fast Food",
+"name": "Chili Cheese Burger BK",
+"unit": "stk",
+"grams": 110,
+"kcal": 300
+},
+{
+"category": "Restaurant - Gutbürgerlich",
+"name": "Cordon Bleu mit Beilage",
+"unit": "stk",
+"grams": 450,
+"kcal": 1000
+},
+{
+"category": "Fast Food",
+"name": "Crispy Chicken BK",
+"unit": "stk",
+"grams": 150,
+"kcal": 430
+},
+{
+"category": "Restaurant - Gutbürgerlich",
+"name": "Currywurst mit Pommes & Mayo",
+"unit": "stk",
+"grams": 400,
+"kcal": 1100
+},
+{
+"category": "Restaurant - Desserts",
+"name": "Eisbecher (Nuss/Schoko)",
+"unit": "stk",
+"grams": 250,
+"kcal": 500
+},
+{
+"category": "Restaurant - Asiatisch",
+"name": "Ente kross mit Reis & Süß-Sauer",
+"unit": "stk",
+"grams": 500,
+"kcal": 850
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Fingermöhren gebraten",
+"unit": "stk",
+"grams": 150,
+"kcal": 100
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Frikadellen-Brötchen",
+"unit": "stk",
+"grams": 200,
+"kcal": 450
+},
+{
+"category": "Restaurant - Griechisch",
+"name": "Gebackener Schafskäse",
+"unit": "stk",
+"grams": 200,
+"kcal": 450
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Gebratene Champignons mit Zwiebeln",
+"unit": "stk",
+"grams": 150,
+"kcal": 150
+},
+{
+"category": "Restaurant - Asiatisch",
+"name": "Gebratene Nudeln mit Huhn (Imbiss)",
+"unit": "stk",
+"grams": 400,
+"kcal": 600
+},
+{
+"category": "Restaurant - Gutbürgerlich",
+"name": "Gebratenes Fischfilet mit Salzkartoffeln",
+"unit": "stk",
+"grams": 400,
+"kcal": 500
+},
+{
+"category": "Getränke",
+"name": "Glas Wein (0,2l)",
+"unit": "stk",
+"grams": 200,
+"kcal": 150
+},
+{
+"category": "Restaurant - Griechisch",
+"name": "Griechischer Bauernsalat (mit Feta & Öl)",
+"unit": "stk",
+"grams": 400,
+"kcal": 550
+},
+{
+"category": "Obst & Gemüse",
+"name": "Großes Gemüsebrettchen",
+"unit": "stk",
+"grams": 900,
+"kcal": 180
+},
+{
+"category": "Restaurant - Griechisch",
+"name": "Gyrosteller komplett (Pommes & Tzatziki)",
+"unit": "stk",
+"grams": 600,
+"kcal": 1100
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Halbes Hähnchen (Grillwagen)",
+"unit": "stk",
+"grams": 350,
+"kcal": 600
+},
+{
+"category": "Fast Food",
+"name": "Hamburger BK",
+"unit": "stk",
+"grams": 100,
+"kcal": 250
+},
+{
+"category": "Fast Food",
+"name": "Hamburger McDonald's",
+"unit": "stk",
+"grams": 100,
+"kcal": 253
+},
+{
+"category": "Eier & Warmes",
+"name": "Hartgekochtes Ei (Klasse M)",
+"unit": "stk",
+"grams": 50,
+"kcal": 75
+},
+{
+"category": "Fisch & Seafood",
+"name": "Heringsbrötchen Bismark",
+"unit": "stk",
+"grams": 150,
+"kcal": 350
+},
+{
+"category": "Brot & Backwaren",
+"name": "Hotelbrötchen Klein Dunkel",
+"unit": "stk",
+"grams": 40,
+"kcal": 90
+},
+{
+"category": "Brot & Backwaren",
+"name": "Hotelbrötchen Klein Hell",
+"unit": "stk",
+"grams": 40,
+"kcal": 100
+},
+{
+"category": "Brot & Backwaren",
+"name": "Hotelbrötchen Klein Lauge",
+"unit": "stk",
+"grams": 40,
+"kcal": 110
+},
+{
+"category": "Restaurant - Gutbürgerlich",
+"name": "Jägerschnitzel mit Pilzrahmsoße & Pommes",
+"unit": "stk",
+"grams": 500,
+"kcal": 950
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Kabanossi",
+"unit": "stk",
+"grams": 50,
+"kcal": 150
+},
+{
+"category": "Getränke",
+"name": "Kaffee mit Milch (1 Tasse)",
+"unit": "stk",
+"grams": 200,
+"kcal": 40
+},
+{
+"category": "Restaurant - Desserts",
+"name": "Kaiserschmarrn (Portion)",
+"unit": "stk",
+"grams": 300,
+"kcal": 700
+},
+{
+"category": "Döner",
+"name": "Kalbs Döner ohne Soße",
+"unit": "stk",
+"grams": 550,
+"kcal": 1100
+},
+{
+"category": "Restaurant - Dips",
+"name": "Ketchup / Mayo (Tütchen)",
+"unit": "stk",
+"grams": 20,
+"kcal": 100
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Kibbeling mit Joppiesauce",
+"unit": "stk",
+"grams": 250,
+"kcal": 650
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Knacker / Knackwurst",
+"unit": "stk",
+"grams": 100,
+"kcal": 320
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Knoblauchbrot / Baguette",
+"unit": "stk",
+"grams": 80,
+"kcal": 250
+},
+{
+"category": "Restaurant - Dips",
+"name": "Kräuterbutter (1 Portion)",
+"unit": "stk",
+"grams": 20,
+"kcal": 140
+},
+{
+"category": "Fisch & Seafood",
+"name": "Lachsbrötchen",
+"unit": "stk",
+"grams": 120,
+"kcal": 275
+},
+{
+"category": "Restaurant - Italiener",
+"name": "Lasagne",
+"unit": "stk",
+"grams": 450,
+"kcal": 800
+},
+{
+"category": "Brot & Backwaren",
+"name": "Laugenbretzel",
+"unit": "stk",
+"grams": 85,
+"kcal": 230
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Leberkäse-Brötchen (LKW)",
+"unit": "stk",
+"grams": 200,
+"kcal": 500
+},
+{
+"category": "Fast Food",
+"name": "Long Chicken BK",
+"unit": "stk",
+"grams": 210,
+"kcal": 580
+},
+{
+"category": "Fisch & Seafood",
+"name": "Matjesbrötchen",
+"unit": "stk",
+"grams": 150,
+"kcal": 320
+},
+{
+"category": "Fast Food",
+"name": "McChicken McDonald's",
+"unit": "stk",
+"grams": 173,
+"kcal": 430
+},
+{
+"category": "Fast Food",
+"name": "McRib McDonald's",
+"unit": "stk",
+"grams": 208,
+"kcal": 480
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Mini-Salami / Bifi",
+"unit": "stk",
+"grams": 25,
+"kcal": 130
+},
+{
+"category": "Müsli & Flakes",
+"name": "Müsli / Cornflakes mit Milch (Schale)",
+"unit": "stk",
+"grams": 200,
+"kcal": 300
+},
+{
+"category": "Obst & Gemüse",
+"name": "Obstschale Hotel Groß",
+"unit": "stk",
+"grams": 500,
+"kcal": 250
+},
+{
+"category": "Obst & Gemüse",
+"name": "Obstschale Hotel Klein",
+"unit": "stk",
+"grams": 250,
+"kcal": 125
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Ofenkartoffel mit Sour Cream",
+"unit": "stk",
+"grams": 300,
+"kcal": 350
+},
+{
+"category": "Restaurant - Italiener",
+"name": "Pasta Bolognese",
+"unit": "stk",
+"grams": 450,
+"kcal": 700
+},
+{
+"category": "Restaurant - Dips",
+"name": "Pfefferrahmsoße",
+"unit": "stk",
+"grams": 100,
+"kcal": 150
+},
+{
+"category": "Obst & Gemüse",
+"name": "Pfirsich (1 Stück)",
+"unit": "stk",
+"grams": 100,
+"kcal": 40
+},
+{
+"category": "Getränke",
+"name": "Pils / Helles (0,5l)",
+"unit": "stk",
+"grams": 500,
+"kcal": 210
+},
+{
+"category": "Restaurant - Italiener",
+"name": "Pizza Margherita",
+"unit": "stk",
+"grams": 400,
+"kcal": 800
+},
+{
+"category": "Restaurant - Italiener",
+"name": "Pizza Salami / Speciale (Normal)",
+"unit": "stk",
+"grams": 400,
+"kcal": 900
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Pommes frites (Restaurant-Portion)",
+"unit": "stk",
+"grams": 200,
+"kcal": 450
+},
+{
+"category": "Fast Food",
+"name": "Pommes Large McDonald's",
+"unit": "stk",
+"grams": 150,
+"kcal": 434
+},
+{
+"category": "Fast Food",
+"name": "Pommes Medium McDonald's",
+"unit": "stk",
+"grams": 114,
+"kcal": 330
+},
+{
+"category": "Restaurant - Steakhaus",
+"name": "Ribeye-Steak (300g)",
+"unit": "stk",
+"grams": 300,
+"kcal": 800
+},
+{
+"category": "Restaurant - Steakhaus",
+"name": "Rinderfilet (300g)",
+"unit": "stk",
+"grams": 300,
+"kcal": 360
+},
+{
+"category": "Restaurant - Steakhaus",
+"name": "Rinderfilet (400g)",
+"unit": "stk",
+"grams": 400,
+"kcal": 480
+},
+{
+"category": "Restaurant - Steakhaus",
+"name": "Rinderfilet (500g)",
+"unit": "stk",
+"grams": 500,
+"kcal": 600
+},
+{
+"category": "Warmes",
+"name": "Rostbratwurst mit Brötchen und Senf",
+"unit": "stk",
+"grams": 160,
+"kcal": 470
+},
+{
+"category": "Restaurant - Steakhaus",
+"name": "Rumpsteak mit Fettrand (300g)",
+"unit": "stk",
+"grams": 300,
+"kcal": 650
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Röstkartoffeln / Western Wedges",
+"unit": "stk",
+"grams": 200,
+"kcal": 400
+},
+{
+"category": "Eier & Warmes",
+"name": "Rührei mit Speck (Buffet Portion)",
+"unit": "stk",
+"grams": 150,
+"kcal": 350
+},
+{
+"category": "Döner",
+"name": "Salat mit Dönerfleisch Chicken ohne Soße",
+"unit": "stk",
+"grams": 500,
+"kcal": 300
+},
+{
+"category": "Döner",
+"name": "Salat mit Dönerfleisch gemischt ohne Soße",
+"unit": "stk",
+"grams": 500,
+"kcal": 350
+},
+{
+"category": "Döner",
+"name": "Salat mit Dönerfleisch Kalb ohne Soße",
+"unit": "stk",
+"grams": 500,
+"kcal": 400
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Salzstangen Groß",
+"unit": "stk",
+"grams": 250,
+"kcal": 975
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Salzstangen Klein",
+"unit": "stk",
+"grams": 125,
+"kcal": 487
+},
+{
+"category": "Brot & Backwaren",
+"name": "Schoko-Croissant (Buffet)",
+"unit": "stk",
+"grams": 80,
+"kcal": 300
+},
+{
+"category": "Restaurant - Gutbürgerlich",
+"name": "Schweineschnitzel Wiener Art mit Pommes",
+"unit": "stk",
+"grams": 400,
+"kcal": 850
+},
+{
+"category": "Warmes",
+"name": "Schweinesteak mit Brötchen",
+"unit": "stk",
+"grams": 200,
+"kcal": 400
+},
+{
+"category": "Restaurant - Dips",
+"name": "Sour Cream (Extra)",
+"unit": "stk",
+"grams": 50,
+"kcal": 100
+},
+{
+"category": "Restaurant - Griechisch",
+"name": "Souvlaki-Spieße mit Reis & Tzatziki",
+"unit": "stk",
+"grams": 500,
+"kcal": 800
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Speckbohnen / Prinzessbohnen",
+"unit": "stk",
+"grams": 150,
+"kcal": 200
+},
+{
+"category": "Getränke",
+"name": "Spezi / Cola zuckerhaltig (0,5l)",
+"unit": "stk",
+"grams": 500,
+"kcal": 210
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Standard Wiener Würstchen",
+"unit": "stk",
+"grams": 50,
+"kcal": 140
+},
+{
+"category": "Restaurant - Desserts",
+"name": "Stück Käsekuchen / Cheesecake",
+"unit": "stk",
+"grams": 150,
+"kcal": 400
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Sub-Sandwich (15cm Teriyaki)",
+"unit": "stk",
+"grams": 250,
+"kcal": 350
+},
+{
+"category": "Restaurant - Unterwegs",
+"name": "Sub-Sandwich (30cm Teriyaki)",
+"unit": "stk",
+"grams": 500,
+"kcal": 700
+},
+{
+"category": "Restaurant - Asiatisch",
+"name": "Sushi-Platte (Mix 12 Stück)",
+"unit": "stk",
+"grams": 350,
+"kcal": 400
+},
+{
+"category": "Restaurant - Beilagen",
+"name": "Süßkartoffelpommes",
+"unit": "stk",
+"grams": 200,
+"kcal": 450
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Tafel dunkle Schokolade",
+"unit": "stk",
+"grams": 100,
+"kcal": 550
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Tafel Schokolade",
+"unit": "stk",
+"grams": 100,
+"kcal": 530
+},
+{
+"category": "Restaurant - Asiatisch",
+"name": "Thai-Curry mit Kokosmilch & Huhn",
+"unit": "stk",
+"grams": 500,
+"kcal": 700
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Tüte Kesselchips",
+"unit": "stk",
+"grams": 150,
+"kcal": 750
+},
+{
+"category": "Nüsse & Snacks",
+"name": "Tüte saure Apfelringe",
+"unit": "stk",
+"grams": 200,
+"kcal": 680
+},
+{
+"category": "Getränke",
+"name": "Weizenbier alkoholhaltig (0,5l)",
+"unit": "stk",
+"grams": 500,
+"kcal": 230
+}
+]
