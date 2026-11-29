@@ -14,6 +14,9 @@ interface Tables {
   settings: SettingsRow[]
 }
 
+/** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
+const SEED_VERSION = 2
+
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
 interface DataApi extends Tables {
@@ -62,7 +65,19 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       const foods = seedFoods()
       await backend.upsert('foods', foods as never)
       next.foods = foods
-      const s: SettingsRow = { id: uid(), data: DEFAULT_SETTINGS }
+      const s: SettingsRow = { id: uid(), data: { ...DEFAULT_SETTINGS, seed_version: SEED_VERSION } }
+      await backend.upsert('settings', [s] as never)
+      next.settings = [s]
+    } else if ((next.settings[0]?.data?.seed_version ?? 1) < SEED_VERSION) {
+      // Neue Start-Lebensmittel ergänzen, ohne vorhandene zu verändern
+      const have = new Set(next.foods.map((f) => `${f.unit}|${f.name.toLowerCase()}`))
+      const add = seedFoods().filter((f) => !have.has(`${f.unit}|${f.name.toLowerCase()}`))
+      if (add.length) {
+        await backend.upsert('foods', add as never)
+        next.foods = [...next.foods, ...add]
+      }
+      const row = next.settings[0] ?? { id: uid(), data: DEFAULT_SETTINGS }
+      const s: SettingsRow = { ...row, data: { ...DEFAULT_SETTINGS, ...row.data, seed_version: SEED_VERSION } }
       await backend.upsert('settings', [s] as never)
       next.settings = [s]
     }

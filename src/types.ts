@@ -57,6 +57,8 @@ export interface SettingsData {
   bmr_manual: number | null
   kcal_per_1000_steps: number
   target_deficit: number
+  /** Version der mitgelieferten Lebensmittel-Liste, die schon übernommen wurde */
+  seed_version?: number
 }
 
 export interface SettingsRow {
