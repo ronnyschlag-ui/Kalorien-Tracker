@@ -5,7 +5,7 @@ import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
 import { useSwipe } from '../lib/swipe'
-import { MAIN_SPORTS, MEALS, SPORT_TYPES, type Activity, type DayOverride, type FoodEntry } from '../types'
+import { ACTIVITY_LEVELS, MAIN_SPORTS, MEALS, SPORT_TYPES, type ActivityLevel, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
 import FoodPicker from './FoodPicker'
@@ -60,7 +60,7 @@ export default function Tracker({ date, setDate }: { date: string; setDate: (d: 
       <Summary s={s} target={target} bmrMissing={bmrMissing} week={wb} streak={st} proteinTarget={d.settingsData.protein_target ?? null} onEdit={() => setEditDay(true)} />
       {editDay && <DayOverrideDialog date={date} onClose={() => setEditDay(false)} />}
       <FoodCard date={date} />
-      <StepsCard key={'steps' + date} date={date} sportSteps={s.sportSteps} dailySteps={s.dailySteps} stepsKcal={s.stepsKcal} />
+      <StepsCard key={'steps' + date} date={date} sportSteps={s.sportSteps} dailySteps={s.dailySteps} stepsKcal={s.stepsKcal} level={s.activityLevel} activityKcal={s.activityKcal} />
       <SportCard date={date} />
     </>
   )
@@ -76,15 +76,35 @@ function Reminder({ date, hasFood }: { date: string; hasFood: boolean }) {
   return <div className="banner">⏰ Heute ist noch nichts eingetragen. Kurz nachtragen?</div>
 }
 
-function StepsCard({ date, sportSteps, dailySteps, stepsKcal }: { date: string; sportSteps: number; dailySteps: number; stepsKcal: number }) {
+function StepsCard({ date, sportSteps, dailySteps, stepsKcal, level, activityKcal }: { date: string; sportSteps: number; dailySteps: number; stepsKcal: number; level: ActivityLevel; activityKcal: number }) {
   const d = useData()
+  async function setLevel(l: ActivityLevel) {
+    const all = { ...(d.settingsData.day_overrides ?? {}) }
+    const cur = { ...(all[date] ?? {}) }
+    if (l === (d.settingsData.activity_default ?? 'gemischt')) delete cur.activity
+    else cur.activity = l
+    if (cur.intake == null && cur.deficit == null && !cur.activity) delete all[date]
+    else all[date] = cur
+    await d.saveSettings({ day_overrides: all })
+  }
   const current = d.days.find((x) => x.date === date)?.steps ?? null
   const [val, setVal] = useState(current === null ? '' : String(current))
   const dirty = (num(val) ?? null) !== current
 
   return (
     <div className="card">
-      <h3>👟 Schritte</h3>
+      <h3>👟 Alltag</h3>
+      <p className="small">Wie war dein Tag? (Verdauung, Stehen usw., ohne Schritte)</p>
+      <div className="chips">
+        {(['sitzen', 'gemischt', 'stehen'] as ActivityLevel[]).map((l) => (
+          <button key={l} className={'chip' + (level === l ? ' on' : '')} onClick={() => setLevel(l)}>
+            {ACTIVITY_LEVELS[l].label} +{ACTIVITY_LEVELS[l].pct} %
+          </button>
+        ))}
+      </div>
+      <p className="muted small">
+        → <b>{fmt(activityKcal)} kcal</b> Grundaktivität{level === (d.settingsData.activity_default ?? 'gemischt') ? ' (Voreinstellung)' : ''}
+      </p>
       <div className="row">
         <label className="grow">Gesamtschritte des Tages (laut Uhr)</label>
         <input inputMode="numeric" className="w120" value={val} onChange={(e) => setVal(e.target.value)} placeholder="0" />
@@ -622,7 +642,10 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
 
   async function store(next: DayOverride | null) {
     const copy = { ...all }
-    if (next && (next.intake != null || next.deficit != null)) copy[date] = next
+    // Grundaktivität des Tages behalten
+    const keep = all[date]?.activity ? { activity: all[date].activity } : {}
+    if (next && (next.intake != null || next.deficit != null)) copy[date] = { ...next, ...keep }
+    else if (keep.activity) copy[date] = keep
     else delete copy[date]
     await d.saveSettings({ day_overrides: copy })
     d.showToast(next ? 'Tageswerte gespeichert ✓' : 'Wieder automatisch berechnet ✓')

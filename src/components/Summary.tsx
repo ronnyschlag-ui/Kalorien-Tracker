@@ -119,7 +119,8 @@ export default function Summary({
       )}
       <div className="breakdown">
         <span>Grundumsatz {fmt(s.bmr)}</span>
-        <span>Alltag {fmt(s.stepsKcal)}</span>
+        <span>Aktivität {fmt(s.activityKcal)}</span>
+        <span>Schritte {fmt(s.stepsKcal)}</span>
         <span>Sport {fmt(s.sportKcal)}</span>
       </div>
       {onEdit && (

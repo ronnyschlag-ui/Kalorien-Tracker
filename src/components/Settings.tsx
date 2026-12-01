@@ -5,6 +5,7 @@ import { exportAll } from '../lib/excel'
 import { fmt, num, uid } from '../lib/format'
 import { addDays, formatShort, today } from '../lib/date'
 import Modal from './Modal'
+import { ACTIVITY_LEVELS, type ActivityLevel } from '../types'
 
 export default function Settings({ email, onClose }: { email: string | null; onClose: () => void }) {
   const d = useData()
@@ -15,6 +16,7 @@ export default function Settings({ email, onClose }: { email: string | null; onC
   const [protein, setProtein] = useState(s.protein_target?.toString() ?? '')
   const [reminder, setReminder] = useState(s.reminder_time ?? '')
   const [polarNet, setPolarNet] = useState(s.polar_net !== false)
+  const [activity, setActivity] = useState<ActivityLevel>(s.activity_default ?? 'gemischt')
 
   function save() {
     d.saveSettings({
@@ -24,6 +26,7 @@ export default function Settings({ email, onClose }: { email: string | null; onC
       protein_target: num(protein),
       reminder_time: reminder || null,
       polar_net: polarNet,
+      activity_default: activity,
     })
     d.showToast('Gespeichert ✓')
     onClose()
@@ -74,6 +77,15 @@ export default function Settings({ email, onClose }: { email: string | null; onC
         <button className="btn" onClick={() => downloadIcs(reminder || '19:00')}>
           ⏰ Tägliche Erinnerung in den Kalender
         </button>
+        <p className="small">Grundaktivität (Voreinstellung für jeden Tag, im Tracker pro Tag änderbar):</p>
+        <div className="chips">
+          {(['sitzen', 'gemischt', 'stehen', 'keine'] as ActivityLevel[]).map((l) => (
+            <button key={l} className={'chip' + (activity === l ? ' on' : '')} onClick={() => setActivity(l)}>
+              {ACTIVITY_LEVELS[l].label} {ACTIVITY_LEVELS[l].pct ? `+${ACTIVITY_LEVELS[l].pct} %` : ''}
+            </button>
+          ))}
+        </div>
+        <p className="muted small">Aufschlag auf den Grundumsatz für Verdauung und Bewegung ohne Schritte (Stehen, Hantieren). Schritte und Sport zählen extra.</p>
         <label className="check">
           <input type="checkbox" checked={polarNet} onChange={(e) => setPolarNet(e.target.checked)} /> Bei Polar-Sportkalorien den Grundumsatz-Anteil abziehen (empfohlen, sonst zählt er doppelt)
         </label>

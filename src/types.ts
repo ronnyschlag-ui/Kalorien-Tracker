@@ -82,6 +82,8 @@ export interface SettingsData {
   day_overrides?: Record<string, DayOverride>
   /** Polar-Sportkalorien: Grundumsatz-Anteil abziehen (Standard: an) */
   polar_net?: boolean
+  /** Voreinstellung Grundaktivität */
+  activity_default?: ActivityLevel
   /** Pausen (Urlaub, Krankheit): Ziel = halten, Serie und Wochenbudget laufen weiter */
   pauses?: Pause[]
   recipes?: Recipe[]
@@ -111,6 +113,18 @@ export interface DayOverride {
   intake?: number | null
   /** Defizit (kcal, negativ = Überschuss) */
   deficit?: number | null
+  /** Grundaktivität an diesem Tag (sonst Voreinstellung) */
+  activity?: ActivityLevel
+}
+
+export type ActivityLevel = 'sitzen' | 'gemischt' | 'stehen' | 'keine'
+
+/** Aufschlag auf den Grundumsatz für Verdauung und Bewegung ohne Schritte */
+export const ACTIVITY_LEVELS: Record<ActivityLevel, { label: string; pct: number }> = {
+  sitzen: { label: '🪑 Sitzen', pct: 10 },
+  gemischt: { label: '⚖️ Gemischt', pct: 15 },
+  stehen: { label: '🧍 Stehen', pct: 20 },
+  keine: { label: 'Aus', pct: 0 },
 }
 
 export interface TemplateItem {

@@ -1,4 +1,4 @@
-import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, TemplateItem } from '../types'
+import { ACTIVITY_LEVELS, type Activity, type ActivityLevel, type BodyLog, type Day, type Food, type FoodEntry, type SettingsData, type TemplateItem } from '../types'
 import { addDays, startOfWeek, today } from './date'
 
 export interface BmrInfo {
@@ -56,6 +56,9 @@ export interface DaySummary {
   sportSteps: number
   dailySteps: number
   stepsKcal: number
+  /** Aufschlag Grundaktivität (Verdauung, Stehen usw.) */
+  activityKcal: number
+  activityLevel: ActivityLevel
   sportKcal: number
   expenditure: number
   /** positiv = Defizit (weniger gegessen als verbraucht) */
@@ -102,8 +105,10 @@ export function summarizeDay(
   const dailySteps = Math.max(0, totalSteps - sportSteps)
   const stepsKcal = (dailySteps / 1000) * (settings.kcal_per_1000_steps || 0)
   const bmr = calcBmr(settings, logs, date).value ?? 0
-  const calcExp = bmr + stepsKcal + sportKcal
   const o = settings.day_overrides?.[date]
+  const activityLevel: ActivityLevel = o?.activity ?? settings.activity_default ?? 'gemischt'
+  const activityKcal = Math.round((bmr * ACTIVITY_LEVELS[activityLevel].pct) / 100)
+  const calcExp = bmr + activityKcal + stepsKcal + sportKcal
   const oi = o?.intake ?? null
   const od = o?.deficit ?? null
   let eaten = oi ?? intake
@@ -123,6 +128,8 @@ export function summarizeDay(
     sportSteps,
     dailySteps,
     stepsKcal: Math.round(stepsKcal),
+    activityKcal,
+    activityLevel,
     sportKcal: Math.round(sportKcal),
     expenditure: Math.round(expenditure),
     deficit: Math.round(deficit),
