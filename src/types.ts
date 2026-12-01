@@ -121,9 +121,9 @@ export type ActivityLevel = 'sitzen' | 'gemischt' | 'stehen' | 'keine'
 
 /** Aufschlag auf den Grundumsatz für Verdauung und Bewegung ohne Schritte */
 export const ACTIVITY_LEVELS: Record<ActivityLevel, { label: string; pct: number }> = {
-  sitzen: { label: '🪑 Sitzen', pct: 10 },
-  gemischt: { label: '⚖️ Gemischt', pct: 15 },
-  stehen: { label: '🧍 Stehen', pct: 20 },
+  sitzen: { label: '🪑 Sitzen', pct: 8 },
+  gemischt: { label: '⚖️ Gemischt', pct: 13 },
+  stehen: { label: '🧍 Stehen', pct: 18 },
   keine: { label: 'Aus', pct: 0 },
 }
 
