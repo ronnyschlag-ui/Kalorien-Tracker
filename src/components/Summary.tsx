@@ -8,6 +8,7 @@ export default function Summary({
   week = null,
   streak = 0,
   proteinTarget = null,
+  onEdit,
 }: {
   s: DaySummary
   target: number
@@ -15,6 +16,7 @@ export default function Summary({
   week?: WeekBudget | null
   streak?: number
   proteinTarget?: number | null
+  onEdit?: () => void
 }) {
   const good = s.deficit >= 0
   const pct = target > 0 ? Math.max(0, Math.min(100, (s.deficit / target) * 100)) : 0
@@ -24,7 +26,10 @@ export default function Summary({
     <div className="card">
       <div className="summary-main">
         <div className={'big ' + (good ? 'green' : 'red')}>{fmt(Math.abs(s.deficit))}</div>
-        <div className="muted">{good ? 'kcal Defizit' : 'kcal Überschuss'}</div>
+        <div className="muted">
+          {good ? 'kcal Defizit' : 'kcal Überschuss'}
+          {s.deficitManual && ' ✎ manuell'}
+        </div>
         {streak > 1 && <div className="streak">🔥 {streak} Tage in Folge Ziel erreicht</div>}
       </div>
       {week ? (
@@ -56,7 +61,10 @@ export default function Summary({
       <div className="grid3">
         <div>
           <div className="label">Gegessen</div>
-          <div className="val">{fmt(s.intake)}</div>
+          <div className="val">
+            {fmt(s.intake)}
+            {s.intakeManual && <span className="muted small"> ✎</span>}
+          </div>
         </div>
         <div>
           <div className="label">Verbrauch</div>
@@ -70,7 +78,7 @@ export default function Summary({
           </div>
         </div>
       </div>
-      {s.hasFood && (
+      {s.hasFood && (s.protein > 0 || s.carbs > 0 || s.fat > 0 || (!s.intakeManual && !s.deficitManual)) && (
         <div className="macros">
           <span>
             Eiweiß <b>{fmt(s.protein)} g</b>
@@ -90,6 +98,11 @@ export default function Summary({
         <span>Alltag {fmt(s.stepsKcal)}</span>
         <span>Sport {fmt(s.sportKcal)}</span>
       </div>
+      {onEdit && (
+        <button className="btn small edit-day" onClick={onEdit}>
+          ✏️ Tageswerte manuell anpassen{s.intakeManual || s.deficitManual ? ' (aktiv)' : ''}
+        </button>
+      )}
       {bmrMissing && <p className="warn small">Grundumsatz fehlt: Bitte im Tab „Körper“ Gewicht und Körperfett eintragen.</p>}
     </div>
   )

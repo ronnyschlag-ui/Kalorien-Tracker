@@ -4,7 +4,7 @@ import { calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/c
 import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText } from '../lib/voice'
-import { MEALS, SPORT_TYPES, type Activity, type FoodEntry } from '../types'
+import { MEALS, SPORT_TYPES, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
 import FoodPicker from './FoodPicker'
@@ -38,7 +38,12 @@ export default function Tracker({ date, setDate }: { date: string; setDate: (d: 
   const s = useMemo(() => summ(date), [summ, date])
   const bmrMissing = calcBmr(d.settingsData, d.body_logs, date).value === null
   const target = d.settingsData.target_deficit
-  const firstDate = useMemo(() => d.food_entries.reduce<string | null>((m, e) => (!m || e.date < m ? e.date : m), null), [d.food_entries])
+  const [editDay, setEditDay] = useState(false)
+  const overrides = d.settingsData.day_overrides
+  const firstDate = useMemo(
+    () => [...d.food_entries.map((e) => e.date), ...Object.keys(overrides ?? {})].reduce<string | null>((m, x) => (!m || x < m ? x : m), null),
+    [d.food_entries, overrides],
+  )
   const st = useMemo(() => streak(summ, target, firstDate), [summ, target, firstDate])
   const wb = d.settingsData.budget_mode === 'woche' ? weekBudget(summ, date, target) : null
 
@@ -46,7 +51,8 @@ export default function Tracker({ date, setDate }: { date: string; setDate: (d: 
     <>
       <Reminder date={date} hasFood={s.hasFood} />
       <DateNav date={date} setDate={setDate} />
-      <Summary s={s} target={target} bmrMissing={bmrMissing} week={wb} streak={st} proteinTarget={d.settingsData.protein_target ?? null} />
+      <Summary s={s} target={target} bmrMissing={bmrMissing} week={wb} streak={st} proteinTarget={d.settingsData.protein_target ?? null} onEdit={() => setEditDay(true)} />
+      {editDay && <DayOverrideDialog date={date} onClose={() => setEditDay(false)} />}
       <FoodCard date={date} />
       <StepsCard key={'steps' + date} date={date} sportSteps={s.sportSteps} dailySteps={s.dailySteps} stepsKcal={s.stepsKcal} />
       <SportCard date={date} />
@@ -525,5 +531,63 @@ function PhotoButton({ label, className, onFile }: { label: string; className: s
         }}
       />
     </label>
+  )
+}
+
+function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => void }) {
+  const d = useData()
+  const all = d.settingsData.day_overrides ?? {}
+  const o = all[date] ?? {}
+  // berechnete Werte ohne manuelle Anpassung als Orientierung
+  const calc = summarizeDay(date, d.food_entries, d.activities, d.days, { ...d.settingsData, day_overrides: {} }, d.body_logs)
+  const str = (v: number | null | undefined) => (v == null ? '' : String(v))
+  const [intake, setIntake] = useState(str(o.intake))
+  const [deficit, setDeficit] = useState(str(o.deficit))
+  const hasEntries = d.food_entries.some((e) => e.date === date)
+
+  async function store(next: DayOverride | null) {
+    const copy = { ...all }
+    if (next && (next.intake != null || next.deficit != null)) copy[date] = next
+    else delete copy[date]
+    await d.saveSettings({ day_overrides: copy })
+    d.showToast(next ? 'Tageswerte gespeichert ✓' : 'Wieder automatisch berechnet ✓')
+    onClose()
+  }
+  const parse = (v: string) => {
+    const t = v.trim().replace(/\s/g, '').replace('−', '-')
+    if (!t) return null
+    const n = num(t)
+    return n === null ? null : Math.round(n)
+  }
+
+  return (
+    <Modal title="✏️ Tageswerte anpassen" onClose={onClose}>
+      <div className="stack">
+        <p className="muted small">
+          Für {date === today() ? 'heute' : formatLong(date)}. Leere Felder werden automatisch berechnet.
+        </p>
+        <label>
+          Gesamt gegessen (kcal)
+          <input inputMode="decimal" placeholder={`berechnet: ${fmt(calc.intake)}`} value={intake} onChange={(e) => setIntake(e.target.value)} />
+        </label>
+        <label>
+          Defizit (kcal, Überschuss mit Minus, z. B. -300)
+          <input inputMode="decimal" placeholder={`berechnet: ${fmt(calc.deficit)}`} value={deficit} onChange={(e) => setDeficit(e.target.value)} />
+        </label>
+        <p className="muted small">
+          {hasEntries
+            ? 'Die einzelnen Einträge bleiben erhalten. Für Statistik und Ziel zählen die Werte hier.'
+            : 'Tipp: Für vergangene Tage reicht es, nur das Defizit einzutragen. Die Aufnahme wird dann aus deinem Verbrauch abgeleitet.'}
+        </p>
+        <button className="btn primary" onClick={() => store({ intake: parse(intake), deficit: parse(deficit) })}>
+          Speichern
+        </button>
+        {(o.intake != null || o.deficit != null) && (
+          <button className="btn" onClick={() => store(null)}>
+            Zurücksetzen (wieder berechnen)
+          </button>
+        )}
+      </div>
+    </Modal>
   )
 }

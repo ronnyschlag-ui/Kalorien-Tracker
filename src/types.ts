@@ -74,6 +74,15 @@ export interface SettingsData {
   protein_target?: number | null
   /** z. B. "19:00" – Hinweis, wenn bis dahin nichts eingetragen ist */
   reminder_time?: string | null
+  /** manuell gesetzte Tageswerte (überschreiben die berechneten), Schlüssel = Datum */
+  day_overrides?: Record<string, DayOverride>
+}
+
+export interface DayOverride {
+  /** Gesamt gegessen (kcal) */
+  intake?: number | null
+  /** Defizit (kcal, negativ = Überschuss) */
+  deficit?: number | null
 }
 
 export interface TemplateItem {

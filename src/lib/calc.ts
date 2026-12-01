@@ -66,6 +66,9 @@ export interface DaySummary {
   fat: number
   /** true, wenn alle Einträge Makro-Werte haben */
   macrosComplete: boolean
+  /** manuell überschrieben */
+  intakeManual: boolean
+  deficitManual: boolean
 }
 
 export function summarizeDay(
@@ -85,10 +88,22 @@ export function summarizeDay(
   const dailySteps = Math.max(0, totalSteps - sportSteps)
   const stepsKcal = (dailySteps / 1000) * (settings.kcal_per_1000_steps || 0)
   const bmr = calcBmr(settings, logs, date).value ?? 0
-  const expenditure = bmr + stepsKcal + sportKcal
+  const calcExp = bmr + stepsKcal + sportKcal
+  const o = settings.day_overrides?.[date]
+  const oi = o?.intake ?? null
+  const od = o?.deficit ?? null
+  let eaten = oi ?? intake
+  let expenditure = calcExp
+  let deficit = expenditure - eaten
+  if (od !== null) {
+    deficit = od
+    // nur Defizit bekannt, nichts gegessen eingetragen: Aufnahme daraus ableiten
+    if (oi === null && list.length === 0) eaten = Math.max(0, calcExp - od)
+    expenditure = eaten + od
+  }
   return {
     date,
-    intake: Math.round(intake),
+    intake: Math.round(eaten),
     bmr,
     totalSteps,
     sportSteps,
@@ -96,8 +111,10 @@ export function summarizeDay(
     stepsKcal: Math.round(stepsKcal),
     sportKcal: Math.round(sportKcal),
     expenditure: Math.round(expenditure),
-    deficit: Math.round(expenditure - intake),
-    hasFood: list.length > 0,
+    deficit: Math.round(deficit),
+    hasFood: list.length > 0 || oi !== null || od !== null,
+    intakeManual: oi !== null,
+    deficitManual: od !== null,
     protein: Math.round(list.reduce((s, e) => s + (e.protein || 0), 0)),
     carbs: Math.round(list.reduce((s, e) => s + (e.carbs || 0), 0)),
     fat: Math.round(list.reduce((s, e) => s + (e.fat || 0), 0)),

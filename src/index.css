@@ -140,3 +140,4 @@ input[type='checkbox'] { width: auto; }
 .conf.hoch { background: #14532d; color: #bbf7d0; }
 .conf.mittel { background: #713f12; color: #fde68a; }
 .conf.niedrig { background: #7f1d1d; color: #fecaca; }
+.edit-day { width: 100%; margin-top: 10px; }
