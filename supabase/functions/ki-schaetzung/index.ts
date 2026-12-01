@@ -1,0 +1,128 @@
+// Supabase Edge Function "ki-schaetzung"
+// Schätzt Essen auf Fotos bzw. liest Polar-Screenshots mit Claude aus.
+// Benötigte Secrets (Supabase -> Edge Functions -> Secrets):
+//   ANTHROPIC_API_KEY  = dein Schlüssel von console.anthropic.com
+//   ALLOWED_EMAILS     = E-Mail-Adressen, die die KI nutzen dürfen (mit Komma getrennt)
+//   MODEL (optional)   = z. B. claude-sonnet-5-5 (Standard) oder claude-opus-5-5
+import Anthropic from 'npm:@anthropic-ai/sdk'
+import { createClient } from 'npm:@supabase/supabase-js@2'
+
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
+
+const num = { anyOf: [{ type: 'number' }, { type: 'null' }] }
+const str = { anyOf: [{ type: 'string' }, { type: 'null' }] }
+
+const FOOD_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['items', 'hinweis'],
+  properties: {
+    items: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'sicherheit'],
+        properties: {
+          name: { type: 'string', description: 'Kurzer deutscher Name, z. B. "Schnitzel paniert" oder "Pommes frites"' },
+          menge: { type: 'number', description: 'Geschätzte Menge in der angegebenen Einheit' },
+          einheit: { type: 'string', enum: ['g', 'ml', 'Stück'] },
+          kcal: { type: 'number', description: 'Kalorien für die gesamte geschätzte Menge' },
+          eiweiss_g: { type: 'number' },
+          kohlenhydrate_g: { type: 'number' },
+          fett_g: { type: 'number' },
+          sicherheit: { type: 'string', enum: ['hoch', 'mittel', 'niedrig'] },
+        },
+      },
+    },
+    hinweis: { type: 'string', description: 'Ein kurzer Satz auf Deutsch, z. B. was schwer zu schätzen war. Leer, wenn nichts.' },
+  },
+}
+
+const SPORT_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['sportart', 'datum', 'dauer_min', 'kcal', 'distanz_km', 'puls_durchschnitt', 'schritte', 'hinweis'],
+  properties: {
+    sportart: { type: 'string', description: 'Deutsche Bezeichnung, z. B. Laufen, Laufband, Cross-Trainer, Radfahren, Krafttraining' },
+    datum: { ...str, description: 'Datum der Einheit als JJJJ-MM-TT, falls sichtbar' },
+    dauer_min: { ...num, description: 'Dauer in Minuten (Sekunden als Nachkommastelle umrechnen und auf ganze Minuten runden)' },
+    kcal: num,
+    distanz_km: num,
+    puls_durchschnitt: num,
+    schritte: { ...num, description: 'Nur wenn eine Schrittanzahl ausdrücklich angezeigt wird, sonst null' },
+    hinweis: { type: 'string' },
+  },
+}
+
+const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Essen oder Trinken, eine Verpackung oder eine Nährwerttabelle.
+- Liste jedes erkennbare Lebensmittel bzw. jede Komponente einzeln auf (z. B. Fleisch, Beilage, Soße, Salat getrennt).
+- Schätze die Menge realistisch anhand von Tellergröße, Besteck und typischen Portionen. Sichtbares Öl, Butter und Soßen mit einrechnen.
+- Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
+- Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
+- Ist kein Essen zu sehen, gib eine leere Liste zurück und erkläre es im Hinweis.`
+
+const SPORT_PROMPT = `Das Bild ist ein Screenshot einer Trainingseinheit (z. B. Polar Flow, Garmin, Apple Health).
+Lies Sportart, Datum, Dauer, Kalorien, Distanz und Durchschnittspuls genau so ab, wie sie angezeigt werden. Rechne Dauer hh:mm:ss in Minuten um.
+Felder, die nicht sichtbar sind, setze auf null. Erfinde keine Werte.`
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
+  try {
+    // Nutzer prüfen
+    const token = (req.headers.get('Authorization') ?? '').replace('Bearer ', '')
+    const sb = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!)
+    const { data: userData, error: userErr } = await sb.auth.getUser(token)
+    if (userErr || !userData.user) return json({ error: 'Bitte zuerst anmelden.' }, 401)
+    const allowed = (Deno.env.get('ALLOWED_EMAILS') ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+    if (!allowed.includes((userData.user.email ?? '').toLowerCase())) {
+      return json({ error: 'Die KI-Funktion ist für dieses Konto nicht freigeschaltet.' }, 403)
+    }
+
+    const { mode, image, mediaType } = await req.json()
+    if (!image || (mode !== 'essen' && mode !== 'sport')) return json({ error: 'Ungültige Anfrage.' }, 400)
+
+    const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') })
+    const params = {
+      model: Deno.env.get('MODEL') || 'claude-sonnet-5-5',
+      max_tokens: 8000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: mode === 'essen' ? FOOD_SCHEMA : SPORT_SCHEMA } },
+      messages: [
+        {
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: mediaType || 'image/jpeg', data: image } },
+            { type: 'text', text: mode === 'essen' ? FOOD_PROMPT : SPORT_PROMPT },
+          ],
+        },
+      ],
+    }
+    // deno-lint-ignore no-explicit-any
+    const res: any = await client.beta.messages.create(params as any)
+    if (res.stop_reason === 'refusal') return json({ error: 'Die KI hat dieses Bild abgelehnt. Bitte ein anderes Foto versuchen.' }, 422)
+    if (res.stop_reason === 'max_tokens') return json({ error: 'Antwort zu lang. Bitte nochmal versuchen.' }, 500)
+    // deno-lint-ignore no-explicit-any
+    const text = res.content.filter((b: any) => b.type === 'text').map((b: any) => b.text).join('')
+    return json({ result: JSON.parse(text), usage: res.usage, model: res.model })
+  } catch (e) {
+    if (e instanceof Anthropic.AuthenticationError) return json({ error: 'Der Anthropic-Schlüssel ist ungültig. Bitte in Supabase prüfen.' }, 500)
+    if (e instanceof Anthropic.RateLimitError) return json({ error: 'Zu viele Anfragen. Bitte kurz warten.' }, 429)
+    if (e instanceof Anthropic.APIError) {
+      const msg = String((e as Error).message)
+      if (/credit|balance/i.test(msg)) return json({ error: 'Kein Guthaben mehr bei Anthropic. Bitte auf console.anthropic.com aufladen.' }, 402)
+      return json({ error: 'KI-Fehler: ' + msg }, 500)
+    }
+    return json({ error: 'Fehler: ' + (e as Error).message }, 500)
+  }
+})

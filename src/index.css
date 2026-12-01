@@ -133,3 +133,10 @@ div.entry { padding: 0; }
 .grid3.inputs { text-align: left; }
 .grid3.inputs label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
 input[type='checkbox'] { width: auto; }
+.toolbar { grid-template-columns: repeat(auto-fit, minmax(70px, 1fr)); }
+.file-btn { display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.photo-preview { width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px; }
+.conf { font-size: 11px; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
+.conf.hoch { background: #14532d; color: #bbf7d0; }
+.conf.mittel { background: #713f12; color: #fde68a; }
+.conf.niedrig { background: #7f1d1d; color: #fecaca; }

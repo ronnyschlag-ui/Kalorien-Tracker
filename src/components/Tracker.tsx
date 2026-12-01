@@ -12,6 +12,9 @@ import Modal from './Modal'
 import VoiceButton from './VoiceButton'
 import VoiceFoodDialog from './VoiceFoodDialog'
 import BarcodeDialog from './BarcodeDialog'
+import PhotoFoodDialog from './PhotoFoodDialog'
+import { readSport } from '../lib/ai'
+import { supabase } from '../lib/backend'
 
 function defaultMeal(): string {
   const h = new Date().getHours()
@@ -92,6 +95,7 @@ function FoodCard({ date }: { date: string }) {
   const [edit, setEdit] = useState<FoodEntry | null>(null)
   const [voiceText, setVoiceText] = useState<string | null>(null)
   const [scan, setScan] = useState(false)
+  const [photo, setPhoto] = useState<File | null>(null)
   const [quick, setQuick] = useState(false)
   const [mealMenu, setMealMenu] = useState<string | null>(null)
   const [copyDay, setCopyDay] = useState(false)
@@ -115,8 +119,11 @@ function FoodCard({ date }: { date: string }) {
         </button>
         <VoiceButton onText={setVoiceText} />
         <button className="btn" onClick={() => setScan(true)}>
-          📷 Barcode
+          ▥ Barcode
         </button>
+        {supabase && (
+          <PhotoButton className="btn" label="📸 Foto" onFile={setPhoto} />
+        )}
       </div>
       <FoodPicker date={date} meal={meal} />
       {MEALS.map((m) => {
@@ -163,6 +170,7 @@ function FoodCard({ date }: { date: string }) {
       </button>
       {edit && <EditEntry entry={edit} onClose={() => setEdit(null)} />}
       {voiceText !== null && <VoiceFoodDialog text={voiceText} date={date} meal={meal} onClose={() => setVoiceText(null)} />}
+      {photo && <PhotoFoodDialog file={photo} date={date} meal={meal} onClose={() => setPhoto(null)} />}
       {scan && <BarcodeDialog date={date} meal={meal} onClose={() => setScan(false)} />}
       {quick && <QuickKcal date={date} meal={meal} onClose={() => setQuick(false)} />}
       {mealMenu && <MealMenu date={date} meal={mealMenu} entries={entries.filter((e) => (e.meal || 'Snacks') === mealMenu)} onClose={() => setMealMenu(null)} />}
@@ -390,12 +398,28 @@ function SportCard({ date }: { date: string }) {
   const acts = d.activities.filter((a) => a.date === date)
   const [edit, setEdit] = useState<Activity | null>(null)
   const empty = (): Activity => ({ id: '', date, type: 'Laufen', duration_min: null, steps: null, kcal: 0, note: null })
+  const [busy, setBusy] = useState(false)
+
+  async function fromScreenshot(f: File) {
+    setBusy(true)
+    try {
+      const r = await readSport(f)
+      const extra = [r.distanz_km ? `${fmt(r.distanz_km, 2)} km` : '', r.puls_durchschnitt ? `Ø Puls ${fmt(r.puls_durchschnitt)}` : ''].filter(Boolean).join(' · ')
+      setEdit({ ...empty(), date: r.datum && /^\d{4}-\d{2}-\d{2}$/.test(r.datum) ? r.datum : date, type: r.sportart || 'Sonstiges', duration_min: r.dauer_min, steps: r.schritte, kcal: r.kcal ?? 0, note: extra || null })
+      if (r.datum && r.datum !== date) d.showToast(`Datum aus dem Screenshot: ${r.datum}. Bitte prüfen.`)
+    } catch (e) {
+      d.showToast((e as Error).message)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <div className="card">
       <div className="row-between">
         <h3>🏃 Sport</h3>
         <span className="row" style={{ marginBottom: 0 }}>
+          {supabase && <PhotoButton className="btn small" label={busy ? '⏳' : '📸'} onFile={fromScreenshot} />}
           <VoiceButton
             className="btn small"
             label="🎤"
@@ -423,7 +447,7 @@ function SportCard({ date }: { date: string }) {
           </button>
         </div>
       ))}
-      {!acts.length && <p className="muted small">Keine Sporteinheit eingetragen. Tipp: 🎤 und z. B. „Laufen 30 Minuten 312 Kalorien“ sagen.</p>}
+      {!acts.length && <p className="muted small">Keine Sporteinheit eingetragen. Tipp: 📸 Polar-Screenshot wählen oder 🎤 „Laufen 30 Minuten 312 Kalorien“ sagen.</p>}
       {edit && <SportForm act={edit} onClose={() => setEdit(null)} />}
     </div>
   )
@@ -483,5 +507,23 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
         )}
       </div>
     </Modal>
+  )
+}
+
+function PhotoButton({ label, className, onFile }: { label: string; className: string; onFile: (f: File) => void }) {
+  return (
+    <label className={className + ' file-btn'}>
+      {label}
+      <input
+        type="file"
+        accept="image/*"
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          e.target.value = ''
+          if (f) onFile(f)
+        }}
+      />
+    </label>
   )
 }
