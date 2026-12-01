@@ -8,6 +8,7 @@ export interface OffProduct {
   protein100: number | null
   carbs100: number | null
   fat100: number | null
+  fiber100: number | null
   /** Portionsgröße in g/ml, falls angegeben */
   serving: number | null
   servingLabel: string | null
@@ -43,6 +44,7 @@ export async function lookupBarcode(code: string): Promise<OffProduct | null> {
     protein100: num(n['proteins_100g']),
     carbs100: num(n['carbohydrates_100g']),
     fat100: num(n['fat_100g']),
+    fiber100: num(n['fiber_100g']),
     serving: num(p.serving_quantity),
     servingLabel: p.serving_size ? String(p.serving_size) : null,
     category: 'Gescannt',
@@ -60,6 +62,7 @@ export function productToFood(p: OffProduct, id: string): Food {
     protein: p.protein100,
     carbs: p.carbs100,
     fat: p.fat100,
+    fiber: p.fiber100,
     barcode: p.barcode,
   }
 }

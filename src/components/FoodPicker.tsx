@@ -213,7 +213,7 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
           )}
           {preview && preview.protein != null && (
             <p className="muted small center-text">
-              Eiweiß {fmt(preview.protein)} g · Kohlenhydrate {fmt(preview.carbs)} g · Fett {fmt(preview.fat)} g
+              Eiweiß {fmt(preview.protein)} g · Kohlenhydrate {fmt(preview.carbs)} g · Fett {fmt(preview.fat)} g · Ballaststoffe {fmt(preview.fiber)} g
             </p>
           )}
           <button className="btn primary" onClick={add}>

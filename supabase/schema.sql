@@ -12,6 +12,7 @@ create table if not exists public.foods (
   protein numeric,
   carbs numeric,
   fat numeric,
+  fiber numeric,
   barcode text,
   created_at timestamptz default now()
 );
@@ -29,6 +30,7 @@ create table if not exists public.food_entries (
   protein numeric,
   carbs numeric,
   fat numeric,
+  fiber numeric,
   created_at timestamptz default now()
 );
 

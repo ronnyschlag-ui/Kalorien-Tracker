@@ -6,6 +6,7 @@ import { formatShort, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import type { BodyLog } from '../types'
 import Modal from './Modal'
+import RealityCheck from './RealityCheck'
 
 export default function Body() {
   const d = useData()
@@ -61,6 +62,8 @@ export default function Body() {
           <MiniLine data={chart} dataKey="Körperfett" unit=" %" />
         </div>
       )}
+
+      <RealityCheck />
 
       <div className="card">
         <h3>📋 Messungen</h3>

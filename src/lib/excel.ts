@@ -2,7 +2,7 @@ type XLSXType = typeof import('xlsx')
 const load = (): Promise<XLSXType> => import('xlsx')
 import type { Food, Unit } from '../types'
 
-const HEAD = ['Kategorie', 'Produkt', 'Menge_Gramm', 'Kalorien_pro_Einheit', 'Eiweiss_g', 'Kohlenhydrate_g', 'Fett_g']
+const HEAD = ['Kategorie', 'Produkt', 'Menge_Gramm', 'Kalorien_pro_Einheit', 'Eiweiss_g', 'Kohlenhydrate_g', 'Fett_g', 'Ballaststoffe_g']
 
 export type ImportedFood = Omit<Food, 'id'>
 
@@ -44,6 +44,7 @@ export async function readFoodsFromExcel(file: File): Promise<ImportedFood[]> {
         protein: mac('eiweiss', 'eiweiß', 'protein'),
         carbs: mac('kohlenhydrate', 'kh', 'carbs'),
         fat: mac('fett', 'fat'),
+        fiber: mac('ballaststoffe', 'fiber', 'faser'),
       })
     }
   }
@@ -62,8 +63,8 @@ export async function exportFoods(foods: Food[]) {
   const sort = (a: Food, b: Food) => a.name.localeCompare(b.name)
   const g = foods.filter((f) => f.unit === 'g').sort(sort)
   const s = foods.filter((f) => f.unit === 'stk').sort(sort)
-  XLSX.utils.book_append_sheet(wb, sheet(XLSX, [HEAD, ...g.map((f) => [f.category, f.name, 100, f.kcal, f.protein ?? null, f.carbs ?? null, f.fat ?? null])]), 'pro 100 g')
-  XLSX.utils.book_append_sheet(wb, sheet(XLSX, [HEAD, ...s.map((f) => [f.category, f.name, f.grams, f.kcal, f.protein ?? null, f.carbs ?? null, f.fat ?? null])]), 'Stück')
+  XLSX.utils.book_append_sheet(wb, sheet(XLSX, [HEAD, ...g.map((f) => [f.category, f.name, 100, f.kcal, f.protein ?? null, f.carbs ?? null, f.fat ?? null, f.fiber ?? null])]), 'pro 100 g')
+  XLSX.utils.book_append_sheet(wb, sheet(XLSX, [HEAD, ...s.map((f) => [f.category, f.name, f.grams, f.kcal, f.protein ?? null, f.carbs ?? null, f.fat ?? null, f.fiber ?? null])]), 'Stück')
   XLSX.writeFile(wb, `Essensdatenbank_${new Date().toISOString().slice(0, 10)}.xlsx`)
 }
 

@@ -8,6 +8,8 @@ export interface AiFoodItem {
   eiweiss_g: number
   kohlenhydrate_g: number
   fett_g: number
+  /** erst ab neuer Version der KI-Funktion vorhanden */
+  ballaststoffe_g?: number
   sicherheit: 'hoch' | 'mittel' | 'niedrig'
 }
 export interface AiFoodResult {

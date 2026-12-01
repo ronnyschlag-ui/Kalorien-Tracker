@@ -146,6 +146,9 @@ export default function Dashboard({ date }: { date: string }) {
               <span>
                 Ø Fett <b>{fmt(avg((x) => x.fat))} g</b>
               </span>
+              <span>
+                Ø Ballaststoffe <b>{fmt(avg((x) => x.fiber))} g</b>
+              </span>
             </div>
             <div className="breakdown">
               <span>Ziel erreicht: {hit} Tage</span>

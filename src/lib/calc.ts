@@ -64,6 +64,7 @@ export interface DaySummary {
   protein: number
   carbs: number
   fat: number
+  fiber: number
   /** true, wenn alle Einträge Makro-Werte haben */
   macrosComplete: boolean
   /** manuell überschrieben */
@@ -132,6 +133,7 @@ export function summarizeDay(
     protein: Math.round(list.reduce((s, e) => s + (e.protein || 0), 0)),
     carbs: Math.round(list.reduce((s, e) => s + (e.carbs || 0), 0)),
     fat: Math.round(list.reduce((s, e) => s + (e.fat || 0), 0)),
+    fiber: Math.round(list.reduce((s, e) => s + (e.fiber || 0), 0)),
     macrosComplete: list.every((e) => e.protein != null),
   }
 }
@@ -144,10 +146,10 @@ export function kcalFor(unit: 'g' | 'stk', foodKcal: number, amount: number): nu
 const r1 = (n: number) => Math.round(n * 10) / 10
 
 /** Werte eines Eintrags (kcal + Makros) aus Lebensmittel und Menge */
-export function entryValues(f: Food, amount: number): Pick<FoodEntry, 'kcal' | 'protein' | 'carbs' | 'fat'> {
+export function entryValues(f: Food, amount: number): Pick<FoodEntry, 'kcal' | 'protein' | 'carbs' | 'fat' | 'fiber'> {
   const factor = f.unit === 'g' ? amount / 100 : amount
   const m = (v: number | null | undefined) => (v == null ? null : r1(v * factor))
-  return { kcal: Math.round(f.kcal * factor), protein: m(f.protein), carbs: m(f.carbs), fat: m(f.fat) }
+  return { kcal: Math.round(f.kcal * factor), protein: m(f.protein), carbs: m(f.carbs), fat: m(f.fat), fiber: m(f.fiber) }
 }
 
 export function itemFromFood(f: Food, amount: number): TemplateItem {

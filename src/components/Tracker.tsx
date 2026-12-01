@@ -237,7 +237,7 @@ function MealMenu({ date, meal, entries, onClose }: { date: string; meal: string
     const t = {
       id: uid(),
       name: name.trim() || meal,
-      items: entries.map((e) => ({ food_id: e.food_id, name: e.name, unit: e.unit, amount: e.amount, kcal: e.kcal, protein: e.protein ?? null, carbs: e.carbs ?? null, fat: e.fat ?? null })),
+      items: entries.map((e) => ({ food_id: e.food_id, name: e.name, unit: e.unit, amount: e.amount, kcal: e.kcal, protein: e.protein ?? null, carbs: e.carbs ?? null, fat: e.fat ?? null, fiber: e.fiber ?? null })),
     }
     d.saveSettings({ templates: [...(d.settingsData.templates ?? []), t] })
     d.showToast(`Vorlage „${t.name}“ gespeichert ✓`)
@@ -347,7 +347,7 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
   const [date, setDate] = useState(entry.date)
   const byFood = food && entry.unit !== 'frei'
   const a = num(amount) ?? 0
-  const vals = byFood ? entryValues(food, a) : { kcal: num(kcal) ?? 0, protein: entry.protein, carbs: entry.carbs, fat: entry.fat }
+  const vals = byFood ? entryValues(food, a) : { kcal: num(kcal) ?? 0, protein: entry.protein, carbs: entry.carbs, fat: entry.fat, fiber: entry.fiber }
 
   return (
     <Modal title={entry.name} onClose={onClose}>

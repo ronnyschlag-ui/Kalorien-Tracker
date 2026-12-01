@@ -91,7 +91,7 @@ function FoundProduct({ food: f0, isNew, serving, servingLabel, date, initialMea
       </div>
       {food.protein != null && (
         <p className="muted small">
-          Pro 100 g: Eiweiß {fmt(food.protein, 1)} g · Kohlenhydrate {fmt(food.carbs, 1)} g · Fett {fmt(food.fat, 1)} g
+          Pro 100 g: Eiweiß {fmt(food.protein, 1)} g · Kohlenhydrate {fmt(food.carbs, 1)} g · Fett {fmt(food.fat, 1)} g · Ballaststoffe {fmt(food.fiber, 1)} g
         </p>
       )}
       <div className="row">

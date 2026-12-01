@@ -8,6 +8,7 @@ export default function Summary({
   week = null,
   streak = 0,
   proteinTarget = null,
+  fiberTarget = 30,
   onEdit,
 }: {
   s: DaySummary
@@ -16,6 +17,7 @@ export default function Summary({
   week?: WeekBudget | null
   streak?: number
   proteinTarget?: number | null
+  fiberTarget?: number | null
   onEdit?: () => void
 }) {
   const good = s.deficit >= 0
@@ -107,6 +109,10 @@ export default function Summary({
           </span>
           <span>
             Fett <b>{fmt(s.fat)} g</b>
+          </span>
+          <span>
+            Ballaststoffe <b>{fmt(s.fiber)} g</b>
+            {fiberTarget ? <span className="muted"> / {fmt(fiberTarget)}</span> : null}
           </span>
           {!s.macrosComplete && <span className="muted small block-full">ohne Einträge mit „nur kcal“</span>}
         </div>

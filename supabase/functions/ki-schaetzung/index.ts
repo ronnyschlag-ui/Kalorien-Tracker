@@ -28,7 +28,7 @@ const FOOD_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'sicherheit'],
+        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'sicherheit'],
         properties: {
           name: { type: 'string', description: 'Kurzer deutscher Name, z. B. "Schnitzel paniert" oder "Pommes frites"' },
           menge: { type: 'number', description: 'Geschätzte Menge in der angegebenen Einheit' },
@@ -37,6 +37,7 @@ const FOOD_SCHEMA = {
           eiweiss_g: { type: 'number' },
           kohlenhydrate_g: { type: 'number' },
           fett_g: { type: 'number' },
+          ballaststoffe_g: { type: 'number' },
           sicherheit: { type: 'string', enum: ['hoch', 'mittel', 'niedrig'] },
         },
       },

@@ -13,6 +13,8 @@ export interface Food {
   protein?: number | null
   carbs?: number | null
   fat?: number | null
+  /** Ballaststoffe in Gramm */
+  fiber?: number | null
   barcode?: string | null
 }
 
@@ -29,6 +31,8 @@ export interface FoodEntry {
   protein?: number | null
   carbs?: number | null
   fat?: number | null
+  /** Ballaststoffe in Gramm */
+  fiber?: number | null
   created_at?: string
 }
 
@@ -80,6 +84,19 @@ export interface SettingsData {
   polar_net?: boolean
   /** Pausen (Urlaub, Krankheit): Ziel = halten, Serie und Wochenbudget laufen weiter */
   pauses?: Pause[]
+  recipes?: Recipe[]
+}
+
+export interface Recipe {
+  id: string
+  name: string
+  items: TemplateItem[]
+  /** Gesamtgewicht fertig gekocht (g), optional */
+  total_g: number | null
+  portions: number
+  /** erzeugte Einträge in der Lebensmittel-Datenbank */
+  food_g_id: string | null
+  food_portion_id: string | null
 }
 
 export interface Pause {
@@ -105,6 +122,8 @@ export interface TemplateItem {
   protein?: number | null
   carbs?: number | null
   fat?: number | null
+  /** Ballaststoffe in Gramm */
+  fiber?: number | null
 }
 
 export interface MealTemplate {

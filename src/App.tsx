@@ -43,7 +43,7 @@ function Shell({ email }: { email: string | null }) {
   const [tab, setTab] = useState<Tab>('tracker')
   const [date, setDate] = useState(today())
   const [showSettings, setShowSettings] = useState(false)
-  const { loading, toast, backend, hasMacros } = useData()
+  const { loading, toast, backend, hasMacros, hasFiber } = useData()
 
   return (
     <div className="app">
@@ -60,6 +60,9 @@ function Shell({ email }: { email: string | null }) {
         <div className="banner">
           Für Eiweiß/Kohlenhydrate/Fett und den Barcode-Scanner braucht die Datenbank ein kleines Update (supabase/update-2.sql). Bis dahin funktioniert alles andere normal.
         </div>
+      )}
+      {hasMacros && !hasFiber && (
+        <div className="banner">Für Ballaststoffe braucht die Datenbank ein kleines Update (supabase/update-3.sql). Bis dahin funktioniert alles andere normal.</div>
       )}
       <main className="page">
         {loading ? (

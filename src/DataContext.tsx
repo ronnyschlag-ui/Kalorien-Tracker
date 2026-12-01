@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { setLegacySchema, type Backend, type TableName } from './lib/backend'
+import { FIBER_COLUMNS, MACRO_COLUMNS, setMissingColumns, type Backend, type TableName } from './lib/backend'
 import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow, TemplateItem } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
@@ -16,7 +16,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 6
+const SEED_VERSION = 7
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
@@ -33,6 +33,7 @@ interface DataApi extends Tables {
   showToast(msg: string, action?: ToastAction): void
   /** false, wenn die Cloud-Datenbank noch keine Makro-Spalten hat (update-2.sql fehlt) */
   hasMacros: boolean
+  hasFiber: boolean
   addItems(date: string, meal: string, items: TemplateItem[]): Promise<void>
   removeWithUndo(table: 'food_entries' | 'activities', ids: string[], label: string): Promise<void>
   toggleFavorite(foodId: string): Promise<void>
@@ -64,6 +65,7 @@ export function DataProvider({ backend, children }: { backend: Backend; children
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState<Toast | null>(null)
   const [hasMacros, setHasMacros] = useState(true)
+  const [hasFiber, setHasFiber] = useState(true)
   const toastTimer = useRef<number | undefined>(undefined)
 
   const showToast = useCallback((msg: string, action?: ToastAction) => {
@@ -78,8 +80,10 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     const next = Object.fromEntries(names.map((n, i) => [n, res[i]])) as unknown as Tables
     // Alte Cloud-Datenbank ohne Makro-Spalten erkennen
     const legacy = backend.kind === 'cloud' && next.foods.length > 0 && !('protein' in next.foods[0])
-    setLegacySchema(legacy)
+    const noFiber = backend.kind === 'cloud' && next.foods.length > 0 && !('fiber' in next.foods[0])
+    setMissingColumns([...(legacy ? MACRO_COLUMNS : []), ...(noFiber ? FIBER_COLUMNS : [])])
     setHasMacros(!legacy)
+    setHasFiber(!noFiber)
     // Beim allerersten Start die Lebensmittel-Datenbank aus der Excel-Vorlage laden
     if (next.foods.length === 0 && next.settings.length === 0) {
       const foods = seedFoods()
@@ -115,13 +119,15 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       if (!legacy) {
         const seedByKey = new Map(seeds.map((f) => [`${f.unit}|${f.name.toLowerCase()}`, f]))
         const fill = next.foods
-          .filter((f) => f.protein == null && seedByKey.has(`${f.unit}|${f.name.toLowerCase()}`))
+          .filter((f) => (f.protein == null || (!noFiber && f.fiber == null)) && seedByKey.has(`${f.unit}|${f.name.toLowerCase()}`))
           .map((f) => {
             const sd = seedByKey.get(`${f.unit}|${f.name.toLowerCase()}`)!
             // Makros proportional anpassen, falls kcal geändert wurden
             const k = sd.kcal ? f.kcal / sd.kcal : 1
             const r = (v: number | null | undefined) => (v == null ? null : Math.round(v * k * 10) / 10)
-            return { ...f, protein: r(sd.protein), carbs: r(sd.carbs), fat: r(sd.fat) }
+            const macros = f.protein == null ? { protein: r(sd.protein), carbs: r(sd.carbs), fat: r(sd.fat) } : {}
+            const fiber = !noFiber && f.fiber == null ? { fiber: r(sd.fiber) } : {}
+            return { ...f, ...macros, ...fiber }
           })
         if (fill.length) {
           await backend.upsert('foods', fill as never)
@@ -135,7 +141,8 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       }
       const row = next.settings[0] ?? { id: uid(), data: DEFAULT_SETTINGS }
       // Ohne Makro-Spalten nur Version 2 merken, damit die Makros nach dem Datenbank-Update nachgetragen werden
-      const s: SettingsRow = { ...row, data: { ...DEFAULT_SETTINGS, ...row.data, seed_version: legacy ? 2 : SEED_VERSION } }
+      // ohne Ballaststoff-Spalte eine Version zurück, damit sie nach dem Update nachgetragen werden
+      const s: SettingsRow = { ...row, data: { ...DEFAULT_SETTINGS, ...row.data, seed_version: legacy ? 2 : noFiber ? SEED_VERSION - 1 : SEED_VERSION } }
       await backend.upsert('settings', [s] as never)
       next.settings = [s]
     }
@@ -259,6 +266,7 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     toast,
     showToast,
     hasMacros,
+    hasFiber,
     addItems,
     removeWithUndo,
     toggleFavorite,

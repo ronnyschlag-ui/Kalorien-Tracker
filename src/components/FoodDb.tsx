@@ -4,6 +4,7 @@ import { exportFoods, readFoodsFromExcel, type ImportedFood } from '../lib/excel
 import { fmt, num, uid } from '../lib/format'
 import type { Food, Unit } from '../types'
 import Modal from './Modal'
+import Recipes from './Recipes'
 
 function norm(s: string) {
   return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -16,6 +17,7 @@ export default function FoodDb() {
   const [cat, setCat] = useState('')
   const [edit, setEdit] = useState<Food | null>(null)
   const [imp, setImp] = useState<ImportedFood[] | null>(null)
+  const [recipes, setRecipes] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
   const cats = useMemo(() => [...new Set(d.foods.map((f) => f.category).filter(Boolean))].sort(), [d.foods])
@@ -44,6 +46,9 @@ export default function FoodDb() {
       <div className="card">
         <div className="row-between">
           <h3>📚 Lebensmittel ({d.foods.length})</h3>
+          <button className="btn small" onClick={() => setRecipes(true)}>
+            🍲 Rezepte
+          </button>
           <button className="btn small primary" onClick={() => setEdit({ id: '', category: cat, name: '', unit: unit === 'stk' ? 'stk' : 'g', grams: unit === 'stk' ? null : 100, kcal: 0 })}>
             + Neu
           </button>
@@ -96,6 +101,7 @@ export default function FoodDb() {
       </div>
 
       {edit && <FoodForm food={edit} cats={cats} onClose={() => setEdit(null)} />}
+      {recipes && <Recipes onClose={() => setRecipes(false)} />}
       {imp && <ImportDialog rows={imp} onClose={() => setImp(null)} />}
     </>
   )
@@ -112,6 +118,7 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
   const [protein, setProtein] = useState(str(food.protein))
   const [carbs, setCarbs] = useState(str(food.carbs))
   const [fat, setFat] = useState(str(food.fat))
+  const [fiber, setFiber] = useState(str(food.fiber))
   const isFav = (d.settingsData.favorites ?? []).includes(food.id)
   const used = food.id ? d.food_entries.filter((e) => e.food_id === food.id).length : 0
 
@@ -122,7 +129,7 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
       return
     }
     d.save('foods', [
-      { ...food, id: food.id || uid(), name: name.trim(), category: category.trim(), unit, grams: unit === 'g' ? 100 : num(grams), kcal: k, protein: num(protein), carbs: num(carbs), fat: num(fat) },
+      { ...food, id: food.id || uid(), name: name.trim(), category: category.trim(), unit, grams: unit === 'g' ? 100 : num(grams), kcal: k, protein: num(protein), carbs: num(carbs), fat: num(fat), fiber: num(fiber) },
     ])
     onClose()
   }
@@ -172,6 +179,12 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
                 <input inputMode="decimal" value={fat} onChange={(e) => setFat(e.target.value)} />
               </label>
             </div>
+            {d.hasFiber && (
+              <div className="row">
+                <label className="grow small">Ballaststoffe g</label>
+                <input inputMode="decimal" className="w120" value={fiber} onChange={(e) => setFiber(e.target.value)} />
+              </div>
+            )}
           </>
         )}
         {food.barcode && <p className="muted small">Barcode: {food.barcode}</p>}
