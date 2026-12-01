@@ -6,6 +6,7 @@ import { fmt, num } from '../lib/format'
 import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
+import { searchFoods } from './FoodPicker'
 
 interface Row {
   key: number
@@ -15,6 +16,7 @@ interface Row {
   candidates: string[]
   amount: string
   on: boolean
+  q: string
 }
 
 export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { file: File; date: string; meal: string; onClose: () => void }) {
@@ -35,7 +37,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         setRows(
           r.items.map((ai, i) => {
             const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
-            return { key: i, ai, choice: 'ai', candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true }
+            return { key: i, ai, choice: 'ai', candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
           }),
         )
       })
@@ -66,6 +68,21 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
     const f = byId.get(choice)!
     const amt = amountFor({ text: '', amount: r.ai.menge, unit: r.ai.einheit === 'Stück' ? 'stk' : r.ai.einheit, unitWord: null, query: '', size: null }, f)
     update(r.key, { choice, amount: String(amt).replace('.', ',') })
+  }
+
+  function pickFromSearch(r: Row, id: string) {
+    const rest = r.candidates.filter((c) => c !== id)
+    setRows((rs) => rs!.map((x) => (x.key === r.key ? { ...x, candidates: [id, ...rest], q: '' } : x)))
+    choose({ ...r, candidates: [id, ...rest] }, id)
+  }
+
+  /** kcal der KI-Schätzung direkt überschreiben (bezogen auf die aktuelle Menge) */
+  function setAiKcal(r: Row, v: string) {
+    const k = num(v)
+    const a = num(r.amount) ?? 0
+    if (k === null || k < 0 || a <= 0) return
+    const f = r.ai.menge / a
+    update(r.key, { ai: { ...r.ai, kcal: k * f } })
   }
 
   const items = (rows ?? []).filter((r) => r.on).map(itemOf).filter((x): x is TemplateItem => !!x)
@@ -106,10 +123,31 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
                   </option>
                 ))}
               </select>
+              <input
+                placeholder="🔍 Andere Auswahl aus deiner Datenbank suchen …"
+                value={r.q}
+                onChange={(e) => update(r.key, { q: e.target.value })}
+              />
+              {r.q.trim() && (
+                <div className="results">
+                  {searchFoods(d.foods, r.q, 8).map((sf) => (
+                    <button key={sf.id} className="result" onClick={() => pickFromSearch(r, sf.id)}>
+                      <span>{sf.name}</span> <span className="muted small nowrap">{fmt(sf.kcal)} kcal / {sf.unit === "g" ? "100 g" : "Stk."}</span>
+                    </button>
+                  ))}
+                  {searchFoods(d.foods, r.q, 1).length === 0 && <p className="muted small">Nichts gefunden.</p>}
+                </div>
+              )}
               <div className="row">
                 <label className="grow small">Menge ({f ? (f.unit === 'g' ? 'Gramm' : 'Stück') : r.ai.einheit === 'Stück' ? 'Stück' : r.ai.einheit})</label>
                 <input inputMode="decimal" className="w120" value={r.amount} onChange={(e) => update(r.key, { amount: e.target.value })} />
               </div>
+              {r.choice === 'ai' && it && (
+                <div className="row">
+                  <label className="grow small">kcal gesamt (änderbar)</label>
+                  <input key={r.amount} inputMode="decimal" className="w120" defaultValue={String(it.kcal)} onBlur={(e) => setAiKcal(r, e.target.value)} />
+                </div>
+              )}
             </div>
           )
         })}
