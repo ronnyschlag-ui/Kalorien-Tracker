@@ -145,7 +145,7 @@ export function parseFoodText(text: string): ParsedFood[] {
 /** Ähnlichkeit zwischen Suchtext und Lebensmittel (höher = besser) */
 function score(q: string, f: Food): number {
   const name = norm(f.name)
-  const qw = q.split(/\s+/).filter((w) => w.length > 1)
+  const qw = norm(q).split(/[^a-z0-9äöü]+/).filter((w) => w.length > 1)
   if (!qw.length) return 0
   let s = 0
   for (const w of qw) {
@@ -153,7 +153,7 @@ function score(q: string, f: Food): number {
     const forms = [w, w.replace(/(er|en|n|e|s)$/, ''), w.replace(/n$/, '')].filter((x) => x.length > 1)
     let best = 0
     for (const f of forms) {
-      if (new RegExp(`\\b${f}\\b`).test(name)) best = Math.max(best, f === w ? 3 : 2.8)
+      if (new RegExp(`\\b${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(name)) best = Math.max(best, f === w ? 3 : 2.8)
       else if (name.includes(f)) best = Math.max(best, f === w ? 2 : 1.5)
     }
     s += best
