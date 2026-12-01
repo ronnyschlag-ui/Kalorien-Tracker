@@ -144,3 +144,9 @@ input[type='checkbox'] { width: auto; }
 .sport-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
 .sport-bar { height: 6px; background: #0f172a; border-radius: 4px; overflow: hidden; margin: 4px 0; }
 .sport-bar > div { height: 100%; background: #0ea5e9; border-radius: 4px; }
+.suggest { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+.remaining { text-align: center; margin: 8px 0; padding: 8px; border-radius: 10px; background: #0f172a; }
+.remaining.over { color: #fca5a5; }
+.pause-note { text-align: center; font-size: 13px; color: #fcd34d; margin: 6px 0; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.check input { width: auto; margin-top: 3px; }

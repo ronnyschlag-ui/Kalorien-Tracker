@@ -41,8 +41,9 @@ export default function Dashboard({ date }: { date: string }) {
   const avg = (f: (x: DaySummary) => number) => (tracked.length ? tracked.reduce((s, x) => s + f(x), 0) / tracked.length : null)
   const target = d.settingsData.target_deficit
   const weekMode = d.settingsData.budget_mode === 'woche'
-  const hit = tracked.filter((x) => x.deficit >= target).length
-  const budget = target * days.length
+  const hit = tracked.filter((x) => !x.paused && x.deficit >= target).length
+  const pausedDays = days.filter((x) => x.paused).length
+  const budget = target * (days.length - pausedDays)
   const best = tracked.length ? tracked.reduce((a, b) => (b.deficit > a.deficit ? b : a)) : null
   const worst = tracked.length ? tracked.reduce((a, b) => (b.deficit < a.deficit ? b : a)) : null
   const summ = useSummaries()
@@ -110,6 +111,7 @@ export default function Dashboard({ date }: { date: string }) {
               <div className="muted">kcal {sumDef >= 0 ? 'Defizit' : 'Überschuss'} gesamt</div>
               <div className="muted small">
                 ≈ {fmt(sumDef / KCAL_PER_KG_FAT, 2)} kg Fett · {tracked.length} von {days.length} Tagen erfasst
+                {pausedDays > 0 && ` · 🏖️ ${pausedDays} Pausentage`}
               </div>
             </div>
             <div className="grid3">

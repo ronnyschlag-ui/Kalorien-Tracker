@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useData } from '../DataContext'
-import { calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/calc'
+import { bodyAt, calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/calc'
 import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
@@ -14,6 +14,7 @@ import VoiceFoodDialog from './VoiceFoodDialog'
 import BarcodeDialog from './BarcodeDialog'
 import PhotoFoodDialog from './PhotoFoodDialog'
 import { readSport } from '../lib/ai'
+import { bmrShare, estimateSportKcal, INTENSITY, joinPolarNote, metFor, splitPolarNote, type Intensity } from '../lib/sport'
 import { supabase } from '../lib/backend'
 
 function defaultMeal(): string {
@@ -461,15 +462,38 @@ function SportCard({ date }: { date: string }) {
 
 function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
   const d = useData()
+  const parsed = splitPolarNote(act.note)
+  const isNew = !act.id
   const [type, setType] = useState(act.type)
   const [dur, setDur] = useState(act.duration_min?.toString() ?? '')
   const [steps, setSteps] = useState(act.steps?.toString() ?? '')
-  const [kcal, setKcal] = useState(act.kcal ? String(act.kcal) : '')
-  const [note, setNote] = useState(act.note ?? '')
+  // gespeichert wird netto; bei Polar-Einträgen den Bruttowert wieder anzeigen
+  const [kcal, setKcal] = useState(parsed.gross !== null ? String(parsed.gross) : act.kcal ? String(act.kcal) : '')
+  const [note, setNote] = useState(parsed.note)
+  /** 'polar' = Wert von Polar (Grundumsatz wird abgezogen), 'fix' = Wert zählt so */
+  const [source, setSource] = useState<'polar' | 'fix'>(isNew || parsed.gross !== null ? 'polar' : 'fix')
+  const [intensity, setIntensity] = useState<Intensity>('normal')
+
+  const minutes = num(dur) ?? 0
+  const weight = bodyAt(d.body_logs, act.date).weight
+  const bmr = calcBmr(d.settingsData, d.body_logs, act.date).value ?? 0
+  const polarNet = d.settingsData.polar_net !== false
+  const suggestion = weight ? estimateSportKcal(type, minutes, weight, intensity) : null
+  const share = source === 'polar' && polarNet ? bmrShare(bmr, minutes) : 0
+  const entered = num(kcal) ?? 0
+  const counted = Math.max(0, Math.round(entered - share))
 
   function submit() {
     d.save('activities', [
-      { ...act, id: act.id || uid(), type: type.trim() || 'Sport', duration_min: num(dur), steps: num(steps), kcal: num(kcal) ?? 0, note: note.trim() || null },
+      {
+        ...act,
+        id: act.id || uid(),
+        type: type.trim() || 'Sport',
+        duration_min: num(dur),
+        steps: num(steps),
+        kcal: counted,
+        note: joinPolarNote(note, share > 0 ? Math.round(entered) : null),
+      },
     ])
     onClose()
   }
@@ -498,10 +522,48 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
           <label className="grow">Schritte (laut Polar)</label>
           <input inputMode="numeric" className="w120" value={steps} onChange={(e) => setSteps(e.target.value)} />
         </div>
+        <div className="chips">
+          <button className={'chip' + (source === 'polar' ? ' on' : '')} onClick={() => setSource('polar')}>
+            ⌚ Wert von Polar
+          </button>
+          <button className={'chip' + (source === 'fix' ? ' on' : '')} onClick={() => setSource('fix')}>
+            ✍️ Eigener Wert / Schätzung
+          </button>
+        </div>
         <div className="row">
-          <label className="grow">Kalorien (laut Polar)</label>
+          <label className="grow">{source === 'polar' ? 'Kalorien (laut Polar)' : 'Kalorien'}</label>
           <input inputMode="numeric" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
         </div>
+        {share > 0 && entered > 0 && (
+          <p className="muted small">
+            Polar zählt deinen Grundumsatz mit. Davon werden {fmt(share)} kcal abgezogen, weil er schon extra zählt. Es zählen <b>{fmt(counted)} kcal</b>.
+          </p>
+        )}
+        {minutes > 0 && metFor(type) !== null && (
+          <div className="suggest">
+            <div className="chips">
+              {(Object.keys(INTENSITY) as Intensity[]).map((i) => (
+                <button key={i} className={'chip' + (intensity === i ? ' on' : '')} onClick={() => setIntensity(i)}>
+                  {i}
+                </button>
+              ))}
+            </div>
+            {suggestion !== null ? (
+              <button
+                className="btn small"
+                onClick={() => {
+                  setKcal(String(suggestion))
+                  setSource('fix')
+                }}
+              >
+                💡 Vorschlag übernehmen: {fmt(suggestion)} kcal
+              </button>
+            ) : (
+              <p className="muted small">Für einen Vorschlag bitte im Tab „Körper“ dein Gewicht eintragen.</p>
+            )}
+            <p className="muted small">Geschätzt aus Sportart, Dauer, Intensität und Gewicht, ohne Grundumsatz.</p>
+          </div>
+        )}
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Notiz (optional)" />
         <p className="muted small">Die Schritte der Sporteinheit werden von den Tagesschritten abgezogen, damit nichts doppelt zählt.</p>
         <button className="btn primary" onClick={submit}>

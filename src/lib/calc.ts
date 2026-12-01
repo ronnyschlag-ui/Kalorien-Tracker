@@ -69,6 +69,19 @@ export interface DaySummary {
   /** manuell überschrieben */
   intakeManual: boolean
   deficitManual: boolean
+  /** Tag liegt in einer Pause (Urlaub/Krankheit) */
+  paused: string | null
+}
+
+/** Name der Pause an diesem Tag oder null */
+export function pauseAt(settings: SettingsData, date: string): string | null {
+  const p = (settings.pauses ?? []).find((x) => x.from <= date && date <= x.to)
+  return p ? p.label || 'Pause' : null
+}
+
+/** Ziel-Defizit an einem Tag (in einer Pause: 0 = Gewicht halten) */
+export function targetAt(settings: SettingsData, date: string): number {
+  return pauseAt(settings, date) ? 0 : settings.target_deficit
 }
 
 export function summarizeDay(
@@ -115,6 +128,7 @@ export function summarizeDay(
     hasFood: list.length > 0 || oi !== null || od !== null,
     intakeManual: oi !== null,
     deficitManual: od !== null,
+    paused: pauseAt(settings, date),
     protein: Math.round(list.reduce((s, e) => s + (e.protein || 0), 0)),
     carbs: Math.round(list.reduce((s, e) => s + (e.carbs || 0), 0)),
     fat: Math.round(list.reduce((s, e) => s + (e.fat || 0), 0)),
@@ -151,9 +165,14 @@ export function streak(summ: Summ, target: number, firstDate: string | null): nu
   let n = 0
   let d = today()
   const t = summ(d)
-  if (!(t.hasFood && t.deficit >= target)) d = addDays(d, -1)
+  if (!(t.hasFood && t.deficit >= target) || t.paused) d = addDays(d, -1)
   while (d >= firstDate) {
     const s = summ(d)
+    // Pausentage unterbrechen die Serie nicht, zählen aber auch nicht mit
+    if (s.paused) {
+      d = addDays(d, -1)
+      continue
+    }
     if (!s.hasFood || s.deficit < target) break
     n++
     d = addDays(d, -1)
@@ -175,13 +194,20 @@ export function weekBudget(summ: Summ, date: string, target: number): WeekBudget
   const from = startOfWeek(date)
   let achieved = 0
   let tracked = 0
-  for (let d = from; d <= date; d = addDays(d, 1)) {
+  let activeDays = 0
+  let daysLeft = 0
+  for (let d = from; d <= addDays(from, 6); d = addDays(d, 1)) {
     const s = summ(d)
+    if (s.paused) continue
+    activeDays++
+    if (d > date) {
+      daysLeft++
+      continue
+    }
     if (s.hasFood) {
       achieved += s.deficit
       tracked++
     }
   }
-  const idx = Math.round((new Date(date).getTime() - new Date(from).getTime()) / 86400000)
-  return { from, budget: target * 7, achieved, trackedDays: tracked, daysLeft: 6 - idx }
+  return { from, budget: target * activeDays, achieved, trackedDays: tracked, daysLeft }
 }

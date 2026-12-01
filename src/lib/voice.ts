@@ -250,6 +250,7 @@ const SPORT_SYNONYMS: [RegExp, string][] = [
   [/laufband|treadmill/, 'Joggen Laufband'],
   [/incline|steigung|schrag|bergauf/, 'Incline Lauf Laufband'],
   [/walk|spazier/, 'Walking'],
+  [/nordic|stockgehen|stock ?walk/, 'Nordic Walking'],
   [/wander/, 'Wandern'],
   [/\brad\b|radfahr|fahrrad|bike|cycl|radeln/, 'Radfahren'],
   [/ergometer|spinning|heimtrainer|indoor ?(rad|cycl|bike)|rad.*ergo/, 'Radfahren (Ergometer)'],
@@ -258,6 +259,7 @@ const SPORT_SYNONYMS: [RegExp, string][] = [
   [/ruder|rowing|rower/, 'Rudergerät'],
   [/schwimm|swim/, 'Schwimmen'],
   [/yoga/, 'Yoga'],
+  [/angel|fischen|spinnfisch|raubfisch/, 'Angeln (Boot, stehend)'],
 ]
 
 /** ordnet einen Text (Sprache, Polar-Screenshot, alte Einträge) einer deiner Sportarten zu */

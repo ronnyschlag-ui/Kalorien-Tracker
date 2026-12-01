@@ -16,7 +16,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 5
+const SEED_VERSION = 6
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 

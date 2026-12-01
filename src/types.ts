@@ -76,6 +76,17 @@ export interface SettingsData {
   reminder_time?: string | null
   /** manuell gesetzte Tageswerte (überschreiben die berechneten), Schlüssel = Datum */
   day_overrides?: Record<string, DayOverride>
+  /** Polar-Sportkalorien: Grundumsatz-Anteil abziehen (Standard: an) */
+  polar_net?: boolean
+  /** Pausen (Urlaub, Krankheit): Ziel = halten, Serie und Wochenbudget laufen weiter */
+  pauses?: Pause[]
+}
+
+export interface Pause {
+  id: string
+  from: string
+  to: string
+  label: string
 }
 
 export interface DayOverride {
@@ -134,6 +145,9 @@ export const MAIN_SPORTS = [
   'Cross-Trainer',
   'Krafttraining',
   'Rudergerät',
+  'Schwimmen',
+  'Nordic Walking',
+  'Angeln (Boot, stehend)',
 ]
 
-export const SPORT_TYPES = [...MAIN_SPORTS, 'Walking', 'Wandern', 'Schwimmen', 'Yoga', 'Sonstiges']
+export const SPORT_TYPES = [...MAIN_SPORTS, 'Walking', 'Wandern', 'Yoga', 'Sonstiges']

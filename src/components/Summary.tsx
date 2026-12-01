@@ -19,6 +19,8 @@ export default function Summary({
   onEdit?: () => void
 }) {
   const good = s.deficit >= 0
+  const dayTarget = s.paused ? 0 : target
+  const remaining = s.expenditure - dayTarget - s.intake
   const pct = target > 0 ? Math.max(0, Math.min(100, (s.deficit / target) * 100)) : 0
   const wpct = week && week.budget > 0 ? Math.max(0, Math.min(100, (week.achieved / week.budget) * 100)) : 0
   const rest = week ? week.budget - week.achieved : 0
@@ -32,6 +34,21 @@ export default function Summary({
         </div>
         {streak > 1 && <div className="streak">🔥 {streak} Tage in Folge Ziel erreicht</div>}
       </div>
+      {!s.deficitManual && s.bmr > 0 && (
+        <div className={'remaining ' + (remaining >= 0 ? '' : 'over')}>
+          {remaining >= 0 ? (
+            <>
+              🍽️ Noch <b>{fmt(remaining)} kcal</b> essbar{dayTarget > 0 ? ' bis zum Ziel' : ' zum Halten'}
+            </>
+          ) : (
+            <>
+              ⚠️ <b>{fmt(-remaining)} kcal</b> über {dayTarget > 0 ? 'dem Ziel' : 'Halten'}
+            </>
+          )}
+          <span className="muted small"> · Stand jetzt, Schritte und Sport kommen dazu</span>
+        </div>
+      )}
+      {s.paused && <p className="pause-note">🏖️ {s.paused}: Ziel ist heute Gewicht halten. Serie und Wochenbudget laufen weiter.</p>}
       {week ? (
         <>
           <div className="progress" title={`Wochenbudget: ${fmt(week.budget)} kcal Defizit`}>
@@ -49,6 +66,7 @@ export default function Summary({
           </p>
         </>
       ) : (
+        !s.paused &&
         target > 0 && (
           <div className="progress" title={`Ziel: ${fmt(target)} kcal Defizit`}>
             <div className="progress-fill" style={{ width: pct + '%' }} />
