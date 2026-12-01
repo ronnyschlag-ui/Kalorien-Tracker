@@ -4,6 +4,7 @@ import { bodyAt, calcBmr, entryValues, streak, summarizeDay, weekBudget } from '
 import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
+import { useSwipe } from '../lib/swipe'
 import { MAIN_SPORTS, MEALS, SPORT_TYPES, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
@@ -40,6 +41,10 @@ export default function Tracker({ date, setDate }: { date: string; setDate: (d: 
   const bmrMissing = calcBmr(d.settingsData, d.body_logs, date).value === null
   const target = d.settingsData.target_deficit
   const [editDay, setEditDay] = useState(false)
+  useSwipe(
+    () => setDate(addDays(date, -1)),
+    () => setDate(addDays(date, 1)),
+  )
   const overrides = d.settingsData.day_overrides
   const firstDate = useMemo(
     () => [...d.food_entries.map((e) => e.date), ...Object.keys(overrides ?? {})].reduce<string | null>((m, x) => (!m || x < m ? x : m), null),

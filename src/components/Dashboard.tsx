@@ -4,6 +4,7 @@ import { useData } from '../DataContext'
 import { KCAL_PER_KG_FAT, streak, summarizeDay, type DaySummary } from '../lib/calc'
 import { addDays, addMonths, daysInRange, formatShort, monthName, startOfMonth, startOfWeek, today, weekday } from '../lib/date'
 import { fmt } from '../lib/format'
+import { useSwipe } from '../lib/swipe'
 import { useSummaries } from './Tracker'
 import Summary from './Summary'
 import DateNav from './DateNav'
@@ -71,6 +72,10 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
     else if (mode === 'woche') setAnchor(addDays(anchor, 7 * n))
     else setAnchor(addMonths(anchor, n))
   }
+  useSwipe(
+    () => shift(-1),
+    () => shift(1),
+  )
 
   return (
     <>
