@@ -4730,6 +4730,36 @@
 "fat": 2.4
 },
 {
+"category": "Eier & Warmes",
+"name": "Hartgekochtes Ei ohne Eigelb (nur Eiweiß, M)",
+"unit": "stk",
+"grams": 33,
+"kcal": 17,
+"protein": 3.6,
+"carbs": 0.2,
+"fat": 0.1
+},
+{
+"category": "Eier & Warmes",
+"name": "Ei gekocht ohne Eigelb (nur Eiweiß)",
+"unit": "g",
+"grams": 100,
+"kcal": 52,
+"protein": 10.9,
+"carbs": 0.7,
+"fat": 0.2
+},
+{
+"category": "Eier & Warmes",
+"name": "Eigelb gekocht (1 Stück, M)",
+"unit": "stk",
+"grams": 17,
+"kcal": 55,
+"protein": 2.7,
+"carbs": 0.6,
+"fat": 4.5
+},
+{
 "category": "Fleisch & Wurst",
 "name": "Bratwurst (1 Stück)",
 "unit": "stk",
