@@ -4,6 +4,7 @@ import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
 import seed from './data/seedFoods.json'
+import migrations from './data/seedMigrations.json'
 
 interface Tables {
   foods: Food[]
@@ -15,7 +16,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 3
+const SEED_VERSION = 4
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
@@ -89,7 +90,25 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       next.settings = [s]
     } else if ((next.settings[0]?.data?.seed_version ?? 1) < SEED_VERSION) {
       // Neue Start-Lebensmittel ergänzen, ohne vorhandene zu verändern
-      const have = new Set(next.foods.map((f) => `${f.unit}|${f.name.toLowerCase()}`))
+      // Alte Start-Einträge umbenennen/aktualisieren bzw. entfernen, aber nur wenn der Nutzer sie nicht verändert hat
+      const key = (u: string, n: string) => `${u}|${n.toLowerCase()}`
+      const retire = new Map(migrations.retire.map((r) => [key(r.unit, r.name), r.kcal]))
+      const delIds = next.foods.filter((f) => retire.get(key(f.unit, f.name)) === f.kcal).map((f) => f.id)
+      if (delIds.length) {
+        await backend.remove('foods', delIds)
+        const del = new Set(delIds)
+        next.foods = next.foods.filter((f) => !del.has(f.id))
+      }
+      const upd = new Map(migrations.update.map((u) => [key(u.unit, u.name), u]))
+      const changed = next.foods
+        .filter((f) => upd.get(key(f.unit, f.name))?.kcal === f.kcal)
+        .map((f) => ({ ...f, ...(upd.get(key(f.unit, f.name))!.patch as Partial<Food>) }))
+      if (changed.length) {
+        await backend.upsert('foods', changed as never)
+        const byId = new Map(changed.map((f) => [f.id, f]))
+        next.foods = next.foods.map((f) => byId.get(f.id) ?? f)
+      }
+      const have = new Set(next.foods.map((f) => key(f.unit, f.name)))
       const seeds = seedFoods()
       const add = seeds.filter((f) => !have.has(`${f.unit}|${f.name.toLowerCase()}`))
       // Makros bei vorhandenen Start-Lebensmitteln ergänzen (nur wenn noch leer, kcal bleiben wie sie sind)

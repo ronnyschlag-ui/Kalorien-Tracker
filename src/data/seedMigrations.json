@@ -1,0 +1,150 @@
+{
+ "update": [
+  {
+   "unit": "g",
+   "name": "Brot eigenes (94 kcal)",
+   "kcal": 94,
+   "patch": {
+    "name": "Brot eigenes Dr. Almond (94 kcal)"
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Senf",
+   "kcal": 80,
+   "patch": {
+    "kcal": 108,
+    "protein": 7,
+    "carbs": 6,
+    "fat": 6.5
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Lachsschinken",
+   "kcal": 120,
+   "patch": {
+    "kcal": 125
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Meerrettich-Fleischsalat",
+   "kcal": 225,
+   "patch": {
+    "kcal": 265,
+    "protein": 6,
+    "carbs": 5,
+    "fat": 24.5
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Bruschetta Aufstrich",
+   "kcal": 59,
+   "patch": {
+    "kcal": 89,
+    "protein": 1.5,
+    "carbs": 6.5,
+    "fat": 6.5
+   }
+  }
+ ],
+ "retire": [
+  {
+   "unit": "g",
+   "name": "Chicken / Kalb Döner gemischt ohne Soße",
+   "kcal": 180
+  },
+  {
+   "unit": "g",
+   "name": "Chicken Döner ohne Soße",
+   "kcal": 160
+  },
+  {
+   "unit": "g",
+   "name": "Kalbs Döner ohne Soße",
+   "kcal": 200
+  },
+  {
+   "unit": "g",
+   "name": "Lamachun Chicken Kalb gemischt",
+   "kcal": 195
+  },
+  {
+   "unit": "g",
+   "name": "Lamachun Chicken ohne Soße",
+   "kcal": 180
+  },
+  {
+   "unit": "g",
+   "name": "Lamachun Kalb ohne Soße",
+   "kcal": 210
+  },
+  {
+   "unit": "stk",
+   "name": "Chicken Döner ohne Soße",
+   "kcal": 880
+  },
+  {
+   "unit": "stk",
+   "name": "Chicken/Kalb Döner gemischt ohne Soße",
+   "kcal": 990
+  },
+  {
+   "unit": "stk",
+   "name": "Kalbs Döner ohne Soße",
+   "kcal": 1100
+  },
+  {
+   "unit": "stk",
+   "name": "Salat mit Dönerfleisch Chicken ohne Soße",
+   "kcal": 300
+  },
+  {
+   "unit": "stk",
+   "name": "Salat mit Dönerfleisch gemischt ohne Soße",
+   "kcal": 350
+  },
+  {
+   "unit": "stk",
+   "name": "Salat mit Dönerfleisch Kalb ohne Soße",
+   "kcal": 400
+  },
+  {
+   "unit": "stk",
+   "name": "Döner mit Soße (Kalb)",
+   "kcal": 750
+  },
+  {
+   "unit": "stk",
+   "name": "Dürüm Döner",
+   "kcal": 800
+  },
+  {
+   "unit": "stk",
+   "name": "Döner Teller mit Pommes",
+   "kcal": 1150
+  },
+  {
+   "unit": "g",
+   "name": "Heringssalat",
+   "kcal": 225
+  },
+  {
+   "unit": "g",
+   "name": "Geflügelsalat",
+   "kcal": 225
+  },
+  {
+   "unit": "g",
+   "name": "Senf Standard",
+   "kcal": 90
+  },
+  {
+   "unit": "g",
+   "name": "Neue BBQ Soße ultra-low-cal",
+   "kcal": 9
+  }
+ ]
+}
