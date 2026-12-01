@@ -141,3 +141,6 @@ input[type='checkbox'] { width: auto; }
 .conf.mittel { background: #713f12; color: #fde68a; }
 .conf.niedrig { background: #7f1d1d; color: #fecaca; }
 .edit-day { width: 100%; margin-top: 10px; }
+.sport-list { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.sport-bar { height: 6px; background: #0f172a; border-radius: 4px; overflow: hidden; margin: 4px 0; }
+.sport-bar > div { height: 100%; background: #0ea5e9; border-radius: 4px; }

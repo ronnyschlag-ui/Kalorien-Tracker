@@ -124,15 +124,16 @@ export const DEFAULT_SETTINGS: SettingsData = {
 
 export const MEALS = ['Frühstück', 'Mittag', 'Abend', 'Snacks'] as const
 
-export const SPORT_TYPES = [
-  'Laufen',
-  'Walking',
-  'Wandern',
+/** deine Hauptsportarten (werden als Schnellauswahl angezeigt) */
+export const MAIN_SPORTS = [
+  'Joggen',
+  'Joggen Laufband',
+  'Incline Lauf Laufband',
   'Radfahren',
-  'Krafttraining',
-  'Schwimmen',
-  'Fitnessstudio',
+  'Radfahren (Ergometer)',
   'Cross-Trainer',
-  'Yoga',
-  'Sonstiges',
+  'Krafttraining',
+  'Rudergerät',
 ]
+
+export const SPORT_TYPES = [...MAIN_SPORTS, 'Walking', 'Wandern', 'Schwimmen', 'Yoga', 'Sonstiges']

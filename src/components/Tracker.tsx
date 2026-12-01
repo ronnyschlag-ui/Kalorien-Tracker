@@ -3,8 +3,8 @@ import { useData } from '../DataContext'
 import { calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/calc'
 import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
-import { parseSportText } from '../lib/voice'
-import { MEALS, SPORT_TYPES, type Activity, type DayOverride, type FoodEntry } from '../types'
+import { parseSportText, sportTypeFor } from '../lib/voice'
+import { MAIN_SPORTS, MEALS, SPORT_TYPES, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
 import FoodPicker from './FoodPicker'
@@ -403,7 +403,7 @@ function SportCard({ date }: { date: string }) {
   const d = useData()
   const acts = d.activities.filter((a) => a.date === date)
   const [edit, setEdit] = useState<Activity | null>(null)
-  const empty = (): Activity => ({ id: '', date, type: 'Laufen', duration_min: null, steps: null, kcal: 0, note: null })
+  const empty = (): Activity => ({ id: '', date, type: 'Joggen', duration_min: null, steps: null, kcal: 0, note: null })
   const [busy, setBusy] = useState(false)
 
   async function fromScreenshot(f: File) {
@@ -411,7 +411,7 @@ function SportCard({ date }: { date: string }) {
     try {
       const r = await readSport(f)
       const extra = [r.distanz_km ? `${fmt(r.distanz_km, 2)} km` : '', r.puls_durchschnitt ? `Ø Puls ${fmt(r.puls_durchschnitt)}` : ''].filter(Boolean).join(' · ')
-      setEdit({ ...empty(), date: r.datum && /^\d{4}-\d{2}-\d{2}$/.test(r.datum) ? r.datum : date, type: r.sportart || 'Sonstiges', duration_min: r.dauer_min, steps: r.schritte, kcal: r.kcal ?? 0, note: extra || null })
+      setEdit({ ...empty(), date: r.datum && /^\d{4}-\d{2}-\d{2}$/.test(r.datum) ? r.datum : date, type: sportTypeFor(r.sportart) ?? (r.sportart || 'Sonstiges'), duration_min: r.dauer_min, steps: r.schritte, kcal: r.kcal ?? 0, note: extra || null })
       if (r.datum && r.datum !== date) d.showToast(`Datum aus dem Screenshot: ${r.datum}. Bitte prüfen.`)
     } catch (e) {
       d.showToast((e as Error).message)
@@ -477,7 +477,14 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
   return (
     <Modal title={act.id ? 'Sporteinheit bearbeiten' : 'Neue Sporteinheit'} onClose={onClose}>
       <div className="stack">
-        <input list="sporttypes" value={type} onChange={(e) => setType(e.target.value)} placeholder="Art (z. B. Laufen)" />
+        <div className="chips">
+          {MAIN_SPORTS.map((t) => (
+            <button key={t} className={'chip' + (type === t ? ' on' : '')} onClick={() => setType(t)}>
+              {t}
+            </button>
+          ))}
+        </div>
+        <input list="sporttypes" value={type} onChange={(e) => setType(e.target.value)} placeholder="Andere Sportart eintippen …" />
         <datalist id="sporttypes">
           {SPORT_TYPES.map((t) => (
             <option key={t} value={t} />

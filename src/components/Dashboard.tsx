@@ -8,6 +8,7 @@ import { useSummaries } from './Tracker'
 import Summary from './Summary'
 import DateNav from './DateNav'
 import { MiniLine } from './Body'
+import SportOverview from './SportOverview'
 
 type Mode = 'tag' | 'woche' | 'monat'
 const C_IN = '#d97706'
@@ -45,7 +46,10 @@ export default function Dashboard({ date }: { date: string }) {
   const best = tracked.length ? tracked.reduce((a, b) => (b.deficit > a.deficit ? b : a)) : null
   const worst = tracked.length ? tracked.reduce((a, b) => (b.deficit < a.deficit ? b : a)) : null
   const summ = useSummaries()
-  const firstDate = useMemo(() => d.food_entries.reduce<string | null>((m, e) => (!m || e.date < m ? e.date : m), null), [d.food_entries])
+  const firstDate = useMemo(
+    () => [...d.food_entries.map((e) => e.date), ...Object.keys(d.settingsData.day_overrides ?? {})].reduce<string | null>((m, x) => (!m || x < m ? x : m), null),
+    [d.food_entries, d.settingsData.day_overrides],
+  )
   const st = useMemo(() => streak(summ, target, firstDate), [summ, target, firstDate])
   const label = (x: DaySummary) => `${weekday(x.date)} ${formatShort(x.date)}`
 
@@ -81,6 +85,7 @@ export default function Dashboard({ date }: { date: string }) {
         <>
           <DateNav date={anchor} setDate={setAnchor} />
           <Summary s={days[0]} target={target} bmrMissing={false} proteinTarget={d.settingsData.protein_target ?? null} />
+          <SportOverview from={from} to={to} />
         </>
       ) : (
         <>
@@ -173,6 +178,8 @@ export default function Dashboard({ date }: { date: string }) {
               </p>
             </div>
           )}
+
+          <SportOverview from={from} to={to} />
 
           <div className="card">
             <h3>Gegessen und Verbrauch (kcal)</h3>

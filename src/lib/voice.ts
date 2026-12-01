@@ -240,19 +240,32 @@ export function parseSportText(text: string): ParsedSport {
   const tausend = /(\d+(?:[.,]\d+)?)\s*tausend/.exec(t)
   let steps = numBefore(/^(schritte|schritten|schritt)$/)
   if (tausend && /schritt/.test(t)) steps = Math.round(Number(tausend[1].replace(',', '.')) * 1000)
-  const synonyms: [RegExp, string][] = [
-    [/lauf|jogg|laufband/, 'Laufen'],
-    [/walk|spazier/, 'Walking'],
-    [/wander/, 'Wandern'],
-    [/\brad\b|radfahr|fahrrad|bike|ergometer|spinning/, 'Radfahren'],
-    [/kraft|gewicht|hantel|gym/, 'Krafttraining'],
-    [/schwimm/, 'Schwimmen'],
-    [/fitness|studio/, 'Fitnessstudio'],
-    [/cross ?trainer|crosstrainer|ellipt/, 'Cross-Trainer'],
-    [/yoga/, 'Yoga'],
-  ]
-  let type: string | null = null
-  for (const [re, name] of synonyms) if (re.test(t)) type = name
-  if (!type) type = SPORT_TYPES.find((s) => t.includes(norm(s))) ?? null
+  const type = sportTypeFor(t)
   return { type, duration_min: duration, kcal, steps }
+}
+
+// Reihenfolge wichtig: der letzte Treffer gewinnt (speziell vor allgemein)
+const SPORT_SYNONYMS: [RegExp, string][] = [
+  [/lauf|jogg|run/, 'Joggen'],
+  [/laufband|treadmill/, 'Joggen Laufband'],
+  [/incline|steigung|schrag|bergauf/, 'Incline Lauf Laufband'],
+  [/walk|spazier/, 'Walking'],
+  [/wander/, 'Wandern'],
+  [/\brad\b|radfahr|fahrrad|bike|cycl|radeln/, 'Radfahren'],
+  [/ergometer|spinning|heimtrainer|indoor ?(rad|cycl|bike)|rad.*ergo/, 'Radfahren (Ergometer)'],
+  [/cross ?trainer|crosstrainer|ellipt/, 'Cross-Trainer'],
+  [/kraft|gewicht|hantel|gym|fitness|studio|strength/, 'Krafttraining'],
+  [/ruder|rowing|rower/, 'Rudergerät'],
+  [/schwimm|swim/, 'Schwimmen'],
+  [/yoga/, 'Yoga'],
+]
+
+/** ordnet einen Text (Sprache, Polar-Screenshot, alte Einträge) einer deiner Sportarten zu */
+export function sportTypeFor(text: string | null | undefined): string | null {
+  if (!text) return null
+  const t = norm(text)
+  let type: string | null = null
+  for (const [re, name] of SPORT_SYNONYMS) if (re.test(t)) type = name
+  if (!type) type = SPORT_TYPES.find((s) => t.includes(norm(s))) ?? null
+  return type
 }
