@@ -611,7 +611,8 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
   const calc = summarizeDay(date, d.food_entries, d.activities, d.days, { ...d.settingsData, day_overrides: {} }, d.body_logs)
   const str = (v: number | null | undefined) => (v == null ? '' : String(v))
   const [intake, setIntake] = useState(str(o.intake))
-  const [deficit, setDeficit] = useState(str(o.deficit))
+  const [deficit, setDeficit] = useState(o.deficit == null ? '' : String(Math.abs(o.deficit)))
+  const [surplus, setSurplus] = useState(o.deficit != null && o.deficit < 0)
   const hasEntries = d.food_entries.some((e) => e.date === date)
 
   async function store(next: DayOverride | null) {
@@ -639,16 +640,37 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
           Gesamt gegessen (kcal)
           <input inputMode="decimal" placeholder={`berechnet: ${fmt(calc.intake)}`} value={intake} onChange={(e) => setIntake(e.target.value)} />
         </label>
+        <div className="chips">
+          <button className={'chip' + (!surplus ? ' on' : '')} onClick={() => setSurplus(false)}>
+            ✅ Defizit
+          </button>
+          <button className={'chip' + (surplus ? ' on' : '')} onClick={() => setSurplus(true)}>
+            ⚠️ Überschuss
+          </button>
+        </div>
         <label>
-          Defizit (kcal, Überschuss mit Minus, z. B. -300)
-          <input inputMode="decimal" placeholder={`berechnet: ${fmt(calc.deficit)}`} value={deficit} onChange={(e) => setDeficit(e.target.value)} />
+          {surplus ? 'Überschuss' : 'Defizit'} (kcal)
+          <input
+            inputMode="decimal"
+            placeholder={`berechnet: ${fmt(Math.abs(calc.deficit))} ${calc.deficit >= 0 ? 'Defizit' : 'Überschuss'}`}
+            value={deficit}
+            onChange={(e) => setDeficit(e.target.value)}
+          />
         </label>
         <p className="muted small">
           {hasEntries
             ? 'Die einzelnen Einträge bleiben erhalten. Für Statistik und Ziel zählen die Werte hier.'
             : 'Tipp: Für vergangene Tage reicht es, nur das Defizit einzutragen. Die Aufnahme wird dann aus deinem Verbrauch abgeleitet.'}
         </p>
-        <button className="btn primary" onClick={() => store({ intake: parse(intake), deficit: parse(deficit) })}>
+        <button
+          className="btn primary"
+          onClick={() => {
+            const v = parse(deficit)
+            // Minus eingetippt = immer Überschuss, sonst gilt die Auswahl oben
+            const def = v === null ? null : v < 0 ? v : surplus ? -v : v
+            store({ intake: parse(intake), deficit: def })
+          }}
+        >
           Speichern
         </button>
         {(o.intake != null || o.deficit != null) && (

@@ -111,9 +111,9 @@ export function summarizeDay(
   let deficit = expenditure - eaten
   if (od !== null) {
     deficit = od
-    // nur Defizit bekannt, nichts gegessen eingetragen: Aufnahme daraus ableiten
+    // nur Defizit bekannt, nichts gegessen eingetragen: Aufnahme = Verbrauch − Defizit
     if (oi === null && list.length === 0) eaten = Math.max(0, calcExp - od)
-    expenditure = eaten + od
+    else expenditure = eaten + od
   }
   return {
     date,
