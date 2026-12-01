@@ -146,6 +146,22 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       await backend.upsert('settings', [s] as never)
       next.settings = [s]
     }
+    // Ballaststoffe bei älteren Einträgen nachtragen (aus dem verknüpften Lebensmittel)
+    if (!noFiber) {
+      const foodById = new Map(next.foods.map((f) => [f.id, f]))
+      const fix = next.food_entries
+        .filter((e) => e.fiber == null && e.food_id && foodById.get(e.food_id)?.fiber != null)
+        .map((e) => {
+          const f = foodById.get(e.food_id!)!
+          const factor = e.unit === 'g' ? e.amount / 100 : e.amount
+          return { ...e, fiber: Math.round(f.fiber! * factor * 10) / 10 }
+        })
+      if (fix.length) {
+        await backend.upsert('food_entries', fix as never)
+        const byId = new Map(fix.map((e) => [e.id, e]))
+        next.food_entries = next.food_entries.map((e) => byId.get(e.id) ?? e)
+      }
+    }
     setT(next)
   }, [backend])
 
