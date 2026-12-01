@@ -659,7 +659,7 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
         </label>
         <p className="muted small">
           {hasEntries
-            ? 'Die einzelnen Einträge bleiben erhalten. Für Statistik und Ziel zählen die Werte hier.'
+            ? 'Die einzelnen Einträge bleiben erhalten. Für Statistik und Ziel zählen die Werte hier. Trägst du nur Defizit oder Überschuss ein, wird „Gegessen“ daraus berechnet.'
             : 'Tipp: Für vergangene Tage reicht es, nur das Defizit einzutragen. Die Aufnahme wird dann aus deinem Verbrauch abgeleitet.'}
         </p>
         <button

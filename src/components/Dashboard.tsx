@@ -17,7 +17,7 @@ const C_GOOD = '#22c55e'
 const C_BAD = '#ef4444'
 const tip = { background: '#1e293b', border: '1px solid #334155', color: '#f8fafc' }
 
-export default function Dashboard({ date }: { date: string }) {
+export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay: (date: string) => void }) {
   const d = useData()
   const [mode, setMode] = useState<Mode>('woche')
   const [anchor, setAnchor] = useState(date)
@@ -86,6 +86,9 @@ export default function Dashboard({ date }: { date: string }) {
         <>
           <DateNav date={anchor} setDate={setAnchor} />
           <Summary s={days[0]} target={target} bmrMissing={false} proteinTarget={d.settingsData.protein_target ?? null} />
+          <button className="btn edit-day" onClick={() => onOpenDay(anchor)}>
+            ✏️ Diesen Tag bearbeiten (Essen, Sport, Werte)
+          </button>
           <SportOverview from={from} to={to} />
         </>
       ) : (

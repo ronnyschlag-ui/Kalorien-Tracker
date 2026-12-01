@@ -72,7 +72,13 @@ function Shell({ email }: { email: string | null }) {
         ) : tab === 'body' ? (
           <Body />
         ) : tab === 'dashboard' ? (
-          <Dashboard date={date} />
+          <Dashboard
+            date={date}
+            onOpenDay={(x) => {
+              setDate(x)
+              setTab('tracker')
+            }}
+          />
         ) : (
           <FoodDb />
         )}
