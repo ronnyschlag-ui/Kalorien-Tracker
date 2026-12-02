@@ -80,14 +80,30 @@ export default function Settings({ email, onClose }: { email: string | null; onC
         <p className="small">Grundaktivität (Voreinstellung für jeden Tag, im Tracker pro Tag änderbar):</p>
         <div className="chips">
           {(['sitzen', 'gemischt', 'stehen', 'keine'] as ActivityLevel[]).map((l) => (
-            <button key={l} className={'chip' + (activity === l ? ' on' : '')} onClick={() => setActivity(l)}>
+            <button
+              key={l}
+              className={'chip' + (activity === l ? ' on' : '')}
+              onClick={() => {
+                setActivity(l)
+                // sofort übernehmen, ohne extra „Speichern“
+                d.saveSettings({ activity_default: l })
+                d.showToast(`Grundaktivität: ${ACTIVITY_LEVELS[l].label} ✓`)
+              }}
+            >
               {ACTIVITY_LEVELS[l].label} {ACTIVITY_LEVELS[l].pct ? `+${ACTIVITY_LEVELS[l].pct} %` : ''}
             </button>
           ))}
         </div>
         <p className="muted small">Aufschlag auf den Grundumsatz für Verdauung und Bewegung ohne Schritte (Stehen, Hantieren). Schritte und Sport zählen extra.</p>
         <label className="check">
-          <input type="checkbox" checked={polarNet} onChange={(e) => setPolarNet(e.target.checked)} /> Bei Polar-Sportkalorien den Grundumsatz-Anteil abziehen (empfohlen, sonst zählt er doppelt)
+          <input
+            type="checkbox"
+            checked={polarNet}
+            onChange={(e) => {
+              setPolarNet(e.target.checked)
+              d.saveSettings({ polar_net: e.target.checked })
+            }}
+          /> Bei Polar-Sportkalorien den Grundumsatz-Anteil abziehen (empfohlen, sonst zählt er doppelt)
         </label>
         <button className="btn primary" onClick={save}>
           Speichern
