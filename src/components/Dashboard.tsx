@@ -5,6 +5,7 @@ import { KCAL_PER_KG_FAT, streak, summarizeDay, type DaySummary } from '../lib/c
 import { addDays, addMonths, daysInRange, formatShort, monthName, startOfMonth, startOfWeek, today, weekday } from '../lib/date'
 import { fmt } from '../lib/format'
 import { useSwipe } from '../lib/swipe'
+import { fmtSleep } from '../lib/sleep'
 import { useSummaries } from './Tracker'
 import Summary from './Summary'
 import DateNav from './DateNav'
@@ -53,6 +54,18 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
     [d.food_entries, d.settingsData.day_overrides],
   )
   const st = useMemo(() => streak(summ, target, firstDate), [summ, target, firstDate])
+  const sleepAll = d.settingsData.sleep ?? {}
+  const sleeps = days.map((x) => sleepAll[x.date]).filter((x) => x?.min != null)
+  const avgSleep = sleeps.length ? sleeps.reduce((s, x) => s + x!.min!, 0) / sleeps.length : null
+  const scores = sleeps.filter((x) => x!.score != null)
+  const avgScore = scores.length ? scores.reduce((s, x) => s + x!.score!, 0) / scores.length : null
+  // Essen nach kurzen vs. normalen Nächten (ab je 3 Tagen)
+  const SHORT = 6 * 60 + 30
+  const withSleep = tracked.filter((x) => sleepAll[x.date]?.min != null && !x.intakeManual && !x.deficitManual)
+  const shortN = withSleep.filter((x) => sleepAll[x.date]!.min! < SHORT)
+  const longN = withSleep.filter((x) => sleepAll[x.date]!.min! >= SHORT)
+  const avgIn = (a: DaySummary[]) => a.reduce((s, x) => s + x.intake, 0) / a.length
+  const sleepEffect = shortN.length >= 3 && longN.length >= 3 ? avgIn(shortN) - avgIn(longN) : null
   const label = (x: DaySummary) => `${weekday(x.date)} ${formatShort(x.date)}`
 
   const chart = days.map((x) => ({
@@ -161,6 +174,12 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
             <div className="breakdown">
               <span>Ziel erreicht: {hit} Tage</span>
               <span>Ø Schritte {fmt(avg((x) => x.totalSteps))}</span>
+              {avgSleep !== null && (
+                <span>
+                  😴 Ø {fmtSleep(avgSleep)}
+                  {avgScore !== null ? ` · Index ${fmt(avgScore)}` : ''}
+                </span>
+              )}
               <span>Sport {fmt(tracked.reduce((s, x) => s + x.sportKcal, 0))} kcal</span>
             </div>
           </div>
@@ -189,6 +208,11 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
                 {hit} von {tracked.length} erfassten Tagen mit Ziel ({fmt(target)} kcal) · Sport {tracked.filter((x) => x.sportKcal > 0).length}× ·{' '}
                 {fmt(tracked.reduce((s2, x) => s2 + x.sportKcal, 0))} kcal
               </p>
+              {sleepEffect !== null && (
+                <p className="small center-text">
+                  😴 Nach Nächten unter 6:30 h hast du im Schnitt <b>{fmt(Math.abs(sleepEffect))} kcal {sleepEffect >= 0 ? 'mehr' : 'weniger'}</b> gegessen.
+                </p>
+              )}
             </div>
           )}
 

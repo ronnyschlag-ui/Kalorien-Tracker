@@ -37,6 +37,7 @@ export default function Settings({ email, onClose }: { email: string | null; onC
     exportAll([
       { name: 'Essen', rows: [['Datum', 'Mahlzeit', 'Lebensmittel', 'Menge', 'Einheit', 'kcal', 'Eiweiss_g', 'Kohlenhydrate_g', 'Fett_g', 'Ballaststoffe_g'], ...byDate(d.food_entries).map((e) => [e.date, e.meal, e.name, e.amount, e.unit, e.kcal, e.protein ?? null, e.carbs ?? null, e.fat ?? null, e.fiber ?? null])] },
       { name: 'Sport', rows: [['Datum', 'Art', 'Dauer_min', 'Schritte', 'kcal', 'Notiz'], ...byDate(d.activities).map((a) => [a.date, a.type, a.duration_min, a.steps, a.kcal, a.note])] },
+      { name: 'Schlaf', rows: [['Datum', 'Schlaf_min', 'Schlafindex'], ...Object.entries(d.settingsData.sleep ?? {}).sort(([a], [b]) => a.localeCompare(b)).map(([dt, x]) => [dt, x.min, x.score ?? null])] },
       { name: 'Schritte', rows: [['Datum', 'Gesamtschritte'], ...byDate(d.days).map((x) => [x.date, x.steps])] },
       { name: 'Körper', rows: [['Datum', 'Gewicht_kg', 'Körperfett_%', 'Bauch_cm', 'Notiz'], ...byDate(d.body_logs).map((l) => [l.date, l.weight, l.body_fat, l.waist, l.note])] },
     ])

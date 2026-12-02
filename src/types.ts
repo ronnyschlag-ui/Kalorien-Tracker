@@ -84,6 +84,8 @@ export interface SettingsData {
   polar_net?: boolean
   /** Voreinstellung Grundaktivität */
   activity_default?: ActivityLevel
+  /** Schlaf der Nacht vor diesem Tag, Schlüssel = Datum */
+  sleep?: Record<string, SleepEntry>
   /** Pausen (Urlaub, Krankheit): Ziel = halten, Serie und Wochenbudget laufen weiter */
   pauses?: Pause[]
   recipes?: Recipe[]
@@ -115,6 +117,13 @@ export interface DayOverride {
   deficit?: number | null
   /** Grundaktivität an diesem Tag (sonst Voreinstellung) */
   activity?: ActivityLevel
+}
+
+export interface SleepEntry {
+  /** Schlafdauer in Minuten */
+  min: number | null
+  /** Schlafindex 0–100 (z. B. Pixel Watch), optional */
+  score?: number | null
 }
 
 export type ActivityLevel = 'sitzen' | 'gemischt' | 'stehen' | 'keine'

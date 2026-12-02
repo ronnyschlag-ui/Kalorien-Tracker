@@ -5,6 +5,7 @@ import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
 import { useSwipe } from '../lib/swipe'
+import { fmtSleep, parseSleep } from '../lib/sleep'
 import { ACTIVITY_LEVELS, MAIN_SPORTS, MEALS, SPORT_TYPES, type ActivityLevel, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
@@ -61,6 +62,7 @@ export default function Tracker({ date, setDate }: { date: string; setDate: (d: 
       {editDay && <DayOverrideDialog date={date} onClose={() => setEditDay(false)} />}
       <FoodCard date={date} />
       <StepsCard key={'steps' + date} date={date} sportSteps={s.sportSteps} dailySteps={s.dailySteps} stepsKcal={s.stepsKcal} level={s.activityLevel} activityKcal={s.activityKcal} />
+      <SleepCard key={'sleep' + date} date={date} />
       <SportCard date={date} />
     </>
   )
@@ -708,5 +710,44 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
         )}
       </div>
     </Modal>
+  )
+}
+
+function SleepCard({ date }: { date: string }) {
+  const d = useData()
+  const cur = d.settingsData.sleep?.[date]
+  const [dur, setDur] = useState(cur?.min != null ? fmtSleep(cur.min).replace(' h', '') : '')
+  const [score, setScore] = useState(cur?.score != null ? String(cur.score) : '')
+  const min = parseSleep(dur)
+  const sc = num(score)
+  const dirty = (min ?? null) !== (cur?.min ?? null) || (sc ?? null) !== (cur?.score ?? null)
+  const invalid = dur.trim() !== '' && min === null
+
+  async function save() {
+    const all = { ...(d.settingsData.sleep ?? {}) }
+    if (min === null && sc === null) delete all[date]
+    else all[date] = { min, score: sc }
+    await d.saveSettings({ sleep: all })
+    d.showToast('Schlaf gespeichert ✓')
+  }
+
+  return (
+    <div className="card">
+      <h3>😴 Schlaf (letzte Nacht)</h3>
+      <div className="row">
+        <label className="grow">Schlafdauer (z. B. 6:57)</label>
+        <input inputMode="decimal" className="w120" value={dur} onChange={(e) => setDur(e.target.value)} placeholder="h:mm" />
+      </div>
+      <div className="row">
+        <label className="grow">Schlafindex (optional)</label>
+        <input inputMode="numeric" className="w120" value={score} onChange={(e) => setScore(e.target.value)} placeholder="0–100" />
+      </div>
+      {invalid && <p className="warn small">Bitte als Stunden:Minuten eingeben, z. B. 6:57</p>}
+      {dirty && !invalid && (
+        <button className="btn primary full" onClick={save}>
+          Schlaf speichern
+        </button>
+      )}
+    </div>
   )
 }
