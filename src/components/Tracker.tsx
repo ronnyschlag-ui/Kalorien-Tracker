@@ -5,7 +5,7 @@ import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
 import { useSwipe } from '../lib/swipe'
-import { fmtSleep, parseSleep } from '../lib/sleep'
+import { fmtSleep } from '../lib/sleep'
 import { ACTIVITY_LEVELS, MAIN_SPORTS, MEALS, SPORT_TYPES, type ActivityLevel, type Activity, type DayOverride, type FoodEntry } from '../types'
 import DateNav from './DateNav'
 import Summary from './Summary'
@@ -716,12 +716,15 @@ function DayOverrideDialog({ date, onClose }: { date: string; onClose: () => voi
 function SleepCard({ date }: { date: string }) {
   const d = useData()
   const cur = d.settingsData.sleep?.[date]
-  const [dur, setDur] = useState(cur?.min != null ? fmtSleep(cur.min).replace(' h', '') : '')
+  const [h, setH] = useState(cur?.min != null ? String(Math.floor(cur.min / 60)) : '')
+  const [m, setM] = useState(cur?.min != null ? String(Math.round(cur.min % 60)) : '')
   const [score, setScore] = useState(cur?.score != null ? String(cur.score) : '')
-  const min = parseSleep(dur)
+  const hh = num(h)
+  const mm = num(m)
+  const min = hh === null && mm === null ? null : Math.round((hh ?? 0) * 60 + (mm ?? 0))
   const sc = num(score)
   const dirty = (min ?? null) !== (cur?.min ?? null) || (sc ?? null) !== (cur?.score ?? null)
-  const invalid = dur.trim() !== '' && min === null
+  const invalid = (mm !== null && (mm < 0 || mm >= 60)) || (hh !== null && (hh < 0 || hh > 24))
 
   async function save() {
     const all = { ...(d.settingsData.sleep ?? {}) }
@@ -735,17 +738,20 @@ function SleepCard({ date }: { date: string }) {
     <div className="card">
       <h3>😴 Schlaf (letzte Nacht)</h3>
       <div className="row">
-        <label className="grow">Schlafdauer (z. B. 6:57)</label>
-        <input inputMode="decimal" className="w120" value={dur} onChange={(e) => setDur(e.target.value)} placeholder="h:mm" />
+        <label className="grow">Schlafdauer</label>
+        <input inputMode="numeric" className="w60" value={h} onChange={(e) => setH(e.target.value)} placeholder="6" aria-label="Stunden" />
+        <span className="small">Std.</span>
+        <input inputMode="numeric" className="w60" value={m} onChange={(e) => setM(e.target.value)} placeholder="57" aria-label="Minuten" />
+        <span className="small">Min.</span>
       </div>
       <div className="row">
         <label className="grow">Schlafindex (optional)</label>
         <input inputMode="numeric" className="w120" value={score} onChange={(e) => setScore(e.target.value)} placeholder="0–100" />
       </div>
-      {invalid && <p className="warn small">Bitte als Stunden:Minuten eingeben, z. B. 6:57</p>}
+      {invalid && <p className="warn small">Bitte Stunden (0–24) und Minuten (0–59) eingeben.</p>}
       {dirty && !invalid && (
         <button className="btn primary full" onClick={save}>
-          Schlaf speichern
+          Schlaf speichern ({fmtSleep(min)})
         </button>
       )}
     </div>

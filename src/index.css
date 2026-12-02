@@ -150,3 +150,4 @@ input[type='checkbox'] { width: auto; }
 .pause-note { text-align: center; font-size: 13px; color: #fcd34d; margin: 6px 0; }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 .check input { width: auto; margin-top: 3px; }
+.w60 { width: 60px !important; flex: 0 0 60px; text-align: right; }
