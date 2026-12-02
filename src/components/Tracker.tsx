@@ -473,6 +473,10 @@ function SportCard({ date }: { date: string }) {
             <span className="entry-name">{a.type}</span>
             <span className="muted small">
               {a.duration_min ? `${fmt(a.duration_min)} min` : ''} {a.steps ? `· ${fmt(a.steps)} Schritte` : ''}
+              {(() => {
+                const g = splitPolarNote(a.note).gross
+                return g !== null ? <span className="block">⌚ Polar {fmt(g)} − Grundumsatz {fmt(g - a.kcal)}</span> : null
+              })()}
             </span>
             <span className="entry-kcal">{fmt(a.kcal)}</span>
           </button>
