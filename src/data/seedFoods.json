@@ -8941,5 +8941,49 @@
 "carbs": 0.5,
 "fat": 0.0,
 "fiber": 0.0
+},
+{
+"category": "Getränke",
+"name": "Espresso (1 Tasse, 30 ml)",
+"unit": "stk",
+"grams": 30,
+"kcal": 3,
+"protein": 0.0,
+"carbs": 0.0,
+"fat": 0.1,
+"fiber": 0.0
+},
+{
+"category": "Getränke",
+"name": "Doppelter Espresso (60 ml)",
+"unit": "stk",
+"grams": 60,
+"kcal": 5,
+"protein": 0.1,
+"carbs": 0.0,
+"fat": 0.1,
+"fiber": 0.0
+},
+{
+"category": "Getränke",
+"name": "Espresso mit Zucker (1 Tasse)",
+"unit": "stk",
+"grams": 35,
+"kcal": 23,
+"protein": 0.0,
+"carbs": 5.0,
+"fat": 0.1,
+"fiber": 0.0
+},
+{
+"category": "Getränke",
+"name": "Espresso Macchiato",
+"unit": "stk",
+"grams": 45,
+"kcal": 12,
+"protein": 0.5,
+"carbs": 0.7,
+"fat": 0.6,
+"fiber": 0.0
 }
 ]
