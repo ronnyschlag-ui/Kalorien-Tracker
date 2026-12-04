@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useData } from '../DataContext'
 import { estimateFood, type AiFoodItem } from '../lib/ai'
 import { itemFromFood } from '../lib/calc'
+import { estimateFiber } from '../lib/fiber'
 import { fmt, num } from '../lib/format'
 import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
@@ -57,7 +58,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       const f = r.ai.menge > 0 ? a / r.ai.menge : 1
       const k = (v: number) => Math.round(v * f * 10) / 10
       const unitLabel = r.ai.einheit === 'Stück' ? `${fmt(a, a % 1 ? 1 : 0)} Stk.` : `${fmt(a)} ${r.ai.einheit}`
-      return { food_id: null, name: `${r.ai.name} (${unitLabel}, KI)`, unit: 'frei', amount: 1, kcal: Math.round(r.ai.kcal * f), protein: k(r.ai.eiweiss_g), carbs: k(r.ai.kohlenhydrate_g), fat: k(r.ai.fett_g), fiber: r.ai.ballaststoffe_g == null ? null : k(r.ai.ballaststoffe_g) }
+      return { food_id: null, name: `${r.ai.name} (${unitLabel}, KI)`, unit: 'frei', amount: 1, kcal: Math.round(r.ai.kcal * f), protein: k(r.ai.eiweiss_g), carbs: k(r.ai.kohlenhydrate_g), fat: k(r.ai.fett_g), fiber: r.ai.ballaststoffe_g != null ? k(r.ai.ballaststoffe_g) : r.ai.einheit !== 'Stück' ? estimateFiber(r.ai.name, a) : null }
     }
     const food = byId.get(r.choice)
     return food ? itemFromFood(food, a) : null

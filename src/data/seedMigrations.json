@@ -48,6 +48,126 @@
     "carbs": 6.5,
     "fat": 6.5
    }
+  },
+  {
+   "unit": "g",
+   "name": "Wassermelone",
+   "kcal": 30,
+   "patch": {
+    "fiber": 0.4
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Weintrauben",
+   "kcal": 67,
+   "patch": {
+    "fiber": 1.5
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Schweineschnitzel Wiener Art mit Pommes",
+   "kcal": 850,
+   "patch": {
+    "fiber": 6.0
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Schweinesteak mit Brötchen",
+   "kcal": 400,
+   "patch": {
+    "fiber": 2.5
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Sushi-Platte (Mix 12 Stück)",
+   "kcal": 400,
+   "patch": {
+    "fiber": 3.0
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Melone Honigmelone",
+   "kcal": 36,
+   "patch": {
+    "fiber": 0.9
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Melone Wassermelone",
+   "kcal": 30,
+   "patch": {
+    "fiber": 0.4
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Trauben / Weintrauben",
+   "kcal": 69,
+   "patch": {
+    "fiber": 1.5
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Rucola",
+   "kcal": 25,
+   "patch": {
+    "fiber": 1.6
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Weizenmischbrot",
+   "kcal": 235,
+   "patch": {
+    "fiber": 4.6
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Mehl Weizen",
+   "kcal": 340,
+   "patch": {
+    "fiber": 4.0
+   }
+  },
+  {
+   "unit": "g",
+   "name": "Sweet-Chili-Soße",
+   "kcal": 210,
+   "patch": {
+    "fiber": 0.5
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Handvoll Weintrauben",
+   "kcal": 55,
+   "patch": {
+    "fiber": 1.2
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Schweineschnitzel mit Pommes",
+   "kcal": 1100,
+   "patch": {
+    "fiber": 7.0
+   }
+  },
+  {
+   "unit": "stk",
+   "name": "Schweinebraten mit Knödel",
+   "kcal": 1000,
+   "patch": {
+    "fiber": 4.5
+   }
   }
  ],
  "retire": [

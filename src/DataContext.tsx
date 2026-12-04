@@ -3,6 +3,7 @@ import { FIBER_COLUMNS, MACRO_COLUMNS, setMissingColumns, type Backend, type Tab
 import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow, TemplateItem } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
+import { estimateFiber, parseAiEntryName } from './lib/fiber'
 import seed from './data/seedFoods.json'
 import migrations from './data/seedMigrations.json'
 
@@ -16,7 +17,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 8
+const SEED_VERSION = 9
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
@@ -150,11 +151,17 @@ export function DataProvider({ backend, children }: { backend: Backend; children
     if (!noFiber) {
       const foodById = new Map(next.foods.map((f) => [f.id, f]))
       const fix = next.food_entries
-        .filter((e) => e.fiber == null && e.food_id && foodById.get(e.food_id)?.fiber != null)
-        .map((e) => {
-          const f = foodById.get(e.food_id!)!
-          const factor = e.unit === 'g' ? e.amount / 100 : e.amount
-          return { ...e, fiber: Math.round(f.fiber! * factor * 10) / 10 }
+        .flatMap((e): FoodEntry[] => {
+          const f = e.food_id ? foodById.get(e.food_id) : undefined
+          // fehlend, oder 0 aus einem früher falschen Datenbankwert (z. B. Weintrauben)
+          if (f && f.fiber != null && (e.fiber == null || (e.fiber === 0 && f.fiber > 0))) {
+            const factor = e.unit === 'g' ? e.amount / 100 : e.amount
+            return [{ ...e, fiber: Math.round(f.fiber * factor * 10) / 10 }]
+          }
+          // KI-Einträge ohne Ballaststoffe (ältere KI-Funktion): grob über Name und Gramm schätzen
+          const ai = !e.food_id && e.fiber == null ? parseAiEntryName(e.name) : null
+          const est = ai ? estimateFiber(ai.name, ai.grams) : null
+          return est != null ? [{ ...e, fiber: est }] : []
         })
       if (fix.length) {
         await backend.upsert('food_entries', fix as never)
