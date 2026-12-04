@@ -1,0 +1,21 @@
+@Eier & Warmes
+Ei roh (Hühnerei)|137|11.9|1.5|9.3|0
+Eiklar / Eiweiß roh|48|11.0|0.7|0.2|0
+Eiklar flüssig (Packung)|48|11.0|0.7|0.2|0
+Eigelb roh|350|16.0|0.3|31.9|0
+Ei pochiert|143|12.5|0.7|9.5|0
+Eiweiß-Omelett|60|11.0|1.0|1.2|0
+Rührei mit Milch (ohne Fett)|150|10.5|1.8|11.0|0
+Eier mit Senfsoße|140|7.0|5.0|10.0|0.2
+Spiegelei mit Speck|250|14.0|0.8|21.0|0
+Strammer Max|220|11.0|17.0|12.5|1.5
+Wachteleier|158|13.0|0.4|11.0|0
+*Ei (1 Stück, L)|63|86|7.5|0.9|5.9|0
+*Ei (1 Stück, S)|45|62|5.4|0.7|4.2|0
+*Eiklar (1 Stück, M)|35|17|3.9|0.2|0.1|0
+*Rührei aus 3 Eiern (mit Butter)|170|306|20.4|2.6|23.8|0
+*Omelett aus 3 Eiern mit Käse|200|400|26.0|2.0|32.0|0
+*Eiweiß-Omelett aus 4 Eiklar|140|84|15.4|1.4|1.7|0
+*Strammer Max (1 Portion)|180|396|19.8|30.6|22.5|2.7
+*Spiegelei mit Speck (2 Eier, 2 Scheiben)|140|350|19.6|1.1|29.4|0
+*Wachtelei (1 Stück)|10|16|1.3|0|1.1|0

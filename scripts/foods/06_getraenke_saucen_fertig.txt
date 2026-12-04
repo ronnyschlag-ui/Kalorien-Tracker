@@ -1,0 +1,404 @@
+@Getränke
+Coca-Cola|42|0|10.6|0|0
+Coca-Cola Zero / Pepsi Max|0|0|0|0|0
+Pepsi|43|0|11.0|0|0
+Fanta Orange|38|0|9.1|0|0
+Fanta Zero|3|0|0.5|0|0
+Sprite|37|0|9.0|0|0
+Spezi / Mezzo Mix|41|0|10.0|0|0
+Mezzo Mix Zero|1|0|0.1|0|0
+Club-Mate|20|0|5.0|0|0
+Fritz-Kola|62|0|15.4|0|0
+Bitter Lemon / Tonic Water|38|0|9.2|0|0
+Ginger Ale|35|0|8.6|0|0
+Ginger Beer|40|0|10.0|0|0
+Red Bull|46|0|11.0|0|0
+Red Bull Sugarfree|3|0|0|0|0
+Monster Energy|47|0|12.0|0|0
+Monster Energy Ultra (zuckerfrei)|2|0|0.9|0|0
+Eistee Pfirsich (Lipton/Pfanner)|28|0|6.8|0|0
+Eistee zuckerfrei|1|0|0.2|0|0
+Bionade / Bio-Limonade|30|0|7.0|0|0
+Wasser mit Geschmack (gesüßt)|20|0|5.0|0|0
+Wasser mit Geschmack zuckerfrei|1|0|0.1|0|0
+Isostar / Sportgetränk|28|0|7.0|0|0
+Malzbier|45|0.4|10.5|0|0
+Orangensaft frisch gepresst|45|0.7|9.5|0.2|0.2
+Orangennektar|50|0.3|12.0|0.1|0.2
+Apfelsaft naturtrüb|46|0.1|10.5|0.1|0.2
+Traubensaft|70|0.2|16.5|0|0
+Multivitamin-Nektar|55|0.2|13.0|0|0.2
+Kirschsaft / Kirschnektar|60|0.4|14.0|0|0.1
+Tomatensaft|17|0.8|3.0|0.1|0.6
+Karottensaft|25|0.6|5.0|0.2|0.5
+Grapefruitsaft|38|0.5|8.5|0.1|0.1
+Ananassaft|50|0.4|12.0|0.1|0.2
+Cranberrysaft / -nektar|50|0|12.0|0|0
+Rhabarberschorle|25|0|6.0|0|0
+Johannisbeerschorle|25|0|6.0|0|0
+Saftschorle (allg.)|24|0|5.5|0|0
+Kokoswasser|19|0.2|4.0|0.1|0
+Kombucha|15|0|3.5|0|0
+Vitaminwasser / Vitaminwater|20|0|5.0|0|0
+Bier Helles / Lager|42|0.5|3.2|0|0
+Bier Export|48|0.5|3.5|0|0
+Bier Kölsch|43|0.4|3.0|0|0
+Bier Altbier|45|0.5|3.5|0|0
+Bier Dunkel / Schwarzbier|45|0.5|4.0|0|0
+Bockbier|65|0.7|5.5|0|0
+Craft-Beer IPA|55|0.5|4.0|0|0
+Radler alkoholfrei|30|0.2|7.0|0|0
+Weizenbier alkoholfrei|24|0.4|5.3|0|0
+Alkoholfreies Bier 0,0 %|20|0.3|4.5|0|0
+Cider / Apfelwein|45|0|3.0|0|0
+Roséwein|70|0.1|2.5|0|0
+Weißwein lieblich|85|0.1|4.5|0|0
+Glühwein|95|0|11.0|0|0
+Prosecco|70|0|1.5|0|0
+Hugo|55|0|7.0|0|0
+Lillet Wild Berry|80|0|11.0|0|0
+Gin Tonic|75|0|7.0|0|0
+Whisky / Wodka / Rum (40 %)|230|0|0|0|0
+Likör (z. B. Baileys)|325|3.0|20.0|13.0|0
+Jägermeister|250|0|11.0|0|0
+Aperol|105|0|15.0|0|0
+Mojito|110|0|13.0|0|0
+Pina Colada|180|0.5|23.0|5.5|0.2
+Caipirinha|160|0|16.0|0|0
+Espresso|2|0.1|0.3|0|0
+Kaffee mit Hafermilch|20|0.2|2.5|0.6|0.2
+Chai Latte|70|2.5|11.0|1.8|0
+Matcha Latte|60|2.5|7.5|2.0|0.3
+Eiskaffee mit Eis & Sahne|140|2.5|15.0|8.0|0
+Cold Brew / Eiskaffee schwarz|2|0.1|0|0|0
+Kakao mit Wasser (Instant)|35|0.6|7.0|0.4|0.6
+Tee mit Zucker (1 TL pro Tasse)|8|0|2.0|0|0
+Früchtetee / Kräutertee ungesüßt|1|0|0.2|0|0
+Proteinshake mit Hafermilch|90|9.0|8.0|2.0|0.5
+Fertig-Proteinshake (z. B. Myprotein / Nesquik Protein)|60|9.0|4.0|1.0|0.3
+Smoothie grün|50|0.7|10.0|0.3|1.5
+Bubble Tea|85|0.5|18.0|1.5|0.3
+*Dose Coca-Cola 0,33 l|330|139|0|35.0|0|0
+*Flasche Coca-Cola 1 l|1000|420|0|106.0|0|0
+*Dose Fanta 0,33 l|330|125|0|30.0|0|0
+*Flasche Fanta 0,5 l|500|190|0|45.5|0|0
+*Flasche Sprite 0,5 l|500|185|0|45.0|0|0
+*Flasche Spezi 0,5 l|500|205|0|50.0|0|0
+*Flasche Club-Mate 0,5 l|500|100|0|25.0|0|0
+*Flasche Fritz-Kola 0,33 l|330|205|0|50.8|0|0
+*Dose Red Bull 0,25 l|250|115|0|27.5|0|0
+*Dose Red Bull 0,355 l|355|163|0|39.1|0|0
+*Dose Monster Energy 0,5 l|500|235|0|60.0|0|0
+*Dose Monster Ultra 0,5 l|500|10|0|4.5|0|0
+*Flasche Eistee 0,5 l|500|140|0|34.0|0|0
+*Packung Eistee 1,5 l|1500|420|0|102.0|0|0
+*Glas Apfelsaft (0,2 l)|200|92|0.2|21.0|0.2|0.4
+*Glas Multivitaminsaft (0,2 l)|200|110|0.4|26.0|0|0.4
+*Glas Tomatensaft (0,2 l)|200|34|1.6|6.0|0.2|1.2
+*Flasche Malzbier 0,33 l|330|149|1.3|34.7|0|0
+*Glas Cola 0,4 l (Restaurant)|400|168|0|42.4|0|0
+*Glas Apfelschorle 0,4 l (Restaurant)|400|96|0|22.0|0|0
+*Flasche Bier 0,33 l (Helles)|330|139|1.7|10.6|0|0
+*Maß Bier (1 l)|1000|420|5.0|32.0|0|0
+*Flasche Alkoholfreies Bier 0,0 % (0,5 l)|500|100|1.5|22.5|0|0
+*Kölsch (0,2 l Stange)|200|86|0.8|6.0|0|0
+*Glas Glühwein (0,2 l)|200|190|0|22.0|0|0
+*Glas Prosecco (0,1 l)|100|70|0|1.5|0|0
+*Glas Hugo (0,2 l)|200|110|0|14.0|0|0
+*Gin Tonic (Glas, 0,3 l)|300|225|0|21.0|0|0
+*Mojito (Glas, 0,3 l)|300|330|0|39.0|0|0
+*Pina Colada (Glas, 0,3 l)|300|540|1.5|69.0|16.5|0.6
+*Caipirinha (Glas, 0,3 l)|300|480|0|48.0|0|0
+*Baileys (4 cl)|40|130|1.2|8.0|5.2|0
+*Jägermeister (2 cl)|20|50|0|2.2|0|0
+*Whisky/Wodka (4 cl)|40|92|0|0|0|0
+*Chai Latte (Becher 0,3 l)|300|210|7.5|33.0|5.4|0
+*Matcha Latte (Becher 0,3 l)|300|180|7.5|22.5|6.0|0.9
+*Eiskaffee mit Eis & Sahne (Glas)|300|420|7.5|45.0|24.0|0
+*Bubble Tea (0,5 l)|500|425|2.5|90.0|7.5|1.5
+*Kokoswasser (Packung 0,33 l)|330|63|0.7|13.2|0.3|0
+*Kombucha (Flasche 0,33 l)|330|50|0|11.6|0|0
+*Fertig-Proteinshake (Flasche 0,33 l)|330|198|29.7|13.2|3.3|1.0
+*Isostar (Flasche 0,5 l)|500|140|0|35.0|0|0
+
+@Saucen & Dips
+Ketchup zuckerreduziert / ohne Zuckerzusatz|50|1.5|8.0|0.3|1.0
+Senf mittelscharf|80|6.0|4.5|4.0|2.0
+Senf süß (bayerisch)|140|5.0|25.0|3.5|2.0
+Dijon-Senf|150|7.0|3.0|11.0|3.0
+Mayonnaise light / Salatcreme 25 %|260|1.0|9.0|25.0|0
+Aioli|560|1.5|4.0|60.0|0
+Tzatziki (Fertig)|130|3.5|4.0|11.0|0.3
+Cocktailsauce|400|1.0|13.0|38.0|0.3
+Burger-Sauce|350|1.0|14.0|32.0|0.5
+Joppiesauce|450|1.0|12.0|45.0|0.3
+Andalouse-Sauce|420|1.0|12.0|41.0|0.5
+Samurai-Sauce|500|1.0|8.0|50.0|0.5
+Sriracha|95|2.0|18.0|1.0|1.0
+Tabasco / scharfe Chilisauce|20|1.0|1.0|0.8|0.5
+Salsa Dip (Tortilla-Dip)|35|1.5|6.0|0.3|1.5
+Guacamole|160|2.0|5.0|15.0|5.5
+Käsedip / Nacho-Käsesauce|180|3.5|8.0|15.0|0.2
+Kräuterbutter-Dip / Sour-Cream-Dip|200|3.0|5.0|19.0|0.2
+Teriyaki-Sauce|90|5.0|16.0|0.1|0.2
+Hoisin-Sauce|220|3.5|44.0|3.5|2.8
+Austernsauce|50|1.4|11.0|0.2|0.3
+Fischsauce|35|5.0|3.5|0|0
+Erdnusssauce / Satay-Sauce|320|9.0|20.0|23.0|3.0
+Süß-Sauer-Sauce|130|0.5|31.0|0.2|0.5
+Mango-Chutney|240|0.5|58.0|0.3|1.5
+Pesto Rosso|350|4.5|8.0|33.0|3.0
+Pesto Basilikum light|200|4.0|6.0|17.0|2.0
+Tomatensauce Arrabbiata (Glas)|60|1.5|8.0|2.0|1.8
+Tomatensauce Basilico (Glas)|50|1.5|7.5|1.5|1.5
+Bolognese-Sauce (Glas)|85|5.0|6.0|4.5|1.5
+Carbonara-Sauce (Glas)|140|4.0|5.0|12.0|0.3
+Käsesauce / Sauce Hollandaise light|110|1.5|6.0|9.0|0.2
+Béchamelsauce|120|3.5|9.0|8.0|0.3
+Rahmsauce / Jägersauce (zubereitet)|80|1.5|5.0|6.0|0.3
+Champignon-Rahmsauce|90|1.5|5.0|7.0|0.5
+Pfeffersauce (zubereitet)|80|1.5|6.0|5.5|0.3
+Currysauce indisch (Glas)|110|1.5|9.0|7.5|1.5
+Kokosmilch|180|1.8|3.0|18.0|0.5
+Kokosmilch light|75|0.7|2.5|7.0|0.3
+Balsamico-Essig|100|0.5|17.0|0|0
+Balsamico-Creme|250|0.5|60.0|0|0
+Essig (Wein-/Apfelessig)|20|0|0.6|0|0
+Salatdressing Balsamico (Flasche)|180|0.5|12.0|14.0|0.3
+Salatdressing Kräuter (Flasche)|250|0.5|8.0|24.0|0.3
+Salatdressing light / Fat-free|50|0.5|10.0|0.5|0.5
+Zero-Sauce (kalorienarm, z. B. Zero Ketchup/Mayo-Art)|20|0.5|3.0|0.3|1.0
+Bratensoße (Pulver, zubereitet)|40|0.8|6.0|1.5|0.2
+Sahnemeerrettich|240|2.0|9.0|21.0|2.0
+Preiselbeeren (Glas)|190|0.2|46.0|0.3|1.5
+Apfelmeerrettich|140|1.0|16.0|8.0|2.0
+*Esslöffel Ketchup (15 g)|15|17|0.2|3.6|0|0.1
+*Esslöffel Mayonnaise light (15 g)|15|39|0.2|1.4|3.8|0
+*Teelöffel Senf (5 g)|5|4|0.3|0.2|0.2|0.1
+*Esslöffel BBQ-Soße (15 g)|15|25|0.2|5.6|0.1|0.1
+*Esslöffel Tzatziki (30 g)|30|39|1.1|1.2|3.3|0.1
+*Esslöffel Guacamole (30 g)|30|48|0.6|1.5|4.5|1.7
+*Esslöffel Sojasoße (15 g)|15|8|1.2|0.8|0|0
+*Esslöffel Pesto Rosso (15 g)|15|53|0.7|1.2|5.0|0.5
+*Esslöffel Balsamico-Creme (15 g)|15|38|0.1|9.0|0|0
+*Esslöffel Salatdressing (15 g)|15|30|0.1|1.5|2.7|0
+*Glas Tomatensauce (400 g)|400|220|6.0|30.0|7.0|6.4
+*Dose Kokosmilch (400 ml)|400|720|7.2|12.0|72.0|2.0
+*Portion Bratensoße (100 ml)|100|40|0.8|6.0|1.5|0.2
+*Portion Rahmsoße (100 g)|100|80|1.5|5.0|6.0|0.3
+
+@Öle, Fette & Backzutaten
+Rapsöl|900|0|0|100.0|0
+Sonnenblumenöl|900|0|0|100.0|0
+Kokosöl|900|0|0|100.0|0
+Leinöl|900|0|0|100.0|0
+Sesamöl|900|0|0|100.0|0
+Walnussöl|900|0|0|100.0|0
+Bratfett / Frittierfett|900|0|0|100.0|0
+Sprühöl / Olivenöl-Spray (pro 100 g)|820|0|0|91.0|0
+Mehl Type 405|345|10.0|72.0|1.0|4.0
+Mehl Type 550|345|11.0|71.0|1.2|4.0
+Dinkelmehl Type 630|345|12.0|69.0|1.5|4.0
+Vollkornmehl (Weizen/Dinkel)|325|12.0|60.0|2.2|10.0
+Roggenmehl|320|8.5|65.0|1.5|8.0
+Mandelmehl (entölt)|380|48.0|8.0|11.0|25.0
+Kokosmehl|340|19.0|17.0|13.0|39.0
+Speisestärke|350|0.4|86.0|0.1|0.2
+Backpulver|100|0|25.0|0|0
+Trockenhefe|330|40.0|18.0|6.0|26.0
+Vanillezucker|395|0|98.0|0|0
+Puddingpulver (trocken)|345|0.5|85.0|0.2|0.5
+Gelatine|340|85.0|0|0|0
+Schokotropfen / Kuvertüre Zartbitter|520|6.0|50.0|31.0|8.0
+Kuvertüre Vollmilch|540|6.5|55.0|32.0|2.0
+Zuckerguss / Fondant|390|0|97.0|0|0
+Streusel / Zuckerstreusel|420|1.5|86.0|8.0|1.0
+Sahnesteif|380|0|95.0|0|0
+Gemüsebrühe Pulver|200|8.0|20.0|9.0|1.0
+Salz|0|0|0|0|0
+*Esslöffel Rapsöl (10 g)|10|90|0|0|10.0|0
+*Teelöffel Öl (4 g)|4|36|0|0|4.0|0
+*Esslöffel Kokosöl (10 g)|10|90|0|0|10.0|0
+*Sprühstoß Öl-Spray (1 Sekunde, ca. 1 g)|1|8|0|0|0.9|0
+*Esslöffel Mehl (10 g)|10|35|1.0|7.2|0.1|0.4
+*Esslöffel Butterschmalz (10 g)|10|90|0|0|10.0|0
+
+@Fertiggerichte
+Fertig-Lasagne (Kühlregal/TK)|140|7.0|12.0|7.0|1.0
+Nudelauflauf / Pasta-Auflauf|150|7.0|14.0|7.0|1.2
+Kartoffelauflauf / Gratin mit Käse|135|5.0|11.0|7.5|1.2
+Gemüseauflauf|100|4.5|7.0|6.0|1.8
+Moussaka|130|6.0|8.0|8.5|1.8
+Shepherd's Pie / Hackfleisch-Kartoffel-Auflauf|120|6.5|10.0|6.0|1.3
+Frikassee mit Reis|125|7.0|15.0|4.0|0.5
+Hühnerfrikassee (ohne Reis)|115|10.0|4.0|6.5|0.5
+Gulasch mit Nudeln|135|8.0|14.0|5.0|1.0
+Rindergulasch (Dose/Fertig)|110|11.0|4.0|5.5|0.5
+Linseneintopf (Dose)|80|4.5|10.0|2.0|3.0
+Erbseneintopf mit Wurst (Dose)|95|5.0|9.0|4.0|3.0
+Kartoffelsuppe mit Würstchen (Dose)|80|3.0|8.0|3.8|1.2
+Gemüsesuppe / Minestrone|40|1.5|6.0|1.0|1.5
+Kürbissuppe (cremig)|60|1.0|6.0|3.5|1.2
+Champignoncremesuppe|60|1.0|5.0|4.0|0.4
+Brokkolicremesuppe|55|1.8|5.0|3.0|0.8
+Rinderbrühe / Hühnerbrühe (zubereitet)|5|0.6|0.3|0.2|0
+Hühnersuppe (klar, mit Einlage)|35|2.5|4.0|1.0|0.3
+Ramen-Suppe (Restaurant)|90|5.0|11.0|3.0|0.6
+Miso-Suppe|30|2.0|3.0|1.0|0.5
+Pho (vietn. Nudelsuppe)|60|4.0|8.0|1.2|0.4
+Tomatensuppe (Fertig, Dose)|45|1.0|7.5|1.2|0.7
+Spaghetti Carbonara|180|7.5|20.0|8.0|1.0
+Pasta Pesto|200|6.0|25.0|8.5|1.5
+Pasta Alfredo / Sahnesoße|190|6.5|21.0|9.0|1.0
+Mac and Cheese|170|7.0|18.0|8.0|0.8
+Penne all'arrabbiata|140|4.5|25.0|2.5|2.0
+Tortellini in Sahnesoße|190|7.0|20.0|9.0|1.0
+Risotto mit Pilzen|130|3.0|20.0|4.0|0.8
+Paella|150|9.0|18.0|4.5|1.0
+Chili sin Carne|90|4.5|12.0|2.0|5.0
+Hähnchen-Curry (ohne Reis)|130|12.0|5.0|7.0|1.0
+Butter Chicken (ohne Reis)|150|12.0|6.0|9.0|1.0
+Chicken Tikka Masala (ohne Reis)|140|12.0|6.0|7.5|1.2
+Dal (Linsencurry)|110|6.0|14.0|3.0|4.0
+Kichererbsen-Curry|120|5.0|14.0|5.0|4.0
+Gemüsecurry mit Kokosmilch|100|2.5|8.0|6.5|2.0
+Nasi Goreng|160|6.0|22.0|5.5|1.0
+Bami Goreng|165|6.0|22.0|6.0|1.2
+Pad Thai|175|8.0|23.0|6.0|1.2
+Frühlingsrolle (frittiert)|230|5.5|25.0|12.0|2.0
+Mini-Frühlingsrollen (TK, gebacken)|240|5.0|30.0|11.0|2.0
+Dim Sum / Dumplings gedämpft|190|8.0|25.0|6.0|1.5
+Gyoza gebraten|220|8.0|25.0|9.5|1.5
+Sushi Maki Lachs|150|5.5|26.0|2.5|0.8
+Sushi Nigiri|155|8.0|26.0|1.8|0.3
+California Roll|170|5.0|25.0|5.5|1.0
+Inside-Out-Roll mit Mayo|200|5.0|26.0|8.0|1.0
+Poke Bowl Lachs|140|8.0|17.0|4.5|1.5
+Burrito Bowl / Bowl mit Reis & Bohnen|140|7.0|18.0|4.5|3.0
+Wrap Hähnchen (Supermarkt)|210|10.0|25.0|7.5|2.0
+Sandwich Thunfisch / Hähnchen (Supermarkt)|230|11.0|27.0|8.0|2.5
+Tiefkühlpizza Salami (Ristorante)|260|10.0|26.0|12.5|2.0
+Tiefkühlpizza Margherita (Ristorante)|240|10.0|26.0|10.0|2.0
+Tiefkühlpizza Thunfisch (Ristorante)|220|10.5|25.0|8.5|2.0
+Steinofenpizza Salami (Wagner)|245|9.5|27.0|11.0|2.0
+Pizza Speciale / Hawaii|220|9.5|26.0|8.5|1.8
+Pizza Funghi|210|8.5|27.0|7.5|2.0
+Pizza Tonno|225|11.0|26.0|8.5|1.8
+Pizza Quattro Formaggi|270|12.0|26.0|13.0|1.5
+Calzone|240|10.0|28.0|9.5|1.8
+Pizzabaguette (TK)|240|9.0|30.0|9.0|2.0
+Pizza-Snacks / Mini-Pizza|250|9.0|30.0|10.0|2.0
+Flammkuchen Elsässer Art (TK)|240|7.5|27.0|11.5|1.5
+Quiche Lorraine|275|9.0|18.0|19.0|0.8
+Börek mit Käse / Spinat|280|9.0|25.0|16.0|1.5
+Lahmacun|200|9.0|28.0|5.5|2.0
+Pide mit Käse/Hack|250|12.0|28.0|10.0|1.5
+Empanadas|280|9.0|28.0|14.5|1.5
+Bratkartoffeln mit Speck|160|4.0|15.0|9.0|1.8
+Hackfleischpfanne mit Gemüse|130|9.0|6.0|8.0|1.5
+Geschnetzeltes Zürcher Art|155|13.0|3.5|10.0|0.3
+Gyros-Pfanne mit Zwiebeln|210|18.0|4.0|13.5|0.5
+Rinderroulade mit Soße|155|17.0|3.0|8.5|0.3
+Sauerbraten mit Soße|150|18.0|6.0|6.0|0.3
+Königsberger Klopse mit Soße|160|10.0|6.0|10.5|0.3
+Kohlrouladen|110|7.0|5.0|7.0|1.8
+Labskaus|115|7.0|10.0|5.0|1.0
+Grünkohl mit Pinkel / Kassler|180|10.0|6.0|13.0|3.0
+Schweinebraten mit Soße|180|23.0|2.0|9.0|0.1
+Pfannengyros / Gyros mit Tzatziki|220|16.0|3.0|16.0|0.2
+Hähnchen-Nuggets mit Pommes (Kinderteller)|250|10.0|25.0|12.5|2.0
+Kaiserschmarrn|240|6.5|33.0|9.0|0.8
+Germknödel mit Vanillesoße|240|5.5|40.0|6.5|1.5
+Dampfnudeln|250|6.5|40.0|7.0|1.5
+Milchreis mit Zimt & Zucker|130|3.2|22.0|3.0|0.2
+Arme Ritter|230|8.0|26.0|10.0|1.2
+Grießbrei mit Zucker & Zimt|110|3.6|17.0|3.0|0.2
+*Fertig-Lasagne (1 Packung, 400 g)|400|560|28.0|48.0|28.0|4.0
+*Ristorante Pizza Salami (1 ganze, 320 g)|320|832|32.0|83.2|40.0|6.4
+*Ristorante Pizza Margherita (1 ganze, 335 g)|335|804|33.5|87.1|33.5|6.7
+*Ristorante Pizza Tonno (1 ganze, 355 g)|355|781|37.3|88.8|30.2|7.1
+*Wagner Steinofenpizza (1 ganze, 350 g)|350|858|33.3|94.5|38.5|7.0
+*Pizzabaguette (1 Stück, 125 g)|125|300|11.3|37.5|11.3|2.5
+*Pizza Restaurant (ganze, ca. 450 g)|450|990|42.8|117.0|38.3|8.1
+*Calzone (ganze, 450 g)|450|1080|45.0|126.0|42.8|8.1
+*Lahmacun (1 Stück, 200 g)|200|400|18.0|56.0|11.0|4.0
+*Lahmacun mit Salat gerollt (1 Stück, 330 g)|330|480|20.0|62.0|14.0|6.0
+*Pide (1 Stück, 350 g)|350|875|42.0|98.0|35.0|5.3
+*Börek (1 Stück, 150 g)|150|420|13.5|37.5|24.0|2.3
+*Frühlingsrolle (1 Stück, 60 g)|60|138|3.3|15.0|7.2|1.2
+*Gyoza (1 Stück, 25 g)|25|55|2.0|6.3|2.4|0.4
+*Dumpling / Dim Sum (1 Stück, 30 g)|30|57|2.4|7.5|1.8|0.5
+*Sushi Maki (1 Stück, 25 g)|25|38|1.4|6.5|0.6|0.2
+*Sushi Nigiri (1 Stück, 40 g)|40|62|3.2|10.4|0.7|0.1
+*Inside-Out-Roll (1 Stück, 35 g)|35|70|1.8|9.1|2.8|0.4
+*Poke Bowl (1 Schale, 450 g)|450|630|36.0|76.5|20.3|6.8
+*Burrito Bowl (1 Schale, 500 g)|500|700|35.0|90.0|22.5|15.0
+*Supermarkt-Sandwich (1 Packung, 180 g)|180|414|19.8|48.6|14.4|4.5
+*Supermarkt-Wrap (1 Stück, 200 g)|200|420|20.0|50.0|15.0|4.0
+*Ramen-Suppe (Schale, 600 g)|600|540|30.0|66.0|18.0|3.6
+*Pho (Schale, 700 g)|700|420|28.0|56.0|8.4|2.8
+*Teller Suppe (Cremesuppe, 300 g)|300|180|3.0|15.0|12.0|1.5
+*Dose Eintopf (800 g)|800|720|36.0|76.0|26.0|24.0
+*Portion Curry mit Reis (Restaurant, 500 g)|500|750|35.0|85.0|28.0|5.0
+*Portion Butter Chicken mit Reis (500 g)|500|820|38.0|85.0|33.0|3.0
+*Portion Pad Thai (400 g)|400|700|32.0|92.0|24.0|4.8
+*Portion Nasi Goreng (400 g)|400|640|24.0|88.0|22.0|4.0
+*Portion Spaghetti Carbonara (400 g)|400|720|30.0|80.0|32.0|4.0
+*Portion Mac and Cheese (350 g)|350|595|24.5|63.0|28.0|2.8
+*Portion Paella (400 g)|400|600|36.0|72.0|18.0|4.0
+*Portion Chili sin Carne (400 g)|400|360|18.0|48.0|8.0|20.0
+*Portion Dal (350 g)|350|385|21.0|49.0|10.5|14.0
+*Portion Kaiserschmarrn (350 g)|350|840|22.8|115.5|31.5|2.8
+*Germknödel (1 Stück mit Soße, 250 g)|250|600|13.8|100.0|16.3|3.8
+*Quiche (1 Stück, 150 g)|150|413|13.5|27.0|28.5|1.2
+*Arme Ritter (1 Scheibe, 80 g)|80|184|6.4|20.8|8.0|1.0
+
+@Fast Food
+*Hamburger Royal TS McDonald's|226|530|30.0|39.0|28.0|3.0
+*McDouble / Doppel-Cheeseburger McDonald's|170|445|26.0|32.0|23.0|2.0
+*Chickenburger McDonald's|135|360|13.0|42.0|15.0|2.0
+*McWrap Chicken|260|560|26.0|50.0|27.0|4.0
+*Veggie Burger McDonald's (McPlant)|230|430|21.0|45.0|17.0|6.0
+*Chicken McNuggets 20 Stück|320|860|51.0|51.0|50.0|3.0
+*Chicken McNuggets 4 Stück|64|172|10.0|10.0|10.0|0.6
+*Hamburger Royal Käse McDonald's|200|505|29.0|37.0|26.0|2.5
+*Pommes Frites McDonald's (Kids/klein, 80 g)|80|230|2.6|29.0|11.0|2.6
+*Sundae McDonald's (Schoko)|170|330|7.5|50.0|10.0|1.0
+*McFlurry Oreo|185|360|8.0|56.0|11.5|1.0
+*Apfeltasche McDonald's|80|230|2.0|28.0|12.0|1.5
+*Muffin McDonald's (Schoko)|120|500|6.0|58.0|27.0|2.0
+*McCafé Cappuccino (mittel)|300|110|6.0|9.0|5.5|0
+*King Nuggets BK (6 Stück)|100|265|15.0|17.0|15.0|1.0
+*Chicken Nuggets BK (9 Stück)|150|400|22.0|25.0|23.0|1.5
+*Pommes mittel BK|116|340|4.0|42.0|17.0|3.5
+*Onion Rings BK (6 Stück)|90|300|4.0|32.0|17.0|2.5
+*Plant-Based Whopper BK|275|600|23.0|52.0|33.0|5.0
+*Big King BK|200|520|28.0|35.0|29.0|2.0
+*KFC Hot Wings (5 Stück)|125|330|25.0|12.0|20.0|1.0
+*KFC Original Recipe Chicken (1 Stück)|120|300|25.0|9.0|18.0|0.5
+*KFC Zinger Burger|210|480|28.0|46.0|20.0|2.5
+*KFC Popcorn Chicken (mittel)|125|360|24.0|22.0|19.0|1.0
+*Subway Sandwich 15 cm Chicken Breast|230|330|25.0|43.0|5.0|4.0
+*Subway Sandwich 15 cm Tuna|240|470|20.0|42.0|24.0|4.0
+*Subway Sandwich 15 cm Veggie Delite|180|230|9.0|41.0|3.0|4.0
+*Subway Cookie|45|210|2.0|28.0|10.0|1.0
+*Döner Kebab Kalb/Rind (Standard)|400|780|38.0|70.0|36.0|5.0
+*Hähnchen-Döner (Standard)|400|680|40.0|68.0|26.0|5.0
+*Dürüm Döner|420|820|40.0|78.0|38.0|5.0
+*Döner-Box mit Pommes|450|950|38.0|70.0|55.0|6.0
+*Falafel-Dürüm / Falafel-Wrap|380|680|20.0|85.0|28.0|12.0
+*Hot Dog IKEA-Art|110|275|9.0|28.0|14.0|1.5
+*Bratwurst im Brötchen (Imbiss)|180|500|19.0|42.0|28.0|2.0
+*Currywurst mit Pommes (Imbiss)|400|920|22.0|90.0|52.0|7.0
+*Schaschlik (Imbiss, mit Soße)|250|430|30.0|20.0|25.0|2.0
+*Frikadelle im Brötchen (Imbiss)|180|480|20.0|40.0|26.0|2.0
+*Halbes Hähnchen mit Pommes (Imbiss)|550|1250|65.0|60.0|85.0|5.0
+*Chicken Burger (Imbiss/Restaurant)|250|600|30.0|50.0|30.0|3.0
+*Cheeseburger Restaurant (ohne Beilage)|300|750|40.0|42.0|45.0|3.0
+*Nachos mit Käse & Jalapeños (Kino)|200|660|12.0|70.0|37.0|5.0
+*Brezel mit Butter (Bahnhof)|130|420|9.0|57.0|17.0|2.5
+*Laugenstange mit Käse (Bäckerei)|110|352|12.7|51.7|10.5|2.4
+*Croissant Schinken-Käse (Bäckerei)|130|400|15.0|30.0|24.0|1.5
+*Pizzaschnecke (Bäckerei)|120|370|12.0|42.0|16.0|2.0
+*Wiener im Schlafrock / Würstchen im Blätterteig|120|400|11.0|28.0|27.0|1.0
+*Fleischkäse-Semmel mit Senf|190|560|20.0|50.0|30.0|2.0

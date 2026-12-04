@@ -2,13 +2,10 @@ import { useMemo, useRef, useState } from 'react'
 import { useData } from '../DataContext'
 import { exportFoods, readFoodsFromExcel, type ImportedFood } from '../lib/excel'
 import { fmt, num, uid } from '../lib/format'
+import { searchFoods } from '../lib/foodSearch'
 import type { Food, Unit } from '../types'
 import Modal from './Modal'
 import Recipes from './Recipes'
-
-function norm(s: string) {
-  return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-}
 
 export default function FoodDb() {
   const d = useData()
@@ -21,12 +18,15 @@ export default function FoodDb() {
   const fileRef = useRef<HTMLInputElement>(null)
 
   const cats = useMemo(() => [...new Set(d.foods.map((f) => f.category).filter(Boolean))].sort(), [d.foods])
+  const [showAll, setShowAll] = useState(false)
   const list = useMemo(() => {
-    const words = norm(q).split(/\s+/).filter(Boolean)
-    return d.foods
-      .filter((f) => (unit === 'alle' || f.unit === unit) && (!cat || f.category === cat || (cat === '__fav' && (d.settingsData.favorites ?? []).includes(f.id))) && words.every((w) => norm(f.name + ' ' + f.category).includes(w)))
-      .sort((a, b) => a.name.localeCompare(b.name))
+    const favs = d.settingsData.favorites ?? []
+    const pool = d.foods.filter((f) => (unit === 'alle' || f.unit === unit) && (!cat || f.category === cat || (cat === '__fav' && favs.includes(f.id))))
+    // Mit Suchbegriff: gleiche Suche wie beim Eintragen (Synonyme, Tippfehler), sonst alphabetisch
+    return q.trim() ? searchFoods(pool, q, Infinity) : pool.sort((a, b) => a.name.localeCompare(b.name))
   }, [d.foods, q, unit, cat, d.settingsData.favorites])
+  const LIMIT = 150
+  const shown = showAll ? list : list.slice(0, LIMIT)
 
   async function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
@@ -69,7 +69,7 @@ export default function FoodDb() {
           ))}
         </select>
         <div className="foodlist">
-          {list.map((f) => (
+          {shown.map((f) => (
             <button key={f.id} className="entry" onClick={() => setEdit(f)}>
               <span className="entry-name">
                 {(d.settingsData.favorites ?? []).includes(f.id) ? '⭐ ' : ''}
@@ -83,6 +83,11 @@ export default function FoodDb() {
             </button>
           ))}
           {!list.length && <p className="muted small">Nichts gefunden.</p>}
+          {list.length > shown.length && (
+            <button className="btn small" onClick={() => setShowAll(true)}>
+              Alle {list.length} anzeigen (oder Suche/Kategorie eingrenzen)
+            </button>
+          )}
         </div>
       </div>
 

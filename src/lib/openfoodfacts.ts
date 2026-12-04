@@ -28,7 +28,10 @@ export async function lookupBarcode(code: string): Promise<OffProduct | null> {
   if (!res.ok) throw new Error('Open Food Facts nicht erreichbar (' + res.status + ')')
   const j = (await res.json()) as { status: number; product?: Record<string, unknown> }
   if (j.status !== 1 || !j.product) return null
-  const p = j.product
+  return fromProduct(j.product, code)
+}
+
+function fromProduct(p: Record<string, unknown>, code: string): OffProduct {
   const n = (p.nutriments ?? {}) as Record<string, unknown>
   let kcal = num(n['energy-kcal_100g'])
   if (kcal === null) {
@@ -36,10 +39,11 @@ export async function lookupBarcode(code: string): Promise<OffProduct | null> {
     if (kj !== null) kcal = Math.round(kj / 4.184)
   }
   const name = String(p.product_name_de || p.product_name || p.generic_name_de || '').trim()
+  const brands = Array.isArray(p.brands) ? p.brands.join(',') : String(p.brands ?? '')
   return {
     barcode: code,
     name: name || 'Unbekanntes Produkt',
-    brand: String(p.brands ?? '').split(',')[0].trim(),
+    brand: brands.split(',')[0].trim(),
     kcal100: kcal,
     protein100: num(n['proteins_100g']),
     carbs100: num(n['carbohydrates_100g']),
@@ -49,6 +53,31 @@ export async function lookupBarcode(code: string): Promise<OffProduct | null> {
     servingLabel: p.serving_size ? String(p.serving_size) : null,
     category: 'Gescannt',
   }
+}
+
+const SEARCH_FIELDS = 'code,product_name,product_name_de,generic_name_de,brands,nutriments,serving_size,serving_quantity'
+
+/** Freitextsuche in Open Food Facts (Markenprodukte), bevorzugt in Deutschland verkaufte Produkte */
+export async function searchProducts(q: string): Promise<OffProduct[]> {
+  let products: Record<string, unknown>[] = []
+  try {
+    const url = `https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&langs=de&page_size=30&fields=${SEARCH_FIELDS}`
+    const res = await fetch(url)
+    if (!res.ok) throw new Error(String(res.status))
+    const j = (await res.json()) as { hits?: Record<string, unknown>[] }
+    products = j.hits ?? []
+  } catch {
+    // Ausweich-Schnittstelle (langsamer)
+    const url = `https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=30&tagtype_0=countries&tag_contains_0=contains&tag_0=germany&fields=${SEARCH_FIELDS}`
+    const res = await fetch(url)
+    if (!res.ok) throw new Error('Open Food Facts nicht erreichbar (' + res.status + ')')
+    const j = (await res.json()) as { products?: Record<string, unknown>[] }
+    products = j.products ?? []
+  }
+  return products
+    .map((p) => ({ ...fromProduct(p, String(p.code ?? '')), category: 'Online gefunden' }))
+    .filter((p) => p.kcal100 !== null && p.name !== 'Unbekanntes Produkt')
+    .slice(0, 20)
 }
 
 export function productToFood(p: OffProduct, id: string): Food {

@@ -1,0 +1,160 @@
+@Nudeln, Reis & Hülsenfrüchte
+High Protein Nudeln roh (Linsen/Erbsen-Mix)|345|25.0|45.0|2.0|9.0
+High Protein Nudeln gekocht|140|10.0|18.5|0.8|3.6
+Protein Pasta Weizen roh (z. B. Barilla Protein+)|355|20.0|60.0|2.0|5.0
+Protein Pasta Weizen gekocht|150|8.5|25.5|0.9|2.1
+Rote-Linsen-Nudeln roh|340|25.0|50.0|1.6|8.0
+Rote-Linsen-Nudeln gekocht|135|10.0|20.0|0.6|3.2
+Kichererbsen-Nudeln roh|350|21.0|48.0|5.0|12.0
+Kichererbsen-Nudeln gekocht|145|8.5|20.0|2.0|5.0
+Erbsen-Nudeln roh|350|22.0|55.0|2.0|8.0
+Edamame-Nudeln / Sojabohnen-Nudeln roh|340|44.0|14.0|11.0|19.0
+Schwarze-Bohnen-Nudeln roh|335|44.0|12.0|2.0|26.0
+Vollkornnudeln roh|350|13.0|64.0|2.5|9.0
+Dinkelnudeln roh|355|14.0|68.0|1.8|4.5
+Eiernudeln / Bandnudeln roh|375|13.5|69.0|3.5|3.5
+Spaghetti roh|355|12.5|71.0|1.5|3.0
+Spaghetti gekocht|150|5.3|30.0|0.6|1.3
+Glutenfreie Nudeln (Mais/Reis) roh|355|7.0|78.0|1.5|2.0
+Reisnudeln roh|360|6.0|80.0|0.6|1.6
+Reisnudeln gekocht|110|1.8|24.5|0.2|0.5
+Glasnudeln roh|350|0.2|86.0|0.1|0.5
+Mie-Nudeln roh|370|12.0|72.0|2.5|3.0
+Udon-Nudeln (vorgekocht)|130|3.5|27.0|0.5|1.2
+Soba-Nudeln roh|336|14.0|67.0|1.0|4.0
+Instant-Nudeln (trocken, mit Gewürz)|450|9.0|60.0|19.0|2.5
+Konjak-Nudeln / Shirataki|8|0.1|0.5|0.1|3.5
+Gnocchi (Kühlregal)|150|3.5|32.0|0.4|1.8
+Tortellini mit Fleisch (frisch, roh)|280|12.0|43.0|6.5|2.5
+Tortellini mit Käse/Ricotta (frisch, roh)|290|11.0|44.0|7.5|2.5
+Ravioli (Dose)|80|3.0|11.5|2.3|1.0
+Spätzle roh / Eierspätzle trocken|360|13.0|70.0|3.5|3.0
+Schupfnudeln|160|4.0|33.0|1.0|1.8
+Lasagneplatten roh|355|13.0|71.0|1.5|3.0
+Basmatireis roh|350|8.0|77.0|0.6|1.0
+Jasminreis roh|355|7.0|79.0|0.6|1.0
+Vollkornreis / Naturreis roh|350|7.5|74.0|2.4|3.5
+Vollkornreis gekocht|120|2.6|25.0|0.9|1.5
+Wildreis-Mischung roh|355|10.0|73.0|1.5|4.0
+Milchreis roh|345|7.0|78.0|0.6|1.4
+Risottoreis roh|350|7.0|79.0|0.6|1.2
+Kochbeutelreis gekocht|130|2.6|28.5|0.3|0.4
+Express-Reis / Mikrowellenreis|150|3.0|30.0|1.8|0.8
+Sushireis gekocht (gewürzt)|150|2.5|33.0|0.3|0.4
+Couscous roh|360|12.0|72.0|1.5|5.0
+Bulgur roh|350|12.0|69.0|1.5|8.0
+Quinoa roh|365|14.0|64.0|6.0|7.0
+Hirse roh|360|11.0|69.0|4.0|3.8
+Buchweizen roh|345|13.0|71.0|3.4|10.0
+Amaranth roh|370|13.5|65.0|7.0|6.7
+Grünkern|350|11.0|67.0|2.7|8.8
+Polenta / Maisgrieß roh|360|8.0|76.0|1.5|4.0
+Polenta gekocht|70|1.6|15.0|0.3|0.8
+Graupen roh|350|10.0|71.0|1.5|8.0
+Hartweizengrieß / Grieß|340|11.0|70.0|1.0|4.0
+Rote Linsen roh|340|24.0|50.0|1.5|11.0
+Braune/Tellerlinsen roh|320|23.5|41.0|1.5|17.0
+Belugalinsen roh|330|25.0|48.0|1.5|11.0
+Linsen Dose (abgetropft)|90|7.0|12.0|0.5|4.5
+Kichererbsen getrocknet|340|19.0|44.0|6.0|15.0
+Kichererbsen gekocht|140|8.0|18.0|2.5|7.5
+Kidneybohnen getrocknet|300|22.0|41.0|1.2|17.0
+Weiße Bohnen (Dose, abgetropft)|90|6.5|12.0|0.5|6.0
+Schwarze Bohnen (Dose, abgetropft)|90|6.5|12.0|0.5|7.0
+Baked Beans (Dose, in Tomatensoße)|85|4.7|12.5|0.3|4.0
+Erbsen getrocknet / Spalterbsen|330|23.0|50.0|1.5|17.0
+Sojabohnen getrocknet|420|36.0|9.0|20.0|22.0
+Sojaschnetzel / Sojagranulat trocken|340|50.0|13.0|1.5|18.0
+Tofu geräuchert|160|17.0|1.5|9.5|0.5
+Seidentofu|55|5.0|1.5|3.0|0.2
+Tempeh|190|19.0|8.0|10.0|5.0
+Seitan|140|25.0|5.0|2.0|0.6
+*Portion High Protein Nudeln (80 g roh)|80|276|20.0|36.0|1.6|7.2
+*Portion Spaghetti (125 g roh)|125|444|15.6|88.8|1.9|3.8
+*Portion Vollkornnudeln (100 g roh)|100|350|13.0|64.0|2.5|9.0
+*Portion Reis (75 g roh)|75|263|6.0|57.8|0.5|0.8
+*Kochbeutel Reis (125 g roh)|125|438|9.4|97.5|0.8|1.3
+*Express-Reis Beutel (250 g)|250|375|7.5|75.0|4.5|2.0
+*Portion Gnocchi (200 g)|200|300|7.0|64.0|0.8|3.6
+*Portion Tortellini (125 g)|125|350|15.0|53.8|8.1|3.1
+*Dose Ravioli (800 g)|800|640|24.0|92.0|18.4|8.0
+*Instant-Nudeln (1 Packung)|70|315|6.3|42.0|13.3|1.8
+*Dose Kichererbsen (240 g abgetropft)|240|336|19.2|43.2|6.0|18.0
+*Dose Kidneybohnen (250 g abgetropft)|250|225|17.5|30.0|1.3|15.0
+*Block Tofu (200 g)|200|240|26.0|3.0|14.0|1.0
+
+@Getreide & Frühstück
+Haferflocken zart / kernig|370|13.5|58.7|7.0|10.0
+Haferkleie|340|17.0|48.0|7.0|15.0
+Weizenkleie|210|15.0|17.0|4.6|45.0
+Instant-Haferflocken / Porridge-Pulver|375|12.0|62.0|7.0|9.0
+Porridge mit Milch (zubereitet)|110|4.5|15.0|3.2|1.5
+Porridge mit Wasser (zubereitet)|70|2.5|11.0|1.3|1.9
+Protein-Porridge (trocken)|380|30.0|42.0|7.0|7.0
+Bircher Müsli|140|4.0|20.0|4.5|2.5
+Früchtemüsli (Supermarkt)|350|9.0|64.0|5.5|8.0
+Schokomüsli|440|9.0|63.0|15.0|7.5
+Protein-Müsli|390|30.0|38.0|10.0|9.0
+Crunchy Müsli / Knuspermüsli Schoko|450|8.5|62.0|17.5|7.0
+Granola ohne Zuckerzusatz|460|11.0|50.0|22.0|9.0
+Haferflocken-Mix mit Nüssen|420|12.0|55.0|15.0|9.0
+Cornflakes Vollkorn|370|8.5|78.0|2.0|8.0
+Choco Krispies / Schokoreis-Flakes|390|5.0|84.0|2.5|3.0
+Smacks / Honig-Pops|380|6.5|84.0|1.5|3.0
+Frosties / Zucker-Flakes|375|4.5|87.0|0.6|2.0
+Special K / Reis-Weizen-Flakes|375|9.0|79.0|1.5|3.0
+Cini Minis / Zimt-Cerealien|420|5.5|74.0|10.5|5.0
+Nesquik Cerealien|385|8.5|76.0|4.0|6.5
+Chocapic / Schoko-Muscheln|385|8.0|75.0|4.5|7.5
+Fitness-Flakes / Vollkorn-Flakes mit Frucht|370|8.0|78.0|2.0|6.0
+Weetabix / Weizenkissen|360|12.0|69.0|2.0|10.0
+Dinkelflakes|370|11.0|75.0|2.0|8.0
+Puffreis|380|7.0|85.0|1.0|2.0
+Aufgepuffter Amaranth / Amaranth-Pops|375|14.0|65.0|7.0|7.0
+Protein-Flakes / Protein-Cereals|380|38.0|40.0|5.0|7.0
+Nussmus Mandel (Mandelmus)|620|24.0|7.0|53.0|11.0
+Cashewmus|610|19.0|21.0|48.0|3.5
+Haselnussmus|670|15.0|7.0|63.0|8.0
+Tahini / Sesammus|640|18.0|10.0|57.0|9.0
+Erdnussbutter crunchy|595|25.0|12.0|49.0|7.0
+Erdnussmus 100 % (ohne Zusätze)|620|26.0|10.0|50.0|8.0
+Erdnussbutterpulver (entölt, PB2-Art)|400|50.0|25.0|12.0|8.0
+Nutella|539|6.3|57.5|30.9|3.4
+Nutella Plant-Based / vegane Nougatcreme|540|5.0|58.0|31.0|4.0
+Nougatcreme light / Protein-Creme|400|25.0|30.0|20.0|10.0
+Fruchtaufstrich 50 % Frucht|170|0.4|41.0|0.1|1.2
+Marmelade light / zuckerreduziert|105|0.4|25.0|0.1|1.0
+Zuckerfreie Marmelade (mit Süßstoff)|40|0.4|9.0|0.1|1.0
+Ahornsirup|260|0|67.0|0|0
+Agavendicksaft|300|0|75.0|0|0
+Zuckerrübensirup / Rübenkraut|300|1.5|70.0|0|0
+Reissirup|320|0|80.0|0|0
+Zuckerfreier Sirup (0 kcal, z. B. Zero Sirup)|2|0|0.5|0|0
+Kakaopulver (Getränkepulver, gezuckert)|380|5.0|80.0|3.5|6.0
+Backkakao (stark entölt)|350|20.0|11.0|11.0|33.0
+Zucker braun / Rohrohrzucker|390|0|98.0|0|0
+Puderzucker|400|0|100.0|0|0
+Erythrit|0|0|100.0|0|0
+Xylit / Birkenzucker|240|0|100.0|0|0
+Stevia / Süßstoff (Streusüße)|20|0|5.0|0|0
+Kokosblütenzucker|380|1.0|94.0|0.5|0
+Leinsamen geschrotet|500|24.0|2.0|38.0|28.0
+Hanfsamen geschält|580|31.0|5.0|49.0|4.0
+Sesam|590|18.0|10.0|50.0|12.0
+Flohsamenschalen|200|2.0|6.0|0.6|85.0
+Weizenkeime|370|29.0|39.0|9.5|17.0
+*Portion Haferflocken (40 g)|40|148|5.4|23.5|2.8|4.0
+*Esslöffel Haferflocken (10 g)|10|37|1.4|5.9|0.7|1.0
+*Esslöffel Chiasamen (12 g)|12|58|2.5|0.3|3.7|4.1
+*Esslöffel Leinsamen (10 g)|10|50|2.4|0.2|3.8|2.8
+*Esslöffel Flohsamenschalen (5 g)|5|10|0.1|0.3|0.0|4.3
+*Schüssel Porridge mit Milch (300 g)|300|330|13.5|45.0|9.6|4.5
+*Portion Cornflakes trocken (30 g)|30|113|2.1|25.2|0.3|0.9
+*Portion Cerealien gezuckert (30 g)|30|116|2.0|25.0|1.0|1.0
+*Portion Granola (50 g)|50|230|4.5|30.0|10.0|4.0
+*Teelöffel Nutella (10 g)|10|54|0.6|5.8|3.1|0.3
+*Teelöffel Erdnussbutter (8 g)|8|48|2.0|0.9|3.9|0.5
+*Teelöffel Fruchtaufstrich (10 g)|10|17|0.0|4.1|0.0|0.1
+*Teelöffel Ahornsirup (7 g)|7|18|0|4.7|0|0
+*Teelöffel Zucker braun (5 g)|5|20|0|4.9|0|0
+*Zuckerwürfel (3 g)|3|12|0|3.0|0|0

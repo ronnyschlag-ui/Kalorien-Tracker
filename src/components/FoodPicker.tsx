@@ -1,25 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useData } from '../DataContext'
 import { entryValues, itemFromFood } from '../lib/calc'
-import { fmt, num } from '../lib/format'
-import { norm } from '../lib/voice'
+import { fmt, num, uid } from '../lib/format'
+import { productToFood, searchProducts, type OffProduct } from '../lib/openfoodfacts'
+import { searchFoods } from '../lib/foodSearch'
 import type { Food, MealTemplate } from '../types'
-
-export function searchFoods(foods: Food[], q: string, limit = 12): Food[] {
-  const words = norm(q).split(/\s+/).filter(Boolean)
-  if (!words.length) return []
-  return foods
-    .filter((f) => {
-      const n = norm(f.name + ' ' + f.category)
-      return words.every((w) => n.includes(w))
-    })
-    .sort((a, b) => {
-      const as = norm(a.name).startsWith(words[0]) ? 0 : 1
-      const bs = norm(b.name).startsWith(words[0]) ? 0 : 1
-      return as - bs || a.name.length - b.name.length
-    })
-    .slice(0, limit)
-}
 
 export default function FoodPicker({ date, meal }: { date: string; meal: string }) {
   const d = useData()
@@ -52,6 +37,26 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
   }, [d.food_entries, d.foods])
 
   const results = useMemo(() => searchFoods(d.foods, q), [q, d.foods])
+  // Online-Suche (Open Food Facts) für Markenprodukte, die nicht in der eigenen Datenbank sind
+  const [online, setOnline] = useState<{ q: string; items: OffProduct[] | null; error?: string } | null>(null)
+
+  async function searchOnline() {
+    const query = q.trim()
+    setOnline({ q: query, items: null })
+    try {
+      setOnline({ q: query, items: await searchProducts(query) })
+    } catch (err) {
+      setOnline({ q: query, items: [], error: (err as Error).message })
+    }
+  }
+
+  async function chooseOnline(p: OffProduct) {
+    const existing = p.barcode ? d.foods.find((f) => f.barcode === p.barcode) : undefined
+    const food = existing ?? productToFood(p, uid())
+    if (!existing) await d.save('foods', [food])
+    setOnline(null)
+    choose(food)
+  }
 
   function choose(f: Food) {
     setSel(f)
@@ -164,6 +169,30 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
                   </span>
                 </button>
               ))}
+              {online?.q !== q.trim() ? (
+                q.trim().length >= 3 && (
+                  <button className="result free" onClick={searchOnline}>
+                    🌐 {results.length ? 'Nicht dabei? ' : ''}Online nach „{q.trim()}“ suchen (Markenprodukte)
+                  </button>
+                )
+              ) : online.items === null ? (
+                <p className="muted small">🌐 Suche in Open Food Facts …</p>
+              ) : (
+                <>
+                  <p className="muted small">
+                    🌐 Online gefunden ({online.items.length}){online.error ? ` – Fehler: ${online.error}` : ''}. Antippen übernimmt das Produkt in deine Datenbank.
+                  </p>
+                  {online.items.map((p, i) => (
+                    <button key={p.barcode + i} className="result" onClick={() => chooseOnline(p)}>
+                      <span className="entry-name">
+                        {p.name}
+                        {p.brand && <span className="muted small"> · {p.brand}</span>}
+                      </span>
+                      <span className="muted small nowrap">{fmt(p.kcal100 ?? 0)} kcal / 100 g</span>
+                    </button>
+                  ))}
+                </>
+              )}
               <button className="result free" onClick={() => setFree(true)}>
                 ➕ „{q}“ ohne Datenbank mit eigenen Kalorien eintragen
               </button>

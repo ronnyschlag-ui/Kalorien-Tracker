@@ -1,0 +1,178 @@
+@Fleisch & Wurst
+Hähnchenbrust Teilstück (natur, gegart)|150|31.0|0|2.5|0
+Hähnchenschenkel ohne Haut|120|20.0|0|4.5|0
+Hähnchenflügel / Chicken Wings gebraten|250|23.0|1.0|17.0|0
+Hähnchen ganz gegrillt (mit Haut)|215|24.0|0|13.0|0
+Hähnchen-Innenfilet roh|105|23.5|0|1.0|0
+Hähnchengeschnetzeltes roh|110|23.0|0|2.0|0
+Hähnchen-Döner / Hähnchengyros|200|22.0|2.0|11.5|0
+Chicken Crossies / panierte Hähnchenstreifen|240|15.0|17.0|12.5|1.0
+Hähnchen-Schnitzel paniert|230|19.0|13.0|11.0|0.8
+Putenschnitzel roh|105|24.0|0|1.0|0
+Putenoberkeule roh|125|20.0|0|5.0|0
+Putenhackfleisch|150|20.0|0|8.0|0
+Putengeschnetzeltes roh|110|23.0|0|2.0|0
+Ente mit Haut gebraten|340|19.0|0|29.0|0
+Entenbrust ohne Haut|130|19.5|0|6.0|0
+Gänsebraten|340|29.0|0|25.0|0
+Rinderhackfleisch mager 5 %|125|21.0|0|5.0|0
+Rinderhackfleisch 15–20 %|240|18.0|0|19.0|0
+Tatar / Beefsteakhack|115|21.0|0|3.5|0
+Rinderrouladen roh|120|21.0|0|4.0|0
+Rinderbraten gegart|175|29.0|0|6.5|0
+Rinderbrust / Suppenfleisch gekocht|230|27.0|0|13.5|0
+Roastbeef (Aufschnitt)|130|23.0|0.5|4.0|0
+Rumpsteak roh|120|22.0|0|3.5|0
+Entrecôte / Ribeye roh|210|19.0|0|15.0|0
+Rindergulasch roh|125|21.0|0|4.5|0
+Kalbfleisch / Kalbsschnitzel roh|105|21.0|0|2.0|0
+Wiener Schnitzel (Kalb, paniert)|230|19.0|13.0|11.0|0.6
+Schweineschnitzel roh|105|22.0|0|2.0|0
+Schweinegeschnetzeltes roh|115|21.0|0|3.5|0
+Schweinehackfleisch|260|17.0|0|21.0|0
+Schweinebraten gegart|190|28.0|0|8.5|0
+Krustenbraten|280|24.0|0|20.5|0
+Kassler / Kasseler (Kotelett)|145|21.0|0.5|6.5|0
+Kasslerbraten aufgeschnitten|125|20.0|1.0|4.5|0
+Eisbein / Schweinshaxe gegart|255|22.0|0|18.5|0
+Spareribs gegrillt (mit Marinade)|290|21.0|6.0|20.0|0
+Schweinemedaillons|110|22.0|0|2.0|0
+Lammkotelett|240|17.0|0|19.0|0
+Lammhack|280|17.0|0|23.0|0
+Wild (Hirsch/Reh) Keule|110|21.0|0|2.5|0
+Kaninchen|135|21.0|0|5.5|0
+Leber (Rind/Schwein) roh|130|20.0|4.0|4.0|0
+Hackbraten|210|15.0|6.0|14.0|0.5
+Cevapcici|255|16.0|2.0|20.0|0.2
+Köfte|240|17.0|3.0|18.0|0.3
+Burger-Patty Rind (gebraten)|250|21.0|0|18.5|0
+Hähnchen-Burger-Patty (paniert)|230|14.0|16.0|12.0|1.0
+Thüringer Rostbratwurst|280|14.0|1.0|25.0|0
+Nürnberger Rostbratwürstchen|310|14.0|1.0|28.0|0
+Weißwurst|270|11.0|0.5|25.0|0
+Bockwurst|250|13.0|0.5|22.0|0
+Currywurst (nur Wurst)|260|12.0|1.0|23.0|0
+Geflügelbratwurst|200|16.0|1.0|14.5|0
+Geflügelwürstchen (Wiener Art)|200|14.0|1.5|15.0|0
+Chorizo|430|23.0|2.0|37.0|0
+Paprikawurst / Paprika-Lyoner|265|13.0|1.0|23.5|0
+Jagdwurst|240|14.0|1.0|20.0|0
+Gelbwurst|285|11.0|0.5|26.5|0
+Bierwurst|240|16.0|0.5|19.5|0
+Blutwurst|330|14.0|1.0|30.0|0
+Leberwurst grob / fein|300|13.0|1.5|27.0|0
+Leberwurst light / Kalbsleberwurst fettreduziert|200|15.0|2.0|15.0|0
+Zwiebelmettwurst|340|15.0|1.0|31.0|0
+Cervelatwurst|375|20.0|1.0|33.0|0
+Salami Pfeffer|380|23.0|1.0|32.0|0
+Geflügelsalami|200|20.0|1.0|13.0|0
+Salami light (30 % weniger Fett)|265|25.0|1.0|18.0|0
+Pfefferbeißer / Landjäger|420|25.0|2.0|35.0|0
+Bündner Fleisch|180|38.0|0.5|3.0|0
+Bresaola|155|33.0|0.5|2.5|0
+Serrano-Schinken|240|30.0|0.5|13.0|0
+Parmaschinken|250|26.0|0.2|16.0|0
+Katenschinken|240|28.0|0.5|14.0|0
+Hähnchenbrustaufschnitt|100|20.0|1.5|1.5|0
+Truthahnbrust geräuchert|105|22.0|1.0|1.5|0
+Corned Beef|140|21.0|0.5|6.0|0
+Sülze / Aspik|110|15.0|0.5|5.5|0
+Frühstücksspeck / Bacon gebraten (knusprig)|540|37.0|1.0|42.0|0
+Speckwürfel|300|16.0|0.5|26.0|0
+Leberkäse (Fleischkäse) gebacken|300|12.0|0.5|28.0|0
+Geflügel-Fleischkäse|210|14.0|1.0|17.0|0
+Pulled Chicken|165|24.0|5.0|5.0|0
+Hähnchen-Nuggets (TK, gebacken)|270|15.0|18.0|15.0|1.0
+Beef Jerky|285|46.0|11.0|5.0|0
+*Hähnchenbrustfilet roh (1 Stück, 180 g)|180|189|42.3|0|1.8|0
+*Hähnchenschenkel mit Haut (1 Stück, 150 g)|150|330|33.0|0|21.0|0
+*Chicken Wing (1 Stück, 40 g)|40|100|9.2|0.4|6.8|0
+*Putenschnitzel (1 Stück, 150 g roh)|150|158|36.0|0|1.5|0
+*Schweineschnitzel roh (1 Stück, 150 g)|150|158|33.0|0|3.0|0
+*Rumpsteak (1 Stück, 200 g roh)|200|240|44.0|0|7.0|0
+*Rindersteak (1 Stück, 250 g roh)|250|325|52.5|0|12.5|0
+*Burger-Patty Rind (1 Stück, 125 g)|125|313|26.3|0|23.1|0
+*Thüringer Rostbratwurst (1 Stück, 100 g)|100|280|14.0|1.0|25.0|0
+*Nürnberger Würstchen (1 Stück, 25 g)|25|78|3.5|0.3|7.0|0
+*Weißwurst (1 Stück, 80 g)|80|216|8.8|0.4|20.0|0
+*Bockwurst (1 Stück, 100 g)|100|250|13.0|0.5|22.0|0
+*Geflügelwürstchen (1 Stück, 50 g)|50|100|7.0|0.8|7.5|0
+*Cevapcici (1 Stück, 30 g)|30|77|4.8|0.6|6.0|0
+*Scheibe Bacon (10 g, gebraten)|10|54|3.7|0.1|4.2|0
+*Scheibe Hähnchenbrustaufschnitt (15 g)|15|15|3.0|0.2|0.2|0
+*Scheibe Serrano-/Parmaschinken (15 g)|15|37|4.2|0|2.1|0
+*Scheibe Leberwurst aufs Brot (20 g)|20|60|2.6|0.3|5.4|0
+*Scheibe Mortadella / Lyoner (20 g)|20|60|2.6|0.2|5.4|0
+*Landjäger / Pfefferbeißer (1 Stück, 50 g)|50|210|12.5|1.0|17.5|0
+*Beef Jerky (1 Tüte, 25 g)|25|71|11.5|2.8|1.3|0
+
+@Fisch & Seafood
+Lachsfilet TK / Wildlachs|135|20.0|0|6.0|0
+Lachs gegrillt / Ofen|210|23.0|0|13.0|0
+Stremellachs / Heißgeräucherter Lachs|210|23.0|0|13.0|0
+Graved Lachs|185|20.0|3.0|10.0|0
+Alaska-Seelachs roh|80|18.0|0|0.8|0
+Kabeljau / Dorsch gegart|105|23.0|0|1.0|0
+Rotbarsch|105|18.0|0|3.5|0
+Scholle|85|17.0|0|1.9|0
+Zander|85|19.0|0|0.7|0
+Pangasius|90|15.0|0|3.5|0
+Tilapia|95|20.0|0|1.7|0
+Dorade / Wolfsbarsch|120|20.0|0|4.5|0
+Thunfischsteak roh|125|24.0|0|3.0|0
+Thunfisch Dose naturell (abgetropft)|110|25.0|0|1.0|0
+Sardinen in Öl (abgetropft)|210|24.0|0|13.0|0
+Ölsardinen in Tomatensoße|180|18.0|2.0|11.0|0
+Makrelenfilet in Tomatensoße|200|13.0|4.0|14.5|0.3
+Hering roh|180|18.0|0|12.0|0
+Bismarckhering / Rollmops|180|16.0|4.0|11.0|0
+Brathering|200|17.0|1.0|14.0|0
+Sprotten geräuchert|260|20.0|0|20.0|0
+Forelle geräuchert|120|23.0|0|3.0|0
+Fischfilet paniert (Schlemmerfilet-Art, TK)|155|11.0|4.0|10.5|0.5
+Schlemmerfilet Bordelaise (TK)|150|11.0|4.0|10.0|0.5
+Backfisch / Fisch in Bierteig|230|13.0|15.0|13.0|0.8
+Fischfrikadelle|195|12.0|12.0|11.0|0.6
+Garnelen gegart / Shrimps|100|22.0|0|1.5|0
+Krabben / Nordseekrabben|90|19.0|0.5|1.5|0
+Garnelen in Knoblauchöl|165|16.0|1.0|11.0|0
+Muscheln / Miesmuscheln gegart|85|12.0|3.5|2.2|0
+Tintenfisch / Calamari natur|80|16.0|1.0|1.0|0
+Calamari frittiert|200|13.0|15.0|10.0|0.6
+Kaviar / Fischrogen|250|25.0|4.0|15.0|0
+Lachskaviar / Keta|250|30.0|0|14.0|0
+Thunfischsalat (Fertig)|180|12.0|6.0|12.0|1.0
+Lachsersatz (Seelachsscheiben in Öl)|140|17.0|0.5|8.0|0
+*Lachsfilet (1 Stück, 125 g)|125|255|25.0|0|17.0|0
+*Seelachsfilet (1 Stück, 125 g)|125|100|22.5|0|1.0|0
+*Dose Thunfisch naturell (150 g abgetropft)|150|165|37.5|0|1.5|0
+*Dose Thunfisch in Öl (150 g abgetropft)|150|285|36.0|0|15.8|0
+*Rollmops (1 Stück, 60 g)|60|108|9.6|2.4|6.6|0
+*Schlemmerfilet (1 Packung, 400 g)|400|600|44.0|16.0|40.0|2.0
+*Matjesfilet (1 Stück, 50 g)|50|125|8.5|0|10.0|0
+*Garnelen (Portion, 100 g)|100|100|22.0|0|1.5|0
+*Dose Makrele in Tomatensoße (125 g)|125|250|16.3|5.0|18.1|0.4
+*Dose Ölsardinen (90 g abgetropft)|90|189|21.6|0|11.7|0
+
+@Vegetarisch & Vegan
+Veggie-Burger-Patty (Erbsenprotein, z. B. Beyond)|250|17.0|5.0|18.0|2.5
+Rügenwalder Veganer Mühlen Burger|230|17.0|5.0|15.0|4.0
+Vegane Hack-Alternative|190|18.0|4.0|11.0|3.5
+Vegetarische Schnitzel (paniert)|220|16.0|15.0|10.5|4.0
+Vegetarische Frikadellen|215|13.0|9.0|13.5|4.0
+Vegane Wurst / Veggie-Würstchen|220|16.0|4.0|15.0|3.5
+Vegetarischer Aufschnitt (Mortadella-Art)|210|15.0|5.0|14.0|3.0
+Vegane Nuggets|220|13.0|18.0|10.0|4.0
+Falafel|330|13.0|32.0|17.0|7.0
+Halloumi-Burger-Patty / Gemüsebratling|210|6.0|20.0|11.0|4.0
+Gemüsebratling / Gemüse-Laibchen|190|5.0|20.0|9.0|3.5
+Linsenbratling|180|9.0|20.0|6.5|5.0
+Soja-Geschnetzeltes (zubereitet)|120|15.0|4.0|5.0|3.5
+Quorn / Mykoprotein-Stücke|105|14.5|3.0|2.6|7.0
+Lupinen-Hack / Lupinenprotein|300|40.0|5.0|10.0|20.0
+Vegane Mayo|500|0.5|3.0|54.0|0
+Hefeflocken|340|50.0|12.0|5.0|20.0
+*Veggie-Burger-Patty (1 Stück, 113 g)|113|283|19.2|5.7|20.3|2.8
+*Falafel (1 Stück, 25 g)|25|83|3.3|8.0|4.3|1.8
+*Vegetarisches Schnitzel (1 Stück, 100 g)|100|220|16.0|15.0|10.5|4.0
+*Vegane Wurst (1 Stück, 50 g)|50|110|8.0|2.0|7.5|1.8

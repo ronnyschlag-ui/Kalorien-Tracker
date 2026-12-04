@@ -3,7 +3,7 @@ import { useData } from '../DataContext'
 import { itemFromFood } from '../lib/calc'
 import { fmt, num, uid } from '../lib/format'
 import type { Food, Recipe, TemplateItem } from '../types'
-import { searchFoods } from './FoodPicker'
+import { searchFoods } from '../lib/foodSearch'
 import Modal from './Modal'
 
 export const RECIPE_CATEGORY = 'Eigene Rezepte'

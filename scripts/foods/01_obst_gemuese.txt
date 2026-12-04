@@ -1,0 +1,203 @@
+# Format: Name|kcal|Eiweiß|KH|Fett|Ballaststoffe   (pro 100 g)
+# Stück:  *Name|Gramm|kcal|Eiweiß|KH|Fett|Ballaststoffe   (pro Stück)
+@Obst & Gemüse
+Blutorange frisch|50|0.9|10.0|0.2|2.0
+Pomelo frisch|38|0.8|8.0|0.1|1.0
+Grapefruit rosa frisch|42|0.8|8.5|0.1|1.6
+Mandarine frisch|53|0.8|11.5|0.3|1.8
+Limette frisch|30|0.7|7.0|0.2|2.8
+Kumquat frisch|71|1.9|9.4|0.9|6.5
+Apfel getrocknet (Apfelringe)|243|1.4|57.0|0.3|8.7
+Banane getrocknet (Chips)|519|2.3|58.0|33.6|7.7
+Mango getrocknet|319|2.5|73.0|1.2|6.0
+Aprikosen getrocknet|241|3.4|55.0|0.5|7.3
+Pflaumen getrocknet / Trockenpflaumen|240|2.2|51.0|0.4|9.0
+Feigen getrocknet|249|3.3|55.0|0.9|9.8
+Cranberries getrocknet (gesüßt)|308|0.1|77.0|1.1|5.7
+Datteln frisch|277|1.8|66.0|0.2|6.7
+Gojibeeren getrocknet|349|14.3|64.0|0.4|13.0
+Ananas Dose (abgetropft, im Saft)|60|0.4|14.0|0.1|0.8
+Pfirsiche Dose (abgetropft)|67|0.5|16.0|0.1|1.3
+Mandarinen Dose (abgetropft)|65|0.6|15.0|0.1|0.5
+Fruchtcocktail Dose|69|0.4|16.5|0.1|1.0
+Sauerkirschen Glas (abgetropft)|80|0.8|18.0|0.1|1.0
+Kirschen sauer frisch|53|0.9|10.0|0.5|1.0
+Stachelbeeren frisch|44|0.8|7.1|0.2|3.0
+Johannisbeeren schwarz frisch|63|1.3|10.0|0.2|6.8
+Holunderbeeren|56|2.5|7.4|1.7|7.4
+Preiselbeeren frisch|46|0.3|10.0|0.5|2.9
+Cranberries frisch|46|0.4|8.0|0.1|4.6
+Physalis / Kapstachelbeere|53|1.9|11.0|0.7|1.5
+Litschi frisch|66|0.8|16.5|0.4|1.3
+Papaya frisch|43|0.5|10.0|0.3|1.7
+Maracuja / Passionsfrucht|97|2.4|13.4|0.4|10.4
+Kaki / Sharonfrucht|70|0.6|16.0|0.2|2.5
+Drachenfrucht / Pitaya|57|1.1|11.0|0.4|3.0
+Guave|68|2.6|8.6|1.0|5.4
+Sternfrucht / Karambole|31|1.0|3.9|0.3|2.8
+Quitte|57|0.4|7.3|0.5|5.9
+Rhabarber|21|0.6|1.4|0.1|3.2
+Mirabellen frisch|63|0.7|14.0|0.2|0.9
+Reneklode / Reineclaude|56|0.8|12.0|0.1|1.6
+Honigmelone / Galiamelone|36|0.9|8.2|0.1|0.7
+Cantaloupe-Melone|34|0.8|8.2|0.2|0.9
+Nektarine frisch|44|1.1|9.0|0.3|1.7
+Aprikose frisch|43|0.9|8.5|0.1|1.5
+Kokosnuss Fruchtfleisch frisch|354|3.3|6.2|33.5|9.0
+Kokosraspeln|660|6.9|6.4|64.0|16.0
+Avocado Hass|200|2.0|1.9|20.0|6.7
+Oliven schwarz|176|1.4|1.6|17.0|3.3
+Kalamata-Oliven|230|1.5|4.0|23.0|3.0
+Apfelmus gesüßt|83|0.2|19.0|0.1|1.2
+Apfelmark / Apfelmus ohne Zucker|55|0.3|12.0|0.1|1.8
+Brokkoli gekocht|35|2.4|4.5|0.4|3.3
+Blumenkohl gekocht|23|1.8|2.4|0.3|2.3
+Romanesco|31|2.9|2.8|0.3|2.6
+Grünkohl roh|49|4.3|2.5|0.9|4.2
+Grünkohl gekocht (Glas/Dose)|60|3.0|3.0|3.5|3.5
+Wirsing|32|3.0|2.4|0.4|2.6
+Weißkohl|25|1.4|4.2|0.2|3.0
+Spitzkohl|28|1.6|4.0|0.3|2.5
+Pak Choi|13|1.5|1.2|0.2|1.0
+Mangold|20|2.1|0.7|0.3|1.6
+Spinat TK (gekocht)|23|2.6|0.6|0.3|2.2
+Rahmspinat TK|62|2.5|3.5|4.0|2.0
+Babyspinat roh|23|2.9|0.6|0.4|2.2
+Römersalat|17|1.2|1.7|0.3|2.1
+Lollo Rosso|15|1.2|1.5|0.2|1.3
+Endiviensalat|17|1.8|0.3|0.2|1.3
+Radicchio|23|1.4|2.5|0.3|1.5
+Chicorée|17|1.3|2.3|0.2|1.3
+Kresse|33|4.2|2.5|0.7|3.5
+Brunnenkresse|18|2.3|1.3|0.1|1.5
+Salatmix / Blattsalat-Mischung|17|1.4|1.8|0.2|1.6
+Kartoffeln roh|76|2.0|15.6|0.1|2.1
+Salzkartoffeln / Pellkartoffeln|72|2.0|14.8|0.1|2.0
+Ofenkartoffeln / Backkartoffel|93|2.5|19.0|0.1|2.2
+Rosmarinkartoffeln (mit Öl)|150|2.3|18.5|7.0|2.2
+Kartoffelgratin|125|3.5|10.0|8.0|1.2
+Kartoffelpuffer / Reibekuchen|200|3.0|21.0|11.5|2.0
+Rösti|170|2.5|20.0|9.0|2.0
+Kartoffelklöße / Knödel|105|2.3|22.0|0.5|1.8
+Semmelknödel|180|6.5|30.0|3.5|1.8
+Wedges / Kartoffelspalten (Ofen)|160|2.5|22.0|6.5|2.4
+Pommes frites Ofen (TK, gebacken)|170|2.8|25.0|6.0|2.5
+Süßkartoffel roh|86|1.6|20.0|0.1|3.0
+Süßkartoffel-Pommes (Ofen)|180|2.0|26.0|7.0|3.5
+Karotten gekocht|30|0.8|5.0|0.2|3.0
+Erbsen und Möhren (Dose)|50|2.8|7.0|0.4|3.5
+Erbsen (Dose, abgetropft)|68|5.0|9.5|0.4|5.0
+Zuckerschoten / Kaiserschoten|42|2.8|7.5|0.2|2.6
+Bohnen grün gekocht|31|1.8|5.0|0.2|3.2
+Bohnen grün (Dose/Glas)|22|1.2|3.0|0.1|2.4
+Dicke Bohnen / Saubohnen|88|7.6|11.0|0.6|5.4
+Edamame|121|11.9|8.9|5.2|5.2
+Sojabohnensprossen|30|3.0|4.0|0.2|1.8
+Mungbohnensprossen|30|3.0|3.5|0.2|1.8
+Paprika gelb|28|1.0|5.0|0.3|1.8
+Paprika rot gegrillt (Glas)|30|1.0|5.0|0.3|1.8
+Peperoni / Chili frisch|40|1.9|7.0|0.4|1.5
+Peperoni eingelegt|28|1.0|4.0|0.4|2.0
+Jalapeños eingelegt|28|0.9|4.0|0.6|2.6
+Gurke Salatgurke|12|0.6|1.8|0.1|0.5
+Snackgurke / Minigurke|12|0.6|1.8|0.1|0.6
+Tomaten gehackt / passiert (Dose)|24|1.2|3.9|0.2|1.2
+Tomatenmark|80|4.3|13.0|0.5|3.5
+Getrocknete Tomaten in Öl (abgetropft)|213|5.1|14.0|14.0|5.8
+Getrocknete Tomaten (ohne Öl)|258|14.0|43.5|3.0|12.3
+Rispentomaten|18|0.9|2.9|0.2|1.2
+Zucchini gegrillt / gebraten|60|1.6|2.5|4.5|1.2
+Aubergine gegrillt (mit Öl)|90|1.2|4.0|7.0|2.5
+Champignons Dose (abgetropft)|20|2.1|0.5|0.3|2.0
+Braune Champignons|22|3.1|0.5|0.3|1.5
+Pfifferlinge|15|1.6|0.2|0.5|4.7
+Steinpilze|26|3.6|0.5|0.4|6.0
+Austernpilze|33|3.3|6.1|0.4|2.3
+Shiitake-Pilze|34|2.2|6.8|0.5|2.5
+Kräuterseitlinge|35|3.3|6.1|0.4|2.3
+Zwiebeln rot|40|1.1|8.0|0.1|1.7
+Frühlingszwiebeln|32|1.8|5.0|0.2|2.6
+Schalotten|72|2.5|14.0|0.1|3.2
+Röstzwiebeln|590|6.0|42.0|44.0|5.0
+Lauch / Porree gekocht|30|1.5|3.5|0.3|2.0
+Knollensellerie|22|1.6|2.3|0.3|4.2
+Pastinaken|60|1.3|12.0|0.4|4.9
+Petersilienwurzel|40|2.3|5.6|0.5|4.2
+Schwarzwurzeln|17|1.4|1.6|0.4|18.0
+Steckrübe|35|1.1|6.0|0.2|2.9
+Topinambur|31|2.4|4.0|0.4|12.0
+Rote Bete roh|43|1.6|8.6|0.2|2.8
+Rote Bete eingelegt (Glas)|40|1.0|8.0|0.1|2.0
+Radieschen|16|1.0|2.1|0.1|1.6
+Rettich|18|0.9|2.4|0.2|2.5
+Meerrettich frisch|71|2.8|11.7|0.3|7.6
+Ingwer frisch|80|1.8|15.8|0.8|2.0
+Spargel grün|20|2.2|2.0|0.1|1.5
+Artischocke|47|3.3|10.5|0.2|5.4
+Artischockenherzen (Glas)|30|1.9|3.0|0.2|3.5
+Okra|33|1.9|7.5|0.2|3.2
+Butternut-Kürbis|45|1.0|11.7|0.1|2.0
+Kürbis gekocht|26|1.0|4.6|0.1|2.0
+Mais frisch / Zuckermais|86|3.3|16.0|1.4|2.7
+Maiskolben gekocht|96|3.4|21.0|1.5|2.4
+Mischgemüse / Buttergemüse TK|60|2.5|7.0|2.5|3.5
+Kaisergemüse TK|30|2.3|3.0|0.3|2.6
+Wokgemüse TK|35|2.0|5.0|0.4|2.5
+Ratatouille|60|1.2|5.0|4.0|1.8
+Sauerkraut (Fass/Dose)|20|1.5|0.8|0.3|2.2
+Rotkohl Glas (fertig)|60|1.4|11.0|1.0|2.0
+Gewürzgurken / Cornichons|21|0.4|4.0|0.1|1.0
+Kapern|23|2.4|1.7|0.9|3.2
+Knoblauchzehen eingelegt|135|5.0|25.0|0.5|2.0
+Gemüsebrühe (zubereitet)|4|0.2|0.5|0.1|0.0
+Petersilie frisch|36|3.0|6.3|0.8|3.3
+Basilikum frisch|23|3.2|2.7|0.6|1.6
+Schnittlauch|30|3.3|1.8|0.7|5.9
+Dill frisch|43|3.5|7.0|1.1|2.1
+Koriander frisch|23|2.1|0.9|0.5|2.8
+*Orange / Apfelsine (1 Stück)|150|71|1.5|13.8|0.3|3.3
+*Pomelo (1 ganze, geschält)|600|228|4.8|48.0|0.6|6.0
+*Pomelo (1 Spalte / Viertel)|150|57|1.2|12.0|0.2|1.5
+*Grapefruit (1 halbe)|150|63|1.2|12.8|0.2|2.4
+*Blutorange (1 Stück)|130|65|1.2|13.0|0.3|2.6
+*Birne (1 Stück, mittel)|170|97|0.7|20.4|0.2|5.3
+*Aprikose (1 Stück)|40|17|0.4|3.4|0.0|0.6
+*Nektarine (1 Stück)|140|62|1.5|12.6|0.4|2.4
+*Feige frisch (1 Stück)|50|30|0.7|6.4|0.2|1.0
+*Dattel getrocknet (1 Stück)|8|23|0.2|5.3|0.0|0.7
+*Medjool-Dattel (1 Stück)|24|66|0.4|18.0|0.0|1.6
+*Ananas (1 Scheibe)|80|44|0.4|10.0|0.1|1.1
+*Ananas (1 ganze, geschält)|900|495|4.5|108.0|1.8|12.0
+*Melone (1 Spalte Wassermelone)|300|90|1.8|20.0|0.6|1.2
+*Honigmelone (1 Spalte)|200|72|1.8|16.4|0.2|1.4
+*Kaki (1 Stück)|180|126|1.1|28.8|0.4|4.5
+*Granatapfel (1 Stück, Kerne)|180|149|3.0|24.0|2.1|7.2
+*Maracuja (1 Stück)|20|19|0.5|2.7|0.1|2.1
+*Papaya (1 halbe)|250|108|1.3|25.0|0.8|4.3
+*Physalis (1 Schale 100 g)|100|53|1.9|11.0|0.7|1.5
+*Zitrone (1 Stück, Saft)|50|11|0.2|2.5|0.1|0.1
+*Limette (1 Stück)|60|18|0.4|4.2|0.1|1.7
+*Kumquat (1 Stück)|20|14|0.4|1.9|0.2|1.3
+*Avocado (1 halbe)|80|160|1.6|1.5|16.0|5.4
+*Brokkoli (1 Kopf)|400|136|11.2|10.8|1.6|12.0
+*Blumenkohl (1 Kopf)|800|184|15.2|18.4|2.4|23.2
+*Zucchini (1 Stück)|250|50|3.0|5.5|1.0|2.8
+*Aubergine (1 Stück)|300|60|3.6|7.5|0.6|8.4
+*Paprika gelb (1 Stück)|160|45|1.6|8.0|0.5|2.9
+*Zwiebel (1 Stück, mittel)|80|22|1.0|4.0|0.1|1.4
+*Knoblauchzehe (1 Stück)|4|6|0.3|1.1|0.0|0.1
+*Champignon (1 Stück)|20|4|0.6|0.1|0.1|0.4
+*Radieschen (1 Bund)|150|24|1.5|3.2|0.2|2.4
+*Kohlrabi (1 Stück)|300|72|5.7|11.1|0.3|4.2
+*Süßkartoffel (1 Stück)|250|215|4.0|50.0|0.3|7.5
+*Kartoffel (1 groß, gekocht)|150|108|3.0|22.2|0.2|3.0
+*Kartoffelpuffer (1 Stück)|80|160|2.4|16.8|9.2|1.6
+*Kloß / Kartoffelknödel (1 Stück)|130|137|3.0|28.6|0.7|2.3
+*Semmelknödel (1 Stück)|120|216|7.8|36.0|4.2|2.2
+*Cocktailtomate (1 Stück)|15|3|0.1|0.4|0.0|0.2
+*Gewürzgurke (1 Stück)|40|8|0.2|1.6|0.0|0.4
+*Frühlingszwiebel (1 Stück)|20|6|0.4|1.0|0.0|0.5
+*Möhre / Karotte groß (1 Stück)|120|43|1.1|5.8|0.2|4.3
+*Stange Staudensellerie|40|7|0.5|0.9|0.1|0.6
+*Maiskolben roh (1 Stück)|250|215|8.3|40.0|3.5|6.8
+*Salatschale Beilagensalat (ohne Dressing)|100|17|1.3|2.0|0.2|1.5

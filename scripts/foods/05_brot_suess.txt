@@ -1,0 +1,274 @@
+@Brot & Backwaren
+Dinkelbrot|240|9.0|44.0|2.0|6.0
+Dinkelvollkornbrot|225|9.5|38.0|2.5|8.0
+Roggenbrot / Roggenvollkornbrot|200|6.5|38.0|1.2|8.5
+Sauerteigbrot|235|8.0|46.0|1.2|4.5
+Bauernbrot|225|6.5|44.0|1.2|5.5
+Sonnenblumenkernbrot|265|9.0|39.0|7.5|6.5
+Kürbiskernbrot|270|10.5|38.0|8.0|6.5
+Mehrkornbrot|245|8.5|40.0|4.5|7.0
+Eiweißbrot / Low-Carb-Brot|260|23.0|7.0|14.0|10.0
+Toastbrot Vollkorn / Sandwich-Toast|245|9.0|41.0|3.5|6.5
+Sandwichtoast American|265|8.5|47.0|4.0|3.0
+Brioche|370|8.0|50.0|14.5|2.0
+Brioche-Burgerbrötchen|300|9.0|50.0|6.5|2.5
+Burger-Brötchen (Sesam)|275|9.0|48.0|4.5|2.5
+Hot-Dog-Brötchen|270|8.5|50.0|3.5|2.5
+Ciabattabrötchen / Aufbackbrötchen|250|8.5|49.0|1.5|2.5
+Körnerbrötchen|275|10.0|42.0|6.5|6.0
+Roggenbrötchen|230|7.5|44.0|1.5|6.0
+Käsebrötchen (überbacken)|300|12.5|44.0|8.0|2.5
+Laugenstange|285|8.5|54.0|3.0|2.5
+Laugenstange mit Käse|320|11.5|47.0|9.5|2.2
+Pita / Pitabrot|275|9.0|56.0|1.2|2.2
+Naan-Brot|300|9.0|50.0|7.0|2.0
+Fladenbrot türkisch (Pide)|275|9.0|55.0|1.5|2.5
+Wraps Vollkorn|300|9.0|48.0|7.0|6.0
+Low-Carb-Wraps / Protein-Wraps|240|20.0|15.0|9.0|18.0
+Tortilla-Wraps (Weizen)|310|8.5|51.0|7.5|2.5
+Knäckebrot Roggen (Wasa-Art)|340|9.0|65.0|1.5|17.0
+Knäckebrot mit Sesam|380|11.0|57.0|9.0|15.0
+Protein-Knäckebrot|400|30.0|20.0|20.0|18.0
+Maiswaffeln|380|8.0|80.0|3.0|5.0
+Reiswaffeln mit Schokolade|490|7.0|62.0|23.0|3.5
+Grissini|410|12.0|70.0|8.5|3.5
+Cracker / Saltletts Cracker|460|9.5|67.0|16.5|3.0
+Paniermehl / Semmelbrösel|365|12.0|72.0|2.0|4.5
+Croutons|450|10.0|62.0|17.0|3.0
+Blätterteig (roh)|390|5.5|35.0|25.0|1.5
+Pizzateig (Kühlregal)|250|7.5|47.0|3.0|2.0
+Hefezopf|340|8.5|52.0|10.5|2.0
+Stollen / Christstollen|400|6.0|55.0|17.0|2.5
+Lebkuchen|360|5.5|70.0|6.0|3.5
+Butterkuchen / Streuselkuchen|380|6.0|52.0|16.0|1.5
+Bienenstich|340|5.0|40.0|17.5|1.0
+Rührkuchen / Sandkuchen|410|5.5|52.0|20.0|1.0
+Zitronenkuchen|400|5.0|54.0|18.0|0.8
+Nusskuchen|450|7.0|45.0|26.0|2.5
+Rüblitorte / Karottenkuchen|360|5.0|42.0|18.5|2.0
+Brownie|440|5.5|53.0|23.0|2.5
+Cookies (Schoko-Cookies)|490|5.5|63.0|24.0|2.5
+Mohnkuchen|330|7.0|40.0|15.0|4.5
+Quarkkuchen / Quarkstrudel|250|8.0|29.0|11.0|0.5
+Zwetschgendatschi / Pflaumenkuchen|200|3.5|30.0|7.0|1.8
+Erdbeerkuchen / Obsttorte|180|3.0|28.0|6.0|1.5
+Frankfurter Kranz|370|4.5|37.0|22.5|0.6
+Windbeutel|330|5.0|22.0|25.0|0.5
+Eclair|315|5.0|33.0|18.0|0.8
+Plunder / Plundergebäck|400|6.0|45.0|21.0|1.5
+Zimtschnecke|380|6.0|52.0|16.0|1.8
+Apfeltasche|330|4.5|38.0|17.5|1.5
+Nussschnecke|400|7.0|47.0|20.0|2.0
+Laugen-Croissant|390|8.5|44.0|19.5|2.0
+Waffeln (frisch, Waffeleisen)|310|7.0|38.0|14.5|1.0
+Pfannkuchen / Eierkuchen|190|7.5|24.0|7.0|0.8
+Crêpes (ohne Füllung)|200|6.5|26.0|7.5|0.7
+American Pancakes|230|6.5|30.0|9.5|1.0
+Protein-Pancakes (zubereitet)|180|18.0|18.0|4.0|2.0
+*Dinkelbrötchen (1 Stück, 65 g)|65|156|5.9|28.6|1.3|2.6
+*Körnerbrötchen (1 Stück, 70 g)|70|193|7.0|29.4|4.6|4.2
+*Roggenbrötchen (1 Stück, 60 g)|60|138|4.5|26.4|0.9|3.6
+*Käsebrötchen (1 Stück, 80 g)|80|240|10.0|35.2|6.4|2.0
+*Laugenstange (1 Stück, 80 g)|80|228|6.8|43.2|2.4|2.0
+*Aufbackbrötchen (1 Stück, 50 g)|50|125|4.3|24.5|0.8|1.3
+*Burger-Brötchen (1 Stück, 75 g)|75|206|6.8|36.0|3.4|1.9
+*Brioche-Burgerbrötchen (1 Stück, 60 g)|60|180|5.4|30.0|3.9|1.5
+*Hot-Dog-Brötchen (1 Stück, 55 g)|55|149|4.7|27.5|1.9|1.4
+*Pita (1 Stück, 80 g)|80|220|7.2|44.8|1.0|1.8
+*Naan (1 Stück, 90 g)|90|270|8.1|45.0|6.3|1.8
+*Scheibe Dinkelbrot (50 g)|50|120|4.5|22.0|1.0|3.0
+*Scheibe Roggenbrot (50 g)|50|100|3.3|19.0|0.6|4.3
+*Scheibe Eiweißbrot (50 g)|50|130|11.5|3.5|7.0|5.0
+*Scheibe Pumpernickel (40 g)|40|76|2.4|14.0|0.4|3.6
+*Scheibe Sandwichtoast (40 g)|40|106|3.4|18.8|1.6|1.2
+*Scheibe Baguette (30 g)|30|78|2.6|15.6|0.4|0.8
+*Maiswaffel (1 Stück, 8 g)|8|30|0.6|6.4|0.2|0.4
+*Low-Carb-Wrap (1 Stück, 40 g)|40|96|8.0|6.0|3.6|7.2
+*Tortilla-Wrap groß (1 Stück, 62 g)|62|192|5.3|31.6|4.7|1.6
+*Zimtschnecke (1 Stück, 100 g)|100|380|6.0|52.0|16.0|1.8
+*Plunderstück (1 Stück, 90 g)|90|360|5.4|40.5|18.9|1.4
+*Apfeltasche (1 Stück, 100 g)|100|330|4.5|38.0|17.5|1.5
+*Brownie (1 Stück, 60 g)|60|264|3.3|31.8|13.8|1.5
+*Cookie (1 Stück, 40 g)|40|196|2.2|25.2|9.6|1.0
+*Stück Butterkuchen (100 g)|100|380|6.0|52.0|16.0|1.5
+*Stück Bienenstich (120 g)|120|408|6.0|48.0|21.0|1.2
+*Stück Rührkuchen (80 g)|80|328|4.4|41.6|16.0|0.8
+*Stück Obstkuchen / Erdbeerkuchen (120 g)|120|216|3.6|33.6|7.2|1.8
+*Stück Pflaumenkuchen (120 g)|120|240|4.2|36.0|8.4|2.2
+*Stück Stollen (50 g)|50|200|3.0|27.5|8.5|1.3
+*Lebkuchen (1 Stück, 30 g)|30|108|1.7|21.0|1.8|1.1
+*Pfannkuchen (1 Stück, 80 g)|80|152|6.0|19.2|5.6|0.6
+*Waffel frisch (1 Herz/Stück, 60 g)|60|186|4.2|22.8|8.7|0.6
+*American Pancake (1 Stück, 50 g)|50|115|3.3|15.0|4.8|0.5
+*Windbeutel (1 Stück, 80 g)|80|264|4.0|17.6|20.0|0.4
+*Eclair (1 Stück, 70 g)|70|221|3.5|23.1|12.6|0.6
+
+@Nüsse & Snacks
+Paranüsse|690|14.0|4.0|67.0|7.5
+Pekannüsse|720|9.0|4.5|72.0|9.5
+Pinienkerne|690|14.0|4.0|68.0|3.7
+Erdnüsse naturbelassen|590|25.0|8.0|49.0|8.5
+Erdnüsse in Teigmantel (Erdnuss-Flips-Art)|510|14.0|45.0|30.0|4.0
+Erdnussflips|540|13.0|47.0|33.0|4.5
+Mandeln geröstet & gesalzen|620|24.0|5.0|54.0|12.0
+Mandeln gehobelt / gemahlen|600|24.0|5.5|52.0|12.5
+Haselnüsse gemahlen|650|15.0|6.0|62.0|8.0
+Cashewkerne geröstet & gesalzen|600|18.0|26.0|47.0|3.3
+Nussmischung / Nuss-Mix|620|18.0|11.0|54.0|7.5
+Trockenobst-Mix|300|2.5|67.0|0.5|7.0
+Edamame geröstet (Snack)|420|39.0|25.0|16.0|19.0
+Kichererbsen geröstet (Snack)|400|19.0|50.0|10.0|14.0
+Chips Paprika|530|6.0|50.0|33.0|4.0
+Chips gesalzen (Lay's/Funny-frisch-Art)|540|6.0|50.0|34.0|4.0
+Chips light / Ofenchips|440|6.5|65.0|16.0|5.0
+Linsenchips / Protein-Chips|430|20.0|55.0|14.0|6.0
+Protein-Chips (40 % Protein)|420|40.0|30.0|14.0|5.0
+Erdnusslocken / Flips|540|13.0|47.0|33.0|4.5
+Chipsfrisch-Art Ungarisch|540|6.0|52.0|33.0|4.5
+Kartoffelsticks / Chipsletten|510|6.0|57.0|28.0|3.5
+Cracker (TUC)|480|7.5|62.0|22.0|2.5
+Mini-Brezeln / Brezelchen|400|10.0|78.0|4.0|4.0
+Käsecracker / Käsegebäck|500|11.0|55.0|26.0|2.5
+Reiscracker / Reischips|410|7.0|80.0|6.0|1.0
+Nachos mit Käsesauce|330|6.0|35.0|18.5|2.5
+Popcorn ohne Fett (Heißluft)|380|12.0|64.0|4.5|14.0
+Popcorn Mikrowelle (gesalzen)|490|8.0|55.0|26.0|9.0
+Haribo Goldbären|343|6.9|77.0|0.5|0
+Haribo Color-Rado / Fruchtgummi gemischt|345|4.5|78.0|0.5|0
+Fruchtgummi vegan (z. B. Katjes)|340|0.5|78.0|0.2|2.0
+Weingummi|335|0.1|81.0|0.1|0.5
+Saure Zungen / saure Fruchtgummis|350|3.5|81.0|0.5|0
+Marshmallows / Mäusespeck|330|3.0|78.0|0.2|0
+Schaumküsse / Schokoküsse|430|4.0|67.0|16.0|0.8
+Bonbons / Hartkaramellen|390|0|96.0|0.5|0
+Kaubonbons (Maoam-Art)|400|0.5|83.0|7.5|0
+Karamellbonbons (Werther's-Art)|420|0|87.0|8.5|0
+Zuckerfreie Bonbons|240|0|96.0|0|0
+Kaugummi zuckerfrei|180|0|70.0|0|0
+Pralinen / Konfekt|520|5.0|55.0|31.0|2.0
+Marzipan|490|8.0|55.0|25.0|4.0
+Nougat|540|6.0|58.0|31.0|2.5
+Schokolade Vollmilch-Nuss|545|8.0|52.0|33.0|2.5
+Schokolade 70 % Kakao|570|9.0|32.0|42.0|11.0
+Schokolade 85 % Kakao|600|11.0|20.0|50.0|13.0
+Milka Alpenmilch|530|6.3|58.0|29.0|2.0
+Ritter Sport Vollmilch|550|8.0|51.0|34.0|2.0
+Ritter Sport Nuss-Splitter / Haselnuss|575|8.5|47.0|38.0|3.0
+Ritter Sport Joghurt|570|6.0|50.0|38.0|1.0
+Kinder Schokolade|566|8.7|53.5|35.0|0.5
+Kinder Bueno|572|8.6|49.5|37.3|2.0
+Kinder Country|560|8.5|53.0|34.5|3.0
+Kinder Riegel|566|8.7|53.5|35.0|0.5
+Duplo|560|6.0|55.0|34.0|2.0
+Hanuta|540|8.0|53.0|32.0|3.0
+Toffifee|510|6.0|58.0|28.0|1.5
+Ferrero Rocher|603|8.2|44.4|42.7|3.5
+Raffaello|625|7.0|36.0|50.0|3.5
+Mon Chéri|460|3.5|55.0|23.0|1.5
+Merci Schokolade|560|7.0|52.0|36.0|2.0
+Twix|495|4.5|65.0|24.0|1.5
+Mars|450|4.0|70.0|17.0|1.0
+Snickers|488|8.6|59.0|24.0|2.0
+Bounty|488|3.7|59.0|26.0|3.5
+Milky Way|450|4.0|72.0|16.0|0.5
+Kitkat|518|6.3|61.0|27.0|2.0
+Lion|480|5.0|67.0|21.0|2.0
+Balisto|505|7.5|57.0|27.0|3.0
+Knoppers|550|8.5|50.0|35.0|2.5
+Yogurette|570|5.0|56.0|36.0|0.5
+M&M's Schoko|480|4.6|70.0|20.0|2.5
+M&M's Peanut|510|9.0|58.0|26.0|3.0
+Smarties|470|4.5|71.0|18.0|1.5
+Schokobons|560|7.5|52.0|35.0|1.0
+Leibniz Butterkeks|435|7.5|73.0|12.0|2.5
+Leibniz Choco / Schokokeks|510|6.5|62.0|25.0|3.0
+Prinzen Rolle|480|5.5|67.0|20.5|2.5
+Oreo|480|5.0|68.0|20.0|3.0
+Hobbits / Vollkornkekse|470|7.0|64.0|20.0|6.0
+Löffelbiskuits|395|8.0|80.0|4.0|1.0
+Spekulatius|490|6.0|68.0|21.0|2.0
+Dominosteine|395|5.0|65.0|12.0|3.5
+Waffelröllchen / Eiswaffeln|430|7.0|78.0|10.0|2.0
+Manner Waffeln|520|6.0|62.0|27.0|3.5
+Russisch Brot|390|7.5|86.0|1.0|1.5
+Löffelbiskuit-Tiramisu (Fertigdessert)|290|5.0|27.0|18.0|0.5
+Fruchtschnitte / Fruchtriegel|340|3.5|70.0|4.0|7.0
+Corny Riegel (Schoko)|440|6.5|62.0|17.0|5.0
+Nussriegel|520|13.0|38.0|35.0|7.0
+Protein Bar (Esn/Barebells-Art)|360|33.0|30.0|13.0|4.0
+Barebells Protein Bar|365|36.0|36.0|14.0|3.0
+ESN Designer Bar|380|33.0|25.0|16.0|10.0
+Protein-Waffeln / Protein-Cookies|420|30.0|35.0|17.0|8.0
+Protein-Eis (z. B. Oppo, Nick's)|140|9.0|17.0|4.5|5.0
+Speiseeis Vanille (Haushaltspackung)|200|3.5|24.0|10.0|0
+Speiseeis Schokolade|220|4.0|26.0|11.0|1.0
+Ben & Jerry's|260|4.0|26.0|15.0|1.0
+Häagen-Dazs Vanilla|245|4.5|20.0|16.0|0
+Softeis|160|4.0|22.0|6.0|0
+Frozen Yogurt|125|3.5|23.0|2.0|0
+Wassereis|100|0|25.0|0|0
+Calippo|95|0|23.5|0|0
+Magnum Classic|300|3.6|28.0|19.0|1.0
+Cornetto|300|4.0|38.0|15.0|1.0
+Nogger|300|3.6|29.0|19.0|1.0
+Ed von Schleck|130|1.0|24.0|3.5|0
+*Haribo Goldbären (1 Tüte 200 g)|200|686|13.8|154.0|1.0|0
+*Haribo Goldbären (Minitüte 10 g)|10|34|0.7|7.7|0.1|0
+*Handvoll Gummibärchen (25 g)|25|86|1.7|19.3|0.1|0
+*Kinder Bueno (1 Riegel, 21,5 g)|22|123|1.8|10.6|8.0|0.4
+*Kinder Schokolade (1 Riegel, 12,5 g)|13|71|1.1|6.7|4.4|0.1
+*Kinder Country (1 Riegel, 23,5 g)|24|132|2.0|12.5|8.1|0.7
+*Duplo (1 Riegel, 18 g)|18|101|1.1|9.9|6.1|0.4
+*Hanuta (1 Stück, 22 g)|22|119|1.8|11.7|7.0|0.7
+*Knoppers (1 Stück, 25 g)|25|138|2.1|12.5|8.8|0.6
+*Toffifee (1 Stück, 8,3 g)|8|43|0.5|4.8|2.3|0.1
+*Ferrero Rocher (1 Kugel, 12,5 g)|13|75|1.0|5.6|5.3|0.4
+*Raffaello (1 Kugel, 10 g)|10|63|0.7|3.6|5.0|0.4
+*Mon Chéri (1 Stück, 10,5 g)|11|48|0.4|5.8|2.4|0.2
+*Merci (1 Riegel, 10 g)|10|56|0.7|5.2|3.6|0.2
+*Twix (1 Packung, 2 Riegel 50 g)|50|248|2.3|32.5|12.0|0.8
+*Mars (1 Riegel, 51 g)|51|230|2.0|35.7|8.7|0.5
+*Snickers (1 Riegel, 50 g)|50|244|4.3|29.5|12.0|1.0
+*Bounty (1 Packung, 57 g)|57|278|2.1|33.6|14.8|2.0
+*Milky Way (1 Riegel, 21,5 g)|22|97|0.9|15.5|3.4|0.1
+*Lion (1 Riegel, 42 g)|42|202|2.1|28.1|8.8|0.8
+*Balisto (1 Riegel, 18,5 g)|19|93|1.4|10.5|5.0|0.6
+*Yogurette (1 Riegel, 12,5 g)|13|71|0.6|7.0|4.5|0.1
+*Riegel Ritter Sport (1 Stück, 16,7 g)|17|92|1.3|8.5|5.7|0.3
+*Ritter Sport Mini (16,7 g)|17|92|1.3|8.5|5.7|0.3
+*Tafel Ritter Sport (100 g)|100|550|8.0|51.0|34.0|2.0
+*Tafel Milka (100 g)|100|530|6.3|58.0|29.0|2.0
+*Tüte M&M's (45 g)|45|216|2.1|31.5|9.0|1.1
+*Rolle Smarties (38 g)|38|179|1.7|27.0|6.8|0.6
+*Butterkeks (1 Stück, 8 g)|8|35|0.6|5.8|1.0|0.2
+*Oreo (1 Keks, 11 g)|11|53|0.6|7.5|2.2|0.3
+*Prinzenrolle (1 Keks, 10 g)|10|48|0.6|6.7|2.1|0.3
+*Spekulatius (1 Stück, 8 g)|8|39|0.5|5.4|1.7|0.2
+*Dominostein (1 Stück, 10 g)|10|40|0.5|6.5|1.2|0.4
+*Schaumkuss (1 Stück, 25 g)|25|108|1.0|16.8|4.0|0.2
+*Marshmallow (1 Stück, 7 g)|7|23|0.2|5.5|0|0
+*Praline (1 Stück, 12 g)|12|62|0.6|6.6|3.7|0.2
+*Barebells Protein Bar (1 Riegel, 55 g)|55|201|19.8|19.8|7.7|1.7
+*ESN Designer Bar (1 Riegel, 45 g)|45|171|14.9|11.3|7.2|4.5
+*Corny Riegel (1 Stück, 25 g)|25|110|1.6|15.5|4.3|1.3
+*Fruchtschnitte (1 Stück, 25 g)|25|85|0.9|17.5|1.0|1.8
+*Becher Protein-Eis (500 ml / 300 g)|300|420|27.0|51.0|13.5|15.0
+*Magnum Classic (1 Stück, 79 g)|79|237|2.8|22.1|15.0|0.8
+*Cornetto (1 Stück, 75 g)|75|225|3.0|28.5|11.3|0.8
+*Nogger (1 Stück, 75 g)|75|225|2.7|21.8|14.3|0.8
+*Calippo (1 Stück, 105 g)|105|100|0|24.7|0|0
+*Wassereis (1 Stück, 60 g)|60|60|0|15.0|0|0
+*Ed von Schleck (1 Stück, 60 g)|60|78|0.6|14.4|2.1|0
+*Kugel Softeis / Softeis Waffel (100 g)|100|160|4.0|22.0|6.0|0
+*Eiswaffel (1 Stück, 5 g)|5|22|0.4|3.9|0.5|0.1
+*Becher Ben & Jerry's (465 ml / 400 g)|400|1040|16.0|104.0|60.0|4.0
+*Tüte Popcorn Kino (mittel, 100 g)|100|490|8.0|55.0|26.0|9.0
+*Tüte Erdnussflips (125 g)|125|675|16.3|58.8|41.3|5.6
+*Handvoll Chips (30 g)|30|162|1.8|15.0|10.2|1.2
+*Packung Protein-Chips (50 g)|50|210|20.0|15.0|7.0|2.5
+*Handvoll Mandeln (25 g)|25|150|6.0|1.4|13.0|3.1
+*Handvoll Cashews (25 g)|25|150|4.5|6.5|11.8|0.8
+*Handvoll Walnüsse (25 g)|25|165|3.8|1.8|16.3|1.5
+*Handvoll Erdnüsse (25 g)|25|150|6.3|2.0|12.3|2.0
+*Handvoll Studentenfutter (30 g)|30|141|3.6|12.6|9.0|2.1
+*Walnuss (1 Stück, 5 g)|5|33|0.8|0.4|3.3|0.3

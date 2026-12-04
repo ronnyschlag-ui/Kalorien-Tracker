@@ -7,7 +7,7 @@ import { fmt, num } from '../lib/format'
 import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
-import { searchFoods } from './FoodPicker'
+import { searchFoods } from '../lib/foodSearch'
 
 interface Row {
   key: number
