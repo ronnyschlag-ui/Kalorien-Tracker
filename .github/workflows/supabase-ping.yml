@@ -1,0 +1,42 @@
+name: Supabase wach halten
+
+# Supabase pausiert kostenlose Projekte nach 7 Tagen ohne Aktivität.
+# Dieser Workflow macht einmal am Tag eine kleine echte Datenbankabfrage,
+# damit das Projekt aktiv bleibt, auch wenn die App gerade nicht genutzt wird.
+
+on:
+  schedule:
+    - cron: '17 5 * * *' # täglich ca. 6:17 Uhr deutscher Zeit (Winter)
+  workflow_dispatch:
+
+permissions:
+  actions: write # nötig, damit sich der Workflow selbst aktiv hält (siehe unten)
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datenbank anfragen
+        env:
+          # Gleiche öffentliche Werte wie in src/config.ts (kein Geheimnis).
+          SUPABASE_URL: https://ymigdiqthuystloxgeij.supabase.co
+          SUPABASE_KEY: sb_publishable_FrQy-XUUtZQEWhSujkLfEg_KlsdoM3l
+        run: |
+          # Echte Abfrage auf eine Tabelle (dank Row Level Security kommt
+          # ohne Anmeldung eine leere Liste zurück, die Datenbank arbeitet aber).
+          status=$(curl -sS -o body.txt -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/foods?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY")
+          echo "HTTP-Status: $status"
+          head -c 300 body.txt; echo
+          if [ "$status" != "200" ]; then
+            echo "::error::Supabase hat nicht mit 200 geantwortet (eventuell schon pausiert?)"
+            exit 1
+          fi
+
+      - name: Workflow aktiv halten
+        # GitHub schaltet geplante Workflows nach 60 Tagen ohne Änderungen im
+        # Repo ab. Das erneute "Aktivieren" setzt diesen Zähler zurück.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/supabase-ping.yml/enable"
