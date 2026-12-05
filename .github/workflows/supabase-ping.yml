@@ -22,14 +22,17 @@ jobs:
           SUPABASE_URL: https://ymigdiqthuystloxgeij.supabase.co
           SUPABASE_KEY: sb_publishable_FrQy-XUUtZQEWhSujkLfEg_KlsdoM3l
         run: |
-          # Echte Abfrage auf eine Tabelle (dank Row Level Security kommt
-          # ohne Anmeldung eine leere Liste zurück, die Datenbank arbeitet aber).
+          # Echte Abfrage auf eine Tabelle. Ohne Anmeldung verweigert die
+          # Datenbank selbst den Zugriff (Fehler 42501). Diese Antwort kommt
+          # direkt von Postgres, die Datenbank war also aktiv. Das reicht.
           status=$(curl -sS -o body.txt -w '%{http_code}' \
             "$SUPABASE_URL/rest/v1/foods?select=id&limit=1" \
             -H "apikey: $SUPABASE_KEY")
           echo "HTTP-Status: $status"
           head -c 300 body.txt; echo
-          if [ "$status" != "200" ]; then
+          if [ "$status" = "200" ] || grep -q '"42501"' body.txt; then
+            echo "Datenbank hat geantwortet. Alles gut."
+          else
             echo "::error::Supabase hat nicht mit 200 geantwortet (eventuell schon pausiert?)"
             exit 1
           fi
