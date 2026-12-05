@@ -19,6 +19,13 @@ export const MET: Record<string, number> = {
   Walking: 3.8,
   Wandern: 6,
   Yoga: 2.5,
+  // EMS mit eigenem Anzug (z. B. Eagle Fit) zu Hause, eher moderat
+  'EMS-Training': 4,
+}
+
+/** übliche Dauer, wird beim Antippen der Sportart vorausgefüllt (wenn Dauer leer) */
+export const DEFAULT_MINUTES: Record<string, number> = {
+  'EMS-Training': 20,
 }
 
 export const INTENSITY = { locker: 0.8, normal: 1, intensiv: 1.25 } as const

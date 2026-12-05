@@ -190,6 +190,7 @@ export const MAIN_SPORTS = [
   'Schwimmen',
   'Nordic Walking',
   'Angeln (Boot, stehend)',
+  'EMS-Training',
 ]
 
 export const SPORT_TYPES = [...MAIN_SPORTS, 'Walking', 'Wandern', 'Yoga', 'Sonstiges']

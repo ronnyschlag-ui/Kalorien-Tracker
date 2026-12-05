@@ -16,7 +16,7 @@ import VoiceFoodDialog from './VoiceFoodDialog'
 import BarcodeDialog from './BarcodeDialog'
 import PhotoFoodDialog from './PhotoFoodDialog'
 import { readSport } from '../lib/ai'
-import { bmrShare, estimateSportKcal, INTENSITY, joinPolarNote, metFor, splitPolarNote, type Intensity } from '../lib/sport'
+import { bmrShare, DEFAULT_MINUTES, estimateSportKcal, INTENSITY, joinPolarNote, metFor, splitPolarNote, type Intensity } from '../lib/sport'
 import { supabase } from '../lib/backend'
 
 function defaultMeal(): string {
@@ -534,7 +534,14 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
       <div className="stack">
         <div className="chips">
           {MAIN_SPORTS.map((t) => (
-            <button key={t} className={'chip' + (type === t ? ' on' : '')} onClick={() => setType(t)}>
+            <button
+              key={t}
+              className={'chip' + (type === t ? ' on' : '')}
+              onClick={() => {
+                setType(t)
+                if (!dur.trim() && DEFAULT_MINUTES[t]) setDur(String(DEFAULT_MINUTES[t]))
+              }}
+            >
               {t}
             </button>
           ))}
