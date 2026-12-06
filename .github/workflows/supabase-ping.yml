@@ -6,7 +6,9 @@ name: Supabase wach halten
 
 on:
   schedule:
-    - cron: '17 5 * * *' # täglich ca. 6:17 Uhr deutscher Zeit (Winter)
+    # Zweimal täglich, falls GitHub einen geplanten Lauf auslässt.
+    - cron: '17 5 * * *' # ca. 6:17 Uhr deutscher Zeit (Winter)
+    - cron: '17 17 * * *' # ca. 18:17 Uhr deutscher Zeit (Winter)
   workflow_dispatch:
 
 permissions:
