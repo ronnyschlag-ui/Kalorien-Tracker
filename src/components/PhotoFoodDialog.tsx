@@ -8,12 +8,15 @@ import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
+import { DD_GROUPS, DD_ITEMS, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
 interface Row {
   key: number
   ai: AiFoodItem
-  /** 'ai' = KI-Werte übernehmen, sonst id aus der Datenbank */
+  /** 'ai' = KI-Werte übernehmen, 'dd:<nr>' = Dean & David-Portion, sonst id aus der Datenbank */
   choice: string
+  /** passende Dean & David-Zutat (Index in DD_ITEMS) */
+  dd: number | null
   candidates: string[]
   amount: string
   on: boolean
@@ -26,6 +29,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   const [rows, setRows] = useState<Row[] | null>(null)
   const [hint, setHint] = useState('')
   const [err, setErr] = useState<string | null>(null)
+  const [ddMode, setDdMode] = useState(false)
   const preview = useMemo(() => URL.createObjectURL(file), [file])
   const byId = useMemo(() => new Map(d.foods.map((f) => [f.id, f])), [d.foods])
 
@@ -38,7 +42,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         setRows(
           r.items.map((ai, i) => {
             const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
-            return { key: i, ai, choice: 'ai', candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
+            return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
           }),
         )
       })
@@ -54,6 +58,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   function itemOf(r: Row): TemplateItem | null {
     const a = num(r.amount) ?? 0
     if (a <= 0) return null
+    if (r.choice.startsWith('dd:')) return ddItem(DD_ITEMS[Number(r.choice.slice(3))], a, d.foods)
     if (r.choice === 'ai') {
       const f = r.ai.menge > 0 ? a / r.ai.menge : 1
       const k = (v: number) => Math.round(v * f * 10) / 10
@@ -65,6 +70,10 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   }
 
   function choose(r: Row, choice: string) {
+    if (choice.startsWith('dd:')) {
+      const it = DD_ITEMS[Number(choice.slice(3))]
+      return update(r.key, { choice, amount: String(ddPortions(it, r.ai.menge, r.ai.einheit)).replace('.', ',') })
+    }
     if (choice === 'ai') return update(r.key, { choice, amount: String(r.ai.menge).replace('.', ',') })
     const f = byId.get(choice)!
     const amt = amountFor({ text: '', amount: r.ai.menge, unit: r.ai.einheit === 'Stück' ? 'stk' : r.ai.einheit, unitWord: null, query: '', size: null }, f)
@@ -86,6 +95,47 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
     update(r.key, { ai: { ...r.ai, kcal: k * f } })
   }
 
+  /** Zeile für eine Dean & David-Zutat ohne KI-Erkennung */
+  const ddRow = (i: number, key: number): Row => {
+    const it: DDItem = DD_ITEMS[i]
+    return {
+      key,
+      ai: { name: it.name, menge: it.grams, einheit: 'g', kcal: it.kcal, eiweiss_g: it.protein, kohlenhydrate_g: it.carbs, fett_g: it.fat, ballaststoffe_g: it.fiber, sicherheit: 'hoch' },
+      choice: `dd:${i}`,
+      dd: i,
+      candidates: [],
+      amount: '1',
+      on: true,
+      q: '',
+    }
+  }
+
+  /** Dean & David-Modus: erkannte Zutaten auf die offiziellen Portionswerte umstellen */
+  function toggleDD() {
+    const on = !ddMode
+    setDdMode(on)
+    setRows((rs) => {
+      let next = rs!.map((r) => {
+        if (r.dd == null) return r
+        if (on) return { ...r, choice: `dd:${r.dd}`, amount: String(ddPortions(DD_ITEMS[r.dd], r.ai.menge, r.ai.einheit)).replace('.', ',') }
+        return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: String(r.ai.menge).replace('.', ',') } : r
+      })
+      // Blattsalatmix ist in jeder Bowl enthalten
+      const salad = DD_ITEMS.findIndex((x) => x.name === 'Blattsalatmix')
+      if (on && !next.some((r) => r.dd === salad)) next = [ddRow(salad, Math.max(0, ...next.map((r) => r.key)) + 1), ...next]
+      return next
+    })
+  }
+
+  /** Dean & David-Zutat antippen: Zeile hinzufügen bzw. wieder einschalten */
+  function addDD(i: number) {
+    setRows((rs) => {
+      const ex = rs!.find((r) => r.choice === `dd:${i}`)
+      if (ex) return rs!.map((r) => (r === ex ? { ...r, on: true, amount: r.on ? String((num(r.amount) ?? 0) + 1).replace('.', ',') : r.amount } : r))
+      return [...rs!, ddRow(i, Math.max(0, ...rs!.map((r) => r.key)) + 1)]
+    })
+  }
+
   const items = (rows ?? []).filter((r) => r.on).map(itemOf).filter((x): x is TemplateItem => !!x)
   const total = items.reduce((s, i) => s + i.kcal, 0)
 
@@ -101,7 +151,13 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         <img src={preview} alt="" className="photo-preview" />
         {!rows && !err && <p className="center muted">KI schätzt … (ca. 5–15 Sekunden)</p>}
         {err && <p className="warn">{err}</p>}
-        {rows && rows.length === 0 && <p>Keine Lebensmittel erkannt. {hint}</p>}
+        {rows && rows.length === 0 && !ddMode && <p>Keine Lebensmittel erkannt. {hint}</p>}
+        {rows && (
+          <button className={'btn' + (ddMode ? ' primary' : '')} onClick={toggleDD}>
+            🥗 {ddMode ? 'Dean & David-Werte aktiv (tippen zum Ausschalten)' : 'Das ist eine Dean & David Bowl / Salat'}
+          </button>
+        )}
+        {ddMode && <p className="muted small">Werte pro Portion aus der offiziellen Dean &amp; David-Nährwertübersicht (08/2026). „Gurken extra“ mit Anzahl 1 im Warenkorb = 1 Portion. Fehlt eine Zutat, unten antippen.</p>}
         {rows?.map((r) => {
           const it = itemOf(r)
           const f = r.choice !== 'ai' ? byId.get(r.choice) : null
@@ -115,6 +171,11 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
                 <b className="nowrap">{it ? fmt(it.kcal) + ' kcal' : ''}</b>
               </div>
               <select value={r.choice} onChange={(e) => choose(r, e.target.value)}>
+                {r.dd != null && (
+                  <option value={`dd:${r.dd}`}>
+                    Dean &amp; David: {DD_ITEMS[r.dd].name} (1 Portion ≈ {DD_ITEMS[r.dd].grams} g, {DD_ITEMS[r.dd].kcal} kcal)
+                  </option>
+                )}
                 <option value="ai">
                   KI-Schätzung ({fmt(r.ai.kcal)} kcal für {fmt(r.ai.menge)} {r.ai.einheit})
                 </option>
@@ -140,7 +201,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
                 </div>
               )}
               <div className="row">
-                <label className="grow small">Menge ({f ? (f.unit === 'g' ? 'Gramm' : 'Stück') : r.ai.einheit === 'Stück' ? 'Stück' : r.ai.einheit})</label>
+                <label className="grow small">Menge ({r.choice.startsWith('dd:') ? `Portionen à ${DD_ITEMS[Number(r.choice.slice(3))].grams} g` : f ? (f.unit === 'g' ? 'Gramm' : 'Stück') : r.ai.einheit === 'Stück' ? 'Stück' : r.ai.einheit})</label>
                 <input inputMode="decimal" className="w120" value={r.amount} onChange={(e) => update(r.key, { amount: e.target.value })} />
               </div>
               {r.choice === 'ai' && it && (
@@ -152,6 +213,25 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
             </div>
           )
         })}
+        {ddMode && rows && (
+          <div className="stack">
+            <b className="small">Zutat ergänzen (+1 Portion pro Tipp)</b>
+            {DD_GROUPS.map((g) => (
+              <div key={g}>
+                <span className="muted small">{g}</span>
+                <div className="chips">
+                  {DD_ITEMS.map((it, i) =>
+                    it.group === g ? (
+                      <button key={i} className={'chip' + (rows.some((r) => r.on && r.choice === `dd:${i}`) ? ' on' : '')} onClick={() => addDD(i)}>
+                        {it.name.replace(/^Dressing /, '')} · {it.kcal}
+                      </button>
+                    ) : null,
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
         {hint && rows && rows.length > 0 && <p className="muted small">💡 {hint}</p>}
         {rows && rows.length > 0 && (
           <>

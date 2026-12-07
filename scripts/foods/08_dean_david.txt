@@ -1,0 +1,47 @@
+# Dean & David „Mix Your Own“ (Salad-/Bowlbar), offizielle Nährwertübersicht 08/2026.
+# kcal und Makros pro Portion laut D&D; Portionsgewicht = kcal pro Portion ÷ kcal pro 100 g; Ballaststoffe geschätzt (nicht in der Tabelle).
+@Restaurant - Dean & David
+*Dean & David Blattsalatmix (1 Portion)|100|20|1.4|2.8|0.3|1.5
+*Dean & David Quinoa-Vollkornreis (1 Portion)|200|241|6.4|46.4|3.0|5.0
+*Dean & David Jasmin-Duftreis (1 Portion)|200|330|6.5|74.0|0.6|0.8
+*Dean & David Hähnchen-Filetstreifen (Chicken) (1 Portion)|85|105|15.2|2.4|3.8|0.0
+*Dean & David Räucherlachs (Lachs) (1 Portion)|60|108|12.7|1.2|5.9|0.0
+*Dean & David Rinderstreifen (Rind) (1 Portion)|85|136|13.6|0.8|8.4|0.0
+*Dean & David planted.chicken (1 Portion)|85|179|16.8|1.8|10.8|4.1
+*Dean & David Falafel (1 Portion)|85|195|5.5|19.7|10.3|4.4
+*Dean & David Halloumi (1 Portion)|85|293|19.5|1.9|23.1|0.0
+*Dean & David Freilandei (1 Portion)|40|63|5.3|0.2|4.5|0.0
+*Dean & David Schafskäse (1 Portion)|50|135|7.9|0.4|11.4|0.0
+*Dean & David Ziegenkäse (1 Portion)|60|175|12.0|0.6|13.8|0.0
+*Dean & David Italian Hardcheese Flakes (1 Portion)|15|57|4.7|0.1|4.2|0.0
+*Dean & David Edamame (1 Portion)|30|40|4.2|1.5|1.8|1.5
+*Dean & David Rote Bete (1 Portion)|50|21|0.7|3.6|0.2|1.2
+*Dean & David Rotkohl mariniert (1 Portion)|30|13|0.5|1.0|0.7|0.8
+*Dean & David Gurken (1 Portion)|35|4|0.2|0.5|0.1|0.2
+*Dean & David Karotten (1 Portion)|30|10|0.2|2.0|0.1|0.8
+*Dean & David Paprika (1 Portion)|20|6|0.2|1.0|0.1|0.4
+*Dean & David Kirschtomaten (1 Portion)|40|8|0.4|1.2|0.0|0.5
+*Dean & David Frühlingszwiebeln (1 Portion)|11|5|0.1|0.9|0.0|0.3
+*Dean & David Avocado (1 Portion)|25|35|0.4|0.9|3.1|1.7
+*Dean & David Kürbis (1 Portion)|85|38|0.8|4.2|1.7|1.3
+*Dean & David Grillgemüse (1 Portion)|85|77|3.1|7.7|3.6|1.7
+*Dean & David Süßkartoffel Chunks (1 Portion)|85|130|1.6|18.8|5.3|2.5
+*Dean & David Roast Potatoes (1 Portion)|85|136|2.3|18.3|5.3|1.8
+*Dean & David Mango (1 Portion)|50|30|0.3|6.3|0.3|0.8
+*Dean & David Birne (1 Portion)|50|29|0.3|6.2|0.2|1.6
+*Dean & David Weintrauben (1 Portion)|50|35|0.4|7.6|0.2|0.5
+*Dean & David Granatapfelkerne (1 Portion)|11|8|0.1|1.6|0.1|0.4
+*Dean & David Cranberries (1 Portion)|30|49|0.0|11.6|0.1|1.5
+*Dean & David Walnüsse (1 Portion)|15|99|2.2|2.1|9.6|1.0
+*Dean & David Erdnüsse (1 Portion)|15|93|4.1|1.4|7.7|1.3
+*Dean & David Kürbis-Sonnenblumenkern-Mix (1 Portion)|10|64|2.5|0.4|5.7|0.6
+*Dean & David Croûtons (1 Portion)|15|61|1.8|9.8|1.5|0.4
+*Dean & David Crunchy Onions (1 Portion)|10|59|0.6|4.0|4.4|0.3
+*Dean & David Hummus (1 Portion)|40|83|2.2|6.4|5.6|2.4
+*Dean & David Miso Mayo (1 Portion)|20|107|0.3|1.4|11.1|0.0
+*Dean & David Oliventapenade (1 Portion)|10|35|0.2|0.1|3.6|0.3
+*Dean & David Dressing Caesar (1 Portion)|80|234|1.2|5.4|23.2|0.0
+*Dean & David Dressing Rucola (1 Portion)|80|292|0.9|10.7|27.3|0.2
+*Dean & David Dressing Tahini Lemon (1 Portion)|80|182|3.4|6.1|15.5|1.5
+*Dean & David Dressing Honey Mustard (1 Portion)|80|384|0.6|8.8|38.4|0.4
+*Dean & David Dressing Balsamico-Ahorn (1 Portion)|80|229|0.4|8.8|20.8|0.0
