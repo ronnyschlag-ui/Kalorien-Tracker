@@ -30,6 +30,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   const [hint, setHint] = useState('')
   const [err, setErr] = useState<string | null>(null)
   const [ddMode, setDdMode] = useState(false)
+  /** Gewogenes Gesamtgewicht (Waage) und Gewicht der Schale */
+  const [weight, setWeight] = useState('')
+  const [tare, setTare] = useState(() => localStorage.getItem('foto_schale_g') ?? '20')
   const preview = useMemo(() => URL.createObjectURL(file), [file])
   const byId = useMemo(() => new Map(d.foods.map((f) => [f.id, f])), [d.foods])
 
@@ -43,12 +46,19 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
           const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
           return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
         })
-        // Dean & David automatisch erkennen: Warenkorb-Screenshot („… extra“, „Bowlbar“) oder fast nur Bowlbar-Zutaten
+        // Dean & David nur bei eindeutigem Hinweis automatisch (Warenkorb-Screenshot der D&D-App).
+        // Gleiche Zutaten gibt es auch an anderen Salatbars, daher sonst nur per Knopf.
         const text = (r.hinweis + ' ' + r.items.map((x) => x.name).join(' ')).toLowerCase()
-        const hits = rs.filter((x) => x.dd != null).length
-        const auto = hits > 0 && (/dean|david|bowlbar|salatbar|\bextra\b/.test(text) || (hits >= 4 && hits / rs.length >= 0.6))
+        const extras = r.items.filter((x) => /\bextra\b/i.test(x.name)).length
+        const auto = rs.some((x) => x.dd != null) && (/dean|david|bowlbar/.test(text) || extras >= 3)
         setDdMode(auto)
-        setRows(auto ? applyDD(rs, true) : rs)
+        let start = auto ? applyDD(rs, true) : rs
+        // Waage auf dem Foto abgelesen: Gewicht übernehmen und verteilen
+        if (r.waage_g && r.waage_g > 0) {
+          setWeight(String(Math.round(r.waage_g)))
+          start = distribute(start, r.waage_g - (num(tare) ?? 0))
+        }
+        setRows(start)
       })
       .catch((e: Error) => alive && setErr(e.message))
     return () => {
@@ -56,6 +66,32 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file])
+
+  /** Gramm einer Zeile (für die Gewichtsverteilung); null = nicht in Gramm */
+  function gramsOf(r: Row): number | null {
+    const a = num(r.amount) ?? 0
+    if (r.choice.startsWith('dd:')) return a * DD_ITEMS[Number(r.choice.slice(3))].grams
+    if (r.choice === 'ai') return r.ai.einheit === 'Stück' ? null : a
+    const f = byId.get(r.choice)
+    if (!f) return null
+    return f.unit === 'g' ? a : f.grams ? a * f.grams : null
+  }
+  /** Ist die Menge dieser Zeile frei in Gramm verteilbar? (D&D-Portionen und Stück bleiben fest) */
+  const scalable = (r: Row) => r.on && !r.choice.startsWith('dd:') && (r.choice === 'ai' ? r.ai.einheit !== 'Stück' : byId.get(r.choice)?.unit === 'g')
+
+  /** Nettogewicht anteilig auf die Zutaten verteilen (Verhältnis der KI-Schätzung bleibt) */
+  function distribute(rs: Row[], net: number): Row[] {
+    const fixed = rs.filter((r) => r.on && !scalable(r)).reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
+    const sc = rs.filter(scalable)
+    const sum = sc.reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
+    const rest = net - fixed
+    if (!(sum > 0) || !(rest > 0)) return rs
+    const k = rest / sum
+    return rs.map((r) => (scalable(r) ? { ...r, amount: String(Math.max(1, Math.round((num(r.amount) ?? 0) * k))) } : r))
+  }
+
+  const netWeight = Math.max(0, (num(weight) ?? 0) - (num(tare) ?? 0))
+  const sumGrams = (rows ?? []).filter((r) => r.on).reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
 
   const update = (key: number, patch: Partial<Row>) => setRows((rs) => rs!.map((r) => (r.key === key ? { ...r, ...patch } : r)))
 
@@ -225,6 +261,33 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
             </div>
           )
         })}
+        {rows && rows.length > 0 && (
+          <div className="voice-row">
+            <b className="small">⚖️ Gewogen? Gewicht eintragen, die App verteilt es auf die Zutaten</b>
+            <div className="row">
+              <label className="grow small">Waage zeigt (g)</label>
+              <input inputMode="decimal" className="w120" placeholder="z. B. 760" value={weight} onChange={(e) => setWeight(e.target.value)} />
+            </div>
+            <div className="row">
+              <label className="grow small">davon Schale/Teller (g)</label>
+              <input
+                inputMode="decimal"
+                className="w120"
+                value={tare}
+                onChange={(e) => {
+                  setTare(e.target.value)
+                  localStorage.setItem('foto_schale_g', e.target.value)
+                }}
+              />
+            </div>
+            {netWeight > 0 && (
+              <button className="btn primary" onClick={() => setRows((rs) => distribute(rs!, netWeight))}>
+                {fmt(netWeight)} g Essen auf die Zutaten verteilen (bisher {fmt(Math.round(sumGrams))} g)
+              </button>
+            )}
+            <p className="muted small">Tipp: Schale vorher auf der Waage mit TARE auf 0 stellen, dann hier 0 bei Schale eintragen. Pappschale Salatbar ca. 20 g.</p>
+          </div>
+        )}
         {ddMode && rows && (
           <div className="stack">
             <b className="small">Zutat ergänzen (+1 Portion pro Tipp)</b>

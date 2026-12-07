@@ -21,8 +21,9 @@ const str = { anyOf: [{ type: 'string' }, { type: 'null' }] }
 const FOOD_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['items', 'hinweis'],
+  required: ['items', 'hinweis', 'waage_g'],
   properties: {
+    waage_g: { ...num, description: 'Gewicht in Gramm, wenn eine Küchenwaage mit Anzeige im Bild zu sehen ist, sonst null' },
     items: {
       type: 'array',
       items: {
@@ -67,6 +68,7 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Schätze die Menge realistisch anhand von Tellergröße, Besteck und typischen Portionen. Sichtbares Öl, Butter und Soßen mit einrechnen.
 - Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
+- Ist eine Küchenwaage mit Anzeige zu sehen, trage den angezeigten Wert in waage_g ein. Die Mengen aller Komponenten sollen dann zusammen etwa diesem Gewicht minus Schale/Teller entsprechen (Pappschale ca. 20 g, Teller ca. 400 g, falls nicht tariert).
 - Ist kein Essen zu sehen, gib eine leere Liste zurück und erkläre es im Hinweis.`
 
 const SPORT_PROMPT = `Das Bild ist ein Screenshot einer Trainingseinheit (z. B. Polar Flow, Garmin, Apple Health).

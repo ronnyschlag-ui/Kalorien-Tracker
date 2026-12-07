@@ -15,6 +15,8 @@ export interface AiFoodItem {
 export interface AiFoodResult {
   items: AiFoodItem[]
   hinweis: string
+  /** Gewicht von einer sichtbaren Küchenwaage (erst ab neuer Version der KI-Funktion) */
+  waage_g?: number | null
 }
 export interface AiSportResult {
   sportart: string
