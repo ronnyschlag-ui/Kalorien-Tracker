@@ -39,12 +39,16 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       .then((r) => {
         if (!alive) return
         setHint(r.hinweis)
-        setRows(
-          r.items.map((ai, i) => {
-            const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
-            return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
-          }),
-        )
+        const rs: Row[] = r.items.map((ai, i) => {
+          const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
+          return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
+        })
+        // Dean & David automatisch erkennen: Warenkorb-Screenshot („… extra“, „Bowlbar“) oder fast nur Bowlbar-Zutaten
+        const text = (r.hinweis + ' ' + r.items.map((x) => x.name).join(' ')).toLowerCase()
+        const hits = rs.filter((x) => x.dd != null).length
+        const auto = hits > 0 && (/dean|david|bowlbar|salatbar|\bextra\b/.test(text) || (hits >= 4 && hits / rs.length >= 0.6))
+        setDdMode(auto)
+        setRows(auto ? applyDD(rs, true) : rs)
       })
       .catch((e: Error) => alive && setErr(e.message))
     return () => {
@@ -114,17 +118,19 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   function toggleDD() {
     const on = !ddMode
     setDdMode(on)
-    setRows((rs) => {
-      let next = rs!.map((r) => {
-        if (r.dd == null) return r
-        if (on) return { ...r, choice: `dd:${r.dd}`, amount: String(ddPortions(DD_ITEMS[r.dd], r.ai.menge, r.ai.einheit)).replace('.', ',') }
-        return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: String(r.ai.menge).replace('.', ',') } : r
-      })
-      // Blattsalatmix ist in jeder Bowl enthalten
-      const salad = DD_ITEMS.findIndex((x) => x.name === 'Blattsalatmix')
-      if (on && !next.some((r) => r.dd === salad)) next = [ddRow(salad, Math.max(0, ...next.map((r) => r.key)) + 1), ...next]
-      return next
+    setRows((rs) => applyDD(rs!, on))
+  }
+
+  function applyDD(rs: Row[], on: boolean): Row[] {
+    let next = rs.map((r) => {
+      if (r.dd == null) return r
+      if (on) return { ...r, choice: `dd:${r.dd}`, amount: String(ddPortions(DD_ITEMS[r.dd], r.ai.menge, r.ai.einheit)).replace('.', ',') }
+      return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: String(r.ai.menge).replace('.', ',') } : r
     })
+    // Blattsalatmix ist in jeder Bowl enthalten
+    const salad = DD_ITEMS.findIndex((x) => x.name === 'Blattsalatmix')
+    if (on && !next.some((r) => r.dd === salad)) next = [ddRow(salad, Math.max(0, ...next.map((r) => r.key)) + 1), ...next]
+    return next
   }
 
   /** Dean & David-Zutat antippen: Zeile hinzufügen bzw. wieder einschalten */
@@ -153,8 +159,8 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         {err && <p className="warn">{err}</p>}
         {rows && rows.length === 0 && !ddMode && <p>Keine Lebensmittel erkannt. {hint}</p>}
         {rows && (
-          <button className={'btn' + (ddMode ? ' primary' : '')} onClick={toggleDD}>
-            🥗 {ddMode ? 'Dean & David-Werte aktiv (tippen zum Ausschalten)' : 'Das ist eine Dean & David Bowl / Salat'}
+          <button className={'btn' + (ddMode ? '' : ' primary')} onClick={toggleDD}>
+            {ddMode ? '✓ Dean & David-Werte aktiv (tippen zum Ausschalten)' : '🥗 Das ist von Dean & David: offizielle Werte nehmen'}
           </button>
         )}
         {ddMode && <p className="muted small">Werte pro Portion aus der offiziellen Dean &amp; David-Nährwertübersicht (08/2026). „Gurken extra“ mit Anzahl 1 im Warenkorb = 1 Portion. Fehlt eine Zutat, unten antippen.</p>}
@@ -166,7 +172,13 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
               <div className="row-between">
                 <label className="small">
                   <input type="checkbox" checked={r.on} onChange={(e) => update(r.key, { on: e.target.checked })} /> <b>{r.ai.name}</b>{' '}
-                  <span className={'conf ' + r.ai.sicherheit}>{r.ai.sicherheit === 'hoch' ? 'sicher' : r.ai.sicherheit === 'mittel' ? 'ungefähr' : 'unsicher'}</span>
+                  {r.choice.startsWith('dd:') ? (
+                    <span className="conf hoch">offiziell D&amp;D</span>
+                  ) : r.choice === 'ai' ? (
+                    <span className={'conf ' + r.ai.sicherheit}>{r.ai.sicherheit === 'hoch' ? 'sicher' : r.ai.sicherheit === 'mittel' ? 'ungefähr' : 'unsicher'}</span>
+                  ) : (
+                    <span className="conf hoch">Datenbank</span>
+                  )}
                 </label>
                 <b className="nowrap">{it ? fmt(it.kcal) + ' kcal' : ''}</b>
               </div>
