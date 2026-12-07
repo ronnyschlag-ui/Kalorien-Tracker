@@ -257,7 +257,11 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
             <button className="btn primary" onClick={addAll} disabled={!items.length}>
               {items.length} Einträge hinzufügen ({fmt(total)} kcal)
             </button>
-            <p className="muted small">Die Mengen sind Schätzungen. Bitte kurz prüfen und bei Bedarf anpassen.</p>
+            <p className="muted small">
+              {ddMode
+                ? 'Mit „offiziell D&D“ markierte Zeilen nutzen die Werte aus der Dean & David-Nährwertübersicht (1 = eine Portion). Nur Zeilen ohne diese Markierung sind KI-Schätzungen.'
+                : 'Die Mengen sind Schätzungen. Bitte kurz prüfen und bei Bedarf anpassen.'}
+            </p>
           </>
         )}
       </div>
