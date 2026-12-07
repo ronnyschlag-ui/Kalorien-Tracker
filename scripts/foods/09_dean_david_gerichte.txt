@@ -1,0 +1,110 @@
+# Dean & David Gerichte, offizielle Nährwertübersicht 08/2026 (Werte pro Portion).
+# Portionsgewicht = kcal pro Portion ÷ kcal pro 100 g; Ballaststoffe grob geschätzt (nicht in der Tabelle).
+@Restaurant - Dean & David
+*Dean & David Side Salad (50 g, ohne Dressing)|50|11|0.6|1.8|0.1|1
+*Dean & David Salat Good Greens (300 g, ohne Dressing)|300|309|7.0|32.8|16.1|5
+*Dean & David Salat Falafel Tahini (400 g, ohne Dressing)|400|453|13.3|46.6|21.9|5
+*Dean & David Salat Paris (245 g, ohne Dressing)|245|335|16.2|14.0|23.9|5
+*Dean & David Salat Avocado Halloumi (305 g, ohne Dressing)|305|367|21.9|9.0|26.6|5
+*Dean & David Salat Big Easy Beef (290 g, ohne Dressing)|290|309|23.8|10.4|18.3|5
+*Dean & David Salat Caesar Chicken (295 g, ohne Dressing)|295|312|28.8|16.5|14.3|5
+*Dean & David Salat planted. Caesar Chicken (295 g, ohne Dressing)|295|387|30.4|15.8|21.4|5
+*Dean & David Salat Chicken Vitality (345 g, ohne Dressing)|345|400|32.8|8.9|25.8|5
+*Dean & David Salat planted. Chicken Vitality (345 g, ohne Dressing)|345|474|34.4|8.2|32.8|5
+*Dean & David Salat Salmon Spring (340 g, ohne Dressing)|340|443|27.2|24.3|25.6|5
+@Restaurant - Dean & David
+*Dean & David Salmon Avocado Bowl (490 g)|490|806|27.0|69.0|45.5|8
+*Dean & David California Poke Bowl (515 g)|515|1023|22.9|95.7|60.4|8
+*Dean & David Japanese Beef Bowl (540 g)|540|1053|27.1|92.0|63.2|8
+*Dean & David Crunchy Chicken Bowl (535 g)|535|785|29.0|74.6|39.8|8
+*Dean & David Crunchy planted.chicken Bowl (535 g)|535|860|30.6|74.0|46.9|8
+*Dean & David Chicken Teriyaki Bowl (505 g)|505|680|24.8|94.3|21.7|8
+*Dean & David planted.chicken Teriyaki Bowl (505 g)|505|754|26.4|93.7|28.7|8
+*Dean & David Avocado Chicken Bowl (490 g)|490|571|23.3|58.7|26.4|8
+*Dean & David Avocado planted.chicken Bowl (490 g)|490|645|24.9|58.1|33.4|8
+*Dean & David Vegan Falafel Bowl (535 g)|535|696|15.5|75.4|35.5|8
+*Dean & David Veggie Buddha Bowl (560 g)|560|883|19.6|90.2|48.3|8
+*Dean & David Black Rice Crunchy Chicken Bowl (465 g)|465|734|27.2|71.2|36.5|8
+*Dean & David Black Rice Salmon Avocado Bowl (425 g)|425|782|25.3|65.6|45.2|8
+*Dean & David Vegan Falafel Bulgur Bowl (480 g)|480|677|17.7|71.7|33.6|8
+*Dean & David Veggie Buddha Bulgur Bowl (490 g)|490|831|20.6|84.2|44.6|8
+*Dean & David Mini Falafel Plate (205 g)|205|363|10.5|40.0|17.6|5
+*Dean & David Mini Chicken Bowl (235 g)|235|426|13.8|53.3|17.1|5
+*Dean & David XL Chicken 'n Eggs Bowl (960 g)|960|1395|54.0|185.8|46.8|12
+*Dean & David XL planted.chicken 'n Eggs Bowl (960 g)|960|1544|57.2|184.5|60.8|12
+*Dean & David XL Protein Power Bowl (1020 g)|1020|1417|51.6|149.6|65.4|12
+*Dean & David XL Chicken Protein Power Bowl (1015 g)|1015|1268|48.4|150.9|51.3|12
+*Dean & David Pumpkin Spice Beef Bowl (570 g)|570|990|27.7|99.9|52.2|8
+*Dean & David Pumpkin Spice Chicken Bowl (570 g)|570|959|27.1|101.5|47.6|8
+*Dean & David Pumpkin Spice planted.chicken Bowl (570 g)|570|1033|29.3|100.8|54.7|8
+*Dean & David Pumpkin Spice Bulgur Bowl (prepacked) (495 g)|495|808|27.5|64.0|47.8|8
+@Restaurant - Dean & David
+*Dean & David Pumpkin Spice Curry (545 g)|545|676|13.2|99.6|23.2|6
+*Dean & David Pumpkin Spice Chicken Curry (625 g)|625|781|28.4|102.0|27.0|6
+*Dean & David Pumpkin Spice planted.chicken Curry (625 g)|625|855|30.0|101.4|34.0|6
+*Dean & David Pumpkin Spice Beef Curry (625 g)|625|812|26.8|100.4|31.5|6
+*Dean & David Korma Curry vegetarisch (480 g)|480|660|17.9|108.7|16.0|6
+*Dean & David Korma Curry Chicken (490 g)|490|681|29.6|102.8|16.0|6
+*Dean & David Korma Curry planted.chicken (490 g)|490|755|31.2|102.2|23.0|6
+*Dean & David Mango Chicken Curry (590 g)|590|808|32.2|100.8|29.1|6
+*Dean & David Mango planted.chicken Curry (595 g)|595|883|33.8|100.1|36.1|6
+*Dean & David Yellow Avocado Curry (535 g)|535|730|13.9|102.0|27.8|6
+*Dean & David Red Avocado Curry (535 g)|535|726|15.6|98.4|27.9|6
+*Dean & David Red Thai Chicken Curry (580 g)|580|711|29.8|95.7|21.6|6
+*Dean & David Red Thai planted.chicken Curry (575 g)|575|785|31.4|95.1|28.6|6
+*Dean & David Asian Beef Curry (580 g)|580|813|29.5|95.4|32.6|6
+*Dean & David Asian Beef Curry yellow Sauce (580 g)|580|817|27.9|99.0|32.5|6
+@Restaurant - Dean & David
+*Dean & David Hot Kebab Wrap (310 g)|310|609|22.9|68.3|25.0|5
+*Dean & David Hot Chicken Teriyaki Wrap (315 g)|315|544|23.9|70.0|17.0|5
+*Dean & David Wrap Caesar Chicken (305 g)|305|494|28.3|47.0|19.9|5
+*Dean & David Wrap Falafel Mezze (265 g)|265|438|14.8|55.9|15.1|5
+*Dean & David Wrap Veggie Goat (285 g)|285|610|20.8|59.2|30.7|5
+*Dean & David Wrap Olive Schafskäse (150 g)|150|277|10.7|23.2|14.8|5
+*Dean & David Wrap Pesto Chicken (185 g)|185|398|20.0|26.0|23.1|5
+*Dean & David Wrap Creamy Koriander Avocado (165 g)|165|252|9.3|25.9|11.3|5
+*Dean & David Flatbread Avocado Mozzarella (235 g)|235|456|17.2|52.3|18.2|5
+*Dean & David Flatbread Chicken Avocado (255 g)|255|422|18.9|53.4|13.2|5
+*Dean & David Flatbread Smashed Avocado Mozzarella (235 g)|235|467|17.3|53.5|19.0|5
+*Dean & David Flatbread Smashed Avocado Chicken (255 g)|255|434|19.0|54.5|14.0|5
+*Dean & David Flatbread Vegan Sweet Potato (205 g)|205|509|10.7|60.2|23.6|5
+@Restaurant - Dean & David
+*Dean & David Salsa & Egg Bowl (285 g)|285|305|12.3|29.8|14.5|4
+*Dean & David Mango Traube Porridge (250 g)|250|238|7.1|38.1|5.0|4
+*Dean & David Granola Apfel Porridge (280 g)|280|328|8.4|54.7|6.9|4
+*Dean & David Apfel Zimt Porridge (240 g)|240|276|7.6|37.9|9.5|4
+*Dean & David Bircher Müsli (215 g)|215|343|6.4|52.9|11.5|4
+*Dean & David Mango Kokosmilchreis (200 g)|200|265|4.0|30.7|12.9|4
+*Dean & David Açaí Smoothie Bowl (170 g)|170|201|4.1|30.7|5.8|4
+*Dean & David Ocean Smoothie Bowl (165 g)|165|217|2.9|28.0|9.0|4
+*Dean & David Red Berry Granola Yoghurt (190 g)|190|255|7.0|21.2|15.5|4
+*Dean & David Mango Matcha Yoghurt (190 g)|190|272|7.0|24.8|15.6|4
+*Dean & David Vegan Avocado Toast (140 g)|140|234|6.3|26.5|10.2|4
+*Dean & David Avocado Toast mit Spiegelei (200 g)|200|322|13.8|26.9|16.6|4
+*Dean & David Salmon Avocado Toast (140 g)|140|261|10.8|26.3|11.5|4
+*Dean & David Salmon Avocado Toast mit Spiegelei (195 g)|195|349|18.2|26.7|17.9|4
+*Dean & David Hummus Toast mit Schafskäse (170 g)|170|330|11.4|34.8|15.8|4
+*Dean & David Hummus Toast mit Spiegelei (230 g)|230|419|18.9|35.2|22.1|4
+@Restaurant - Dean & David
+*Dean & David Double Chocolate Muffin vegan (130 g)|130|462|8.5|54.6|22.1|2
+*Dean & David Blueberry Muffin (125 g)|125|453|6.5|53.6|23.3|2
+*Dean & David Himbeer Mandel Brownie (85 g)|85|306|4.2|35.8|15.5|2
+*Dean & David Cranberry Porridge Bread (85 g)|85|368|7.0|40.8|18.7|2
+*Dean & David Carrot Cake (65 g)|65|246|2.9|20.7|16.7|2
+*Dean & David Croissant vegan (70 g)|70|245|4.9|27.3|12.6|2
+*Dean & David Pain au Chocolat vegan (80 g)|80|298|5.5|33.6|15.2|2
+*Dean & David Cinnamon Swirl (120 g)|120|341|7.1|59.0|7.9|2
+*Dean & David San Sebastian Cheesecake (95 g)|95|292|4.5|20.1|21.5|2
+*Dean & David Apple Tartlets (120 g)|120|252|2.3|40.8|8.8|2
+*Dean & David Banana-Walnut Bread (100 g)|100|431|4.8|43.0|27.0|2
+@Restaurant - Dean & David
+*Dean & David Bowl-Sauce Soja Sesam (80 g)|80|289|1.4|10.4|26.4|0
+*Dean & David Bowl-Sauce Lemon Herbs (80 g)|80|166|0.2|5.0|16.2|0
+*Dean & David Bowl-Sauce Teriyaki (80 g)|80|205|1.4|13.3|15.9|0
+*Dean & David Bowl-Sauce Spicy Ginger (80 g)|80|334|1.3|5.6|34.4|0
+*Dean & David Dip Curcuma Aioli (80 g)|80|447|1.0|3.8|47.4|0
+*Dean & David Brot (1 Scheibe zum Salat)|30|69|2.1|11.5|1.4|1.5
+*Dean & David Smoothie Açaí Sunrise (0,4 l)|400|216|3.5|44.6|1.2|3
+*Dean & David Smoothie Mango Passion (0,4 l)|400|283|3.6|61.6|1.0|3
+*Dean & David Smoothie Green Machine (0,4 l)|400|171|3.2|36.1|0.6|3
+*Dean & David Lemonade Ingwer Lemongras (0,3 l)|300|97|0.2|22.8|0.1|0
