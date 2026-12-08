@@ -3,6 +3,7 @@ import { FIBER_COLUMNS, MACRO_COLUMNS, setMissingColumns, type Backend, type Tab
 import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow, TemplateItem } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
+import { entryValues } from './lib/calc'
 import { estimateFiber, parseAiEntryName } from './lib/fiber'
 import seed from './data/seedFoods.json'
 import migrations from './data/seedMigrations.json'
@@ -17,7 +18,7 @@ interface Tables {
 }
 
 /** Erhöhen, wenn neue Start-Lebensmittel dazukommen: fehlende werden dann bei allen Nutzern ergänzt */
-const SEED_VERSION = 12
+const SEED_VERSION = 13
 
 const EMPTY: Tables = { foods: [], food_entries: [], activities: [], days: [], body_logs: [], settings: [] }
 
@@ -112,6 +113,15 @@ export function DataProvider({ backend, children }: { backend: Backend; children
         await backend.upsert('foods', changed as never)
         const byId = new Map(changed.map((f) => [f.id, f]))
         next.foods = next.foods.map((f) => byId.get(f.id) ?? f)
+        // Frühere Einträge dieser Lebensmittel mit den korrigierten Nährwerten neu berechnen
+        const fixed = next.food_entries
+          .filter((e) => e.food_id && byId.has(e.food_id) && e.unit !== 'frei')
+          .map((e) => ({ ...e, ...entryValues(byId.get(e.food_id!)!, e.amount) }))
+        if (fixed.length) {
+          await backend.upsert('food_entries', fixed as never)
+          const fixById = new Map(fixed.map((e) => [e.id, e]))
+          next.food_entries = next.food_entries.map((e) => fixById.get(e.id) ?? e)
+        }
       }
       const have = new Set(next.foods.map((f) => key(f.unit, f.name)))
       const seeds = seedFoods()

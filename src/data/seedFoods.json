@@ -67,25 +67,25 @@
 },
 {
 "category": "Brot & Backwaren",
-"name": "Brot eigenes (114 kcal)",
+"name": "Brot eigenes Dr. Almond Hüttenbrot (114 kcal)",
 "unit": "g",
 "grams": 100,
 "kcal": 114,
-"protein": 9.0,
-"carbs": 15.0,
-"fat": 1.5,
-"fiber": 6.0
+"protein": 15.4,
+"carbs": 0.9,
+"fat": 2.7,
+"fiber": 15.8
 },
 {
 "category": "Brot & Backwaren",
-"name": "Brot eigenes Dr. Almond (94 kcal)",
+"name": "Brot eigenes Dr. Almond Goldenes (94 kcal)",
 "unit": "g",
 "grams": 100,
 "kcal": 94,
-"protein": 8.0,
-"carbs": 12.0,
-"fat": 1.2,
-"fiber": 9.0
+"protein": 10.0,
+"carbs": 0.1,
+"fat": 1.5,
+"fiber": 22.1
 },
 {
 "category": "Feinkost & Salate",
@@ -25705,5 +25705,27 @@
 "carbs": 22.8,
 "fat": 0.1,
 "fiber": 0.0
+},
+{
+"category": "Brot & Backwaren",
+"name": "Scheibe Dr. Almond Goldenes (30 g)",
+"unit": "stk",
+"grams": 30,
+"kcal": 28,
+"protein": 3.0,
+"carbs": 0.0,
+"fat": 0.5,
+"fiber": 6.6
+},
+{
+"category": "Brot & Backwaren",
+"name": "Scheibe Dr. Almond Hüttenbrot (30 g)",
+"unit": "stk",
+"grams": 30,
+"kcal": 34,
+"protein": 4.6,
+"carbs": 0.3,
+"fat": 0.8,
+"fiber": 4.7
 }
 ]
