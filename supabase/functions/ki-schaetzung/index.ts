@@ -29,7 +29,7 @@ const FOOD_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'sicherheit'],
+        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'sicherheit', 'anzahl', 'preis_eur'],
         properties: {
           name: { type: 'string', description: 'Kurzer deutscher Name, z. B. "Schnitzel paniert" oder "Pommes frites"' },
           menge: { type: 'number', description: 'Geschätzte Menge in der angegebenen Einheit' },
@@ -40,6 +40,8 @@ const FOOD_SCHEMA = {
           fett_g: { type: 'number' },
           ballaststoffe_g: { type: 'number' },
           sicherheit: { type: 'string', enum: ['hoch', 'mittel', 'niedrig'] },
+          anzahl: { ...num, description: 'Nur bei Bestellungen/Warenkörben: Stückzahl dieser Position, wenn sichtbar (z. B. "2x" oder Zähler), sonst null' },
+          preis_eur: { ...num, description: 'Nur bei Bestellungen/Warenkörben: angezeigter Preis bzw. Aufpreis dieser Position in Euro, sonst null' },
         },
       },
     },
@@ -68,6 +70,7 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Schätze die Menge realistisch anhand von Tellergröße, Besteck und typischen Portionen. Sichtbares Öl, Butter und Soßen mit einrechnen.
 - Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
+- Bei einem Screenshot einer Bestellung oder eines Warenkorbs: jede Position einzeln, mit Anzahl (z. B. "2x") und Preis bzw. Aufpreis in Euro, genau wie angezeigt. Ist eine Position teurer als üblich, könnte sie mehrfach bestellt sein; die Anzahl dann nur eintragen, wenn sie sichtbar ist.
 - Ist eine Küchenwaage mit Anzeige zu sehen, trage den angezeigten Wert in waage_g ein. Die Mengen aller Komponenten sollen dann zusammen etwa diesem Gewicht minus Schale/Teller entsprechen (Pappschale ca. 20 g, Teller ca. 400 g, falls nicht tariert).
 - Ist kein Essen zu sehen, gib eine leere Liste zurück und erkläre es im Hinweis.`
 

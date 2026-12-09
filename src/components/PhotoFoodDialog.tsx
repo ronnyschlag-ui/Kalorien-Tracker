@@ -8,7 +8,7 @@ import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
-import { DD_GROUPS, DD_ITEMS, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
+import { DD_GROUPS, DD_ITEMS, ddCountFromCart, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
 interface Row {
   key: number
@@ -112,7 +112,8 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   function choose(r: Row, choice: string) {
     if (choice.startsWith('dd:')) {
       const it = DD_ITEMS[Number(choice.slice(3))]
-      return update(r.key, { choice, amount: String(ddPortions(it, r.ai.menge, r.ai.einheit)).replace('.', ',') })
+      const n = ddCountFromCart(it, r.ai.anzahl, r.ai.preis_eur) ?? ddPortions(it, r.ai.menge, r.ai.einheit)
+      return update(r.key, { choice, amount: String(n).replace('.', ',') })
     }
     if (choice === 'ai') return update(r.key, { choice, amount: String(r.ai.menge).replace('.', ',') })
     const f = byId.get(choice)!
@@ -160,7 +161,11 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   function applyDD(rs: Row[], on: boolean): Row[] {
     let next = rs.map((r) => {
       if (r.dd == null) return r
-      if (on) return { ...r, choice: `dd:${r.dd}`, amount: String(ddPortions(DD_ITEMS[r.dd], r.ai.menge, r.ai.einheit)).replace('.', ',') }
+      if (on) {
+        const it = DD_ITEMS[r.dd]
+        const n = ddCountFromCart(it, r.ai.anzahl, r.ai.preis_eur) ?? ddPortions(it, r.ai.menge, r.ai.einheit)
+        return { ...r, choice: `dd:${r.dd}`, amount: String(n).replace('.', ',') }
+      }
       return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: String(r.ai.menge).replace('.', ',') } : r
     })
     // Blattsalatmix ist in jeder Bowl enthalten

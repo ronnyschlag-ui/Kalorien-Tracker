@@ -89,6 +89,30 @@ export function matchDD(text: string): number | null {
 }
 
 /**
+ * Aufpreis pro Portion in der Dean & David-App (Stand 12/2026, aus Ronnys Warenkorb-Screenshots).
+ * Daraus wird bei Warenkorb-Screenshots die Anzahl berechnet: 7,90 € Lachs ÷ 3,95 € = 2 Portionen.
+ */
+const PRICE: Record<string, number> = {
+  'Hähnchen-Filetstreifen (Chicken)': 3.75,
+  'Räucherlachs (Lachs)': 3.95,
+  'Rinderstreifen (Rind)': 3.95,
+  'planted.chicken': 3.75,
+  Halloumi: 3.75,
+  Freilandei: 1.95,
+}
+const BASIC_PRICE = 0.95
+
+/** Anzahl aus Warenkorb: sichtbare Anzahl, sonst Preis ÷ Einzelpreis (nur wenn glatt teilbar) */
+export function ddCountFromCart(it: DDItem, anzahl?: number | null, preis?: number | null): number | null {
+  if (anzahl && anzahl >= 1) return Math.round(anzahl)
+  if (!preis || preis <= 0 || it.group === 'Basis' || it.group === 'Dressing') return null
+  const unit = PRICE[it.name] ?? (['Gemüse', 'Obst', 'Crunch'].includes(it.group) && it.kcal < 100 ? BASIC_PRICE : null)
+  if (!unit) return null
+  const n = preis / unit
+  return Math.abs(n - Math.round(n)) < 0.05 && Math.round(n) >= 1 ? Math.round(n) : null
+}
+
+/**
  * Portionen aus der KI-Mengenschätzung. Bei D&D gibt es feste Portionen, und die KI überschätzt
  * kleine Toppings auf Fotos leicht. Daher Standard 1 Portion; nur bei großen Komponenten
  * (Protein, Basis), die deutlich nach doppelter Menge aussehen, 2 Portionen.

@@ -11,6 +11,9 @@ export interface AiFoodItem {
   /** erst ab neuer Version der KI-Funktion vorhanden */
   ballaststoffe_g?: number
   sicherheit: 'hoch' | 'mittel' | 'niedrig'
+  /** Bestell-Screenshots (erst ab neuer Version der KI-Funktion): sichtbare Anzahl und Preis in Euro */
+  anzahl?: number | null
+  preis_eur?: number | null
 }
 export interface AiFoodResult {
   items: AiFoodItem[]
