@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Bar, BarChart, CartesianGrid, Cell, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData } from '../DataContext'
 import { KCAL_PER_KG_FAT, streak, summarizeDay, type DaySummary } from '../lib/calc'
 import { addDays, addMonths, daysInRange, formatShort, monthName, startOfMonth, startOfWeek, today, weekday } from '../lib/date'
@@ -17,6 +17,10 @@ const C_IN = '#d97706'
 const C_OUT = '#0ea5e9'
 const C_GOOD = '#22c55e'
 const C_BAD = '#ef4444'
+const C_SLEEP = '#818cf8'
+const C_SLEEP_SHORT = '#f87171'
+const C_SCORE = '#facc15'
+const SLEEP_GOAL = 7 * 60
 const tip = { background: '#1e293b', border: '1px solid #334155', color: '#f8fafc' }
 
 export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay: (date: string) => void }) {
@@ -74,6 +78,19 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
     Verbrauch: x.hasFood ? x.expenditure : null,
     Defizit: x.hasFood ? x.deficit : null,
   }))
+
+  const sleepChart = days.map((x) => {
+    const e = sleepAll[x.date]
+    return {
+      label: mode === 'woche' ? weekday(x.date) : formatShort(x.date),
+      min: e?.min ?? null,
+      Schlaf: e?.min != null ? Math.round((e.min / 60) * 100) / 100 : null,
+      Index: e?.score ?? null,
+    }
+  })
+  const hasScore = sleepChart.some((x) => x.Index != null)
+  const sleepMax = Math.max(10, ...sleepChart.map((x) => Math.ceil(x.Schlaf ?? 0)))
+  const goalNights = sleeps.filter((x) => x!.min! >= SLEEP_GOAL).length
 
   const weights = d.body_logs
     .filter((l) => l.weight && l.date >= from && l.date <= to)
@@ -259,6 +276,47 @@ export default function Dashboard({ date, onOpenDay }: { date: string; onOpenDay
               </BarChart>
             </ResponsiveContainer>
           </div>
+
+          {sleeps.length > 0 && (
+            <div className="card">
+              <h3>😴 Schlaf: Dauer und Index</h3>
+              <p className="muted small">
+                Balken = Schlafdauer (Rot unter 6:30 h){hasScore ? ', gelbe Linie = Schlafindex (rechte Achse)' : ''}. Gestrichelt = 7 h.
+              </p>
+              <ResponsiveContainer width="100%" height={220}>
+                <ComposedChart data={sleepChart} margin={{ top: 5, right: hasScore ? -16 : 4, left: -24, bottom: 0 }}>
+                  <CartesianGrid stroke="#334155" strokeDasharray="3 3" vertical={false} />
+                  <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} interval={mode === 'monat' ? 3 : 0} />
+                  <YAxis yAxisId="h" stroke="#94a3b8" fontSize={11} domain={[0, sleepMax]} allowDecimals={false} tickFormatter={(v) => v + 'h'} />
+                  {hasScore && <YAxis yAxisId="i" orientation="right" stroke={C_SCORE} fontSize={11} domain={[0, 100]} />}
+                  <Tooltip
+                    contentStyle={tip}
+                    cursor={{ fill: '#33415555' }}
+                    formatter={(v, name, item) => {
+                      if (name === 'Schlaf') return [fmtSleep((item?.payload as { min: number | null })?.min), 'Schlafdauer']
+                      return [fmt(Number(v)), 'Schlafindex']
+                    }}
+                  />
+                  <ReferenceLine yAxisId="h" y={SLEEP_GOAL / 60} stroke="#94a3b8" strokeDasharray="4 4" />
+                  <Bar yAxisId="h" dataKey="Schlaf" radius={[4, 4, 0, 0]}>
+                    {sleepChart.map((c, i) => (
+                      <Cell key={i} fill={c.min != null && c.min < SHORT ? C_SLEEP_SHORT : C_SLEEP} />
+                    ))}
+                  </Bar>
+                  {hasScore && (
+                    <Line yAxisId="i" dataKey="Index" stroke={C_SCORE} strokeWidth={2} dot={{ r: 3, fill: C_SCORE }} connectNulls />
+                  )}
+                </ComposedChart>
+              </ResponsiveContainer>
+              <div className="breakdown">
+                <span>Ø {fmtSleep(avgSleep)}</span>
+                {avgScore !== null && <span>Ø Index {fmt(avgScore)}</span>}
+                <span>
+                  {goalNights} von {sleeps.length} Nächten ≥ 7 h
+                </span>
+              </div>
+            </div>
+          )}
 
           {weights.length > 1 && (
             <div className="card">
