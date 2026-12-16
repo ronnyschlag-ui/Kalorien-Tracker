@@ -217,7 +217,7 @@ function PausesSection() {
   return (
     <div className="stack">
       <h3>🏖️ Pause / Urlaub</h3>
-      <p className="muted small">In einer Pause ist dein Ziel „Gewicht halten“. Serie und Wochenbudget werden nicht unterbrochen, Eintragen ist freiwillig.</p>
+      <p className="muted small">In einer Pause ist dein Ziel „Gewicht halten“. Wochenbudget und Serie werden nicht unterbrochen, Eintragen ist freiwillig. Trägst du an einem Pausentag einen Überschuss ein, endet die Serie aber.</p>
       <div className="chips">
         {['Urlaub', 'Krank', 'Pause'].map((l) => (
           <button key={l} className={'chip' + (label === l ? ' on' : '')} onClick={() => setLabel(l)}>

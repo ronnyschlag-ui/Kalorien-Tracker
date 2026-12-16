@@ -3,7 +3,9 @@ import { FIBER_COLUMNS, MACRO_COLUMNS, setMissingColumns, type Backend, type Tab
 import type { Activity, BodyLog, Day, Food, FoodEntry, SettingsData, SettingsRow, TemplateItem } from './types'
 import { DEFAULT_SETTINGS } from './types'
 import { uid } from './lib/format'
-import { entryValues } from './lib/calc'
+import { entryValues, saneMacros } from './lib/calc'
+
+const pickMacros = (x: Food | FoodEntry) => ({ protein: x.protein, carbs: x.carbs, fat: x.fat, fiber: x.fiber })
 import { estimateFiber, parseAiEntryName } from './lib/fiber'
 import seed from './data/seedFoods.json'
 import migrations from './data/seedMigrations.json'
@@ -176,6 +178,23 @@ export function DataProvider({ backend, children }: { backend: Backend; children
       if (fix.length) {
         await backend.upsert('food_entries', fix as never)
         const byId = new Map(fix.map((e) => [e.id, e]))
+        next.food_entries = next.food_entries.map((e) => byId.get(e.id) ?? e)
+      }
+    }
+    // Unplausible Makros (z. B. 991 g Fett bei 300 kcal) in Lebensmitteln und Einträgen leeren
+    if (!legacy) {
+      const keys = ['protein', 'carbs', 'fat', 'fiber'] as const
+      const changed = <T extends Food | FoodEntry>(a: T, b: T) => keys.some((k) => (a[k] ?? null) !== (b[k] ?? null))
+      const badFoods = next.foods.map((f) => ({ ...f, ...saneMacros(f.kcal, pickMacros(f)) })).filter((f, i) => changed(f, next.foods[i]))
+      if (badFoods.length) {
+        await backend.upsert('foods', badFoods as never)
+        const byId = new Map(badFoods.map((f) => [f.id, f]))
+        next.foods = next.foods.map((f) => byId.get(f.id) ?? f)
+      }
+      const badEntries = next.food_entries.map((e) => ({ ...e, ...saneMacros(e.kcal, pickMacros(e)) })).filter((e, i) => changed(e, next.food_entries[i]))
+      if (badEntries.length) {
+        await backend.upsert('food_entries', badEntries as never)
+        const byId = new Map(badEntries.map((e) => [e.id, e]))
         next.food_entries = next.food_entries.map((e) => byId.get(e.id) ?? e)
       }
     }

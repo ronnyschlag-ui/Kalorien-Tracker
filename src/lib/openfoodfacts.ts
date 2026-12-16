@@ -1,4 +1,5 @@
 import type { Food } from '../types'
+import { saneMacros } from './calc'
 
 export interface OffProduct {
   barcode: string
@@ -88,10 +89,8 @@ export function productToFood(p: OffProduct, id: string): Food {
     unit: 'g',
     grams: 100,
     kcal: Math.round(p.kcal100 ?? 0),
-    protein: p.protein100,
-    carbs: p.carbs100,
-    fat: p.fat100,
-    fiber: p.fiber100,
+    // Tippfehler in Open Food Facts (z. B. 450 g Fett pro 100 g) nicht übernehmen
+    ...saneMacros(p.kcal100 ?? 0, { protein: p.protein100, carbs: p.carbs100, fat: p.fat100, fiber: p.fiber100 }),
     barcode: p.barcode,
   }
 }

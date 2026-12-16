@@ -97,7 +97,7 @@ export function summarizeDay(
   logs: BodyLog[],
 ): DaySummary {
   const list = entries.filter((e) => e.date === date)
-  const intake = list.reduce((s, e) => s + (e.kcal || 0), 0)
+  const intake = list.reduce((s, e) => s + (toNum(e.kcal) ?? 0), 0)
   const acts = activities.filter((a) => a.date === date)
   const sportKcal = acts.reduce((s, a) => s + (a.kcal || 0), 0)
   const sportSteps = acts.reduce((s, a) => s + (a.steps || 0), 0)
@@ -137,12 +137,46 @@ export function summarizeDay(
     intakeManual: oi !== null,
     deficitManual: od !== null,
     paused: pauseAt(settings, date),
-    protein: Math.round(list.reduce((s, e) => s + (e.protein || 0), 0)),
-    carbs: Math.round(list.reduce((s, e) => s + (e.carbs || 0), 0)),
-    fat: Math.round(list.reduce((s, e) => s + (e.fat || 0), 0)),
-    fiber: Math.round(list.reduce((s, e) => s + (e.fiber || 0), 0)),
+    ...sumMacros(list),
     macrosComplete: list.every((e) => e.protein != null),
   }
+}
+
+type Macros = { protein?: number | null; carbs?: number | null; fat?: number | null; fiber?: number | null }
+type MacroKey = 'protein' | 'carbs' | 'fat' | 'fiber'
+const MACRO_KCAL: Record<MacroKey, number> = { protein: 4, carbs: 4, fat: 9, fiber: 2 }
+
+/** Zahl aus Datenbank/JSON (auch als Text gespeichert), sonst null */
+function toNum(v: unknown): number | null {
+  if (v === null || v === undefined || v === '') return null
+  const n = typeof v === 'number' ? v : Number(String(v).replace(',', '.'))
+  return Number.isFinite(n) ? n : null
+}
+
+/**
+ * Makros, die zu den kcal nicht passen können, auf null setzen
+ * (z. B. Tippfehler in Open Food Facts: 991 g Fett bei ein paar hundert kcal).
+ * Ein Nährstoff allein darf nicht deutlich mehr Energie liefern als das ganze Lebensmittel.
+ */
+export function saneMacros<T extends Macros>(kcal: number, m: T): T {
+  const out = { ...m }
+  const k = toNum(kcal) ?? 0
+  for (const key of Object.keys(MACRO_KCAL) as MacroKey[]) {
+    if (!(key in m)) continue
+    const v = toNum(m[key])
+    out[key] = (v === null || v < 0 || v * MACRO_KCAL[key] > k * 1.3 + 15 ? null : v) as T[MacroKey]
+  }
+  return out
+}
+
+/** Makro-Summen eines Tages (unplausible Einzelwerte zählen nicht mit) */
+export function sumMacros(list: FoodEntry[]): Record<MacroKey, number> {
+  const t = { protein: 0, carbs: 0, fat: 0, fiber: 0 }
+  for (const e of list) {
+    const m = saneMacros(e.kcal, { protein: e.protein, carbs: e.carbs, fat: e.fat, fiber: e.fiber })
+    for (const key of Object.keys(t) as MacroKey[]) t[key] += m[key] ?? 0
+  }
+  return { protein: Math.round(t.protein), carbs: Math.round(t.carbs), fat: Math.round(t.fat), fiber: Math.round(t.fiber) }
 }
 
 /** kcal einer Mahlzeit aus Lebensmittel und Menge */
@@ -168,17 +202,24 @@ export const KCAL_PER_KG_FAT = 7000
 
 type Summ = (date: string) => DaySummary
 
-/** Anzahl Tage in Folge (bis gestern bzw. heute, falls heute schon erreicht) mit Ziel erreicht */
+/**
+ * Anzahl Tage in Folge (bis gestern bzw. heute, falls heute schon erreicht) mit Ziel erreicht.
+ * Pausentage zählen nicht mit und unterbrechen nur, wenn ein Überschuss eingetragen ist
+ * (in der Pause ist das Ziel „halten“, also Defizit ≥ 0).
+ */
 export function streak(summ: Summ, target: number, firstDate: string | null): number {
   if (!firstDate) return 0
   let n = 0
   let d = today()
   const t = summ(d)
-  if (!(t.hasFood && t.deficit >= target) || t.paused) d = addDays(d, -1)
+  if (!(t.hasFood && t.deficit >= target) || t.paused) {
+    if (t.paused && t.hasFood && t.deficit < 0) return 0
+    d = addDays(d, -1)
+  }
   while (d >= firstDate) {
     const s = summ(d)
-    // Pausentage unterbrechen die Serie nicht, zählen aber auch nicht mit
     if (s.paused) {
+      if (s.hasFood && s.deficit < 0) break
       d = addDays(d, -1)
       continue
     }

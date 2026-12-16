@@ -86,7 +86,7 @@ export interface SettingsData {
   activity_default?: ActivityLevel
   /** Schlaf der Nacht vor diesem Tag, Schlüssel = Datum */
   sleep?: Record<string, SleepEntry>
-  /** Pausen (Urlaub, Krankheit): Ziel = halten, Serie und Wochenbudget laufen weiter */
+  /** Pausen (Urlaub, Krankheit): Ziel = halten, Wochenbudget läuft weiter, Serie nur ohne Überschuss */
   pauses?: Pause[]
   recipes?: Recipe[]
 }

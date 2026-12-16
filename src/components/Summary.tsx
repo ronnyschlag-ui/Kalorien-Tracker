@@ -50,7 +50,7 @@ export default function Summary({
           <span className="muted small"> · Stand jetzt, Schritte und Sport kommen dazu</span>
         </div>
       )}
-      {s.paused && <p className="pause-note">🏖️ {s.paused}: Ziel ist heute Gewicht halten. Serie und Wochenbudget laufen weiter.</p>}
+      {s.paused && <p className="pause-note">🏖️ {s.paused}: Ziel ist heute Gewicht halten. Die Serie läuft weiter, solange du keinen Überschuss einträgst.</p>}
       {week ? (
         <>
           <div className="progress" title={`Wochenbudget: ${fmt(week.budget)} kcal Defizit`}>

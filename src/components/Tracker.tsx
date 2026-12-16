@@ -365,6 +365,13 @@ function CopyDayDialog({ date, onClose }: { date: string; onClose: () => void })
   )
 }
 
+/** Freier Eintrag mit neuen kcal: Makros im gleichen Verhältnis mitändern */
+function freeVals(e: FoodEntry, kcal: number) {
+  const k = e.kcal > 0 ? kcal / e.kcal : 1
+  const sc = (v: number | null | undefined) => (v == null ? (v ?? null) : Math.round(v * k * 10) / 10)
+  return { kcal, protein: sc(e.protein), carbs: sc(e.carbs), fat: sc(e.fat), fiber: sc(e.fiber) }
+}
+
 function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }) {
   const d = useData()
   const food = d.foods.find((f) => f.id === entry.food_id)
@@ -374,7 +381,7 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
   const [date, setDate] = useState(entry.date)
   const byFood = food && entry.unit !== 'frei'
   const a = num(amount) ?? 0
-  const vals = byFood ? entryValues(food, a) : { kcal: num(kcal) ?? 0, protein: entry.protein, carbs: entry.carbs, fat: entry.fat, fiber: entry.fiber }
+  const vals = byFood ? entryValues(food, a) : freeVals(entry, num(kcal) ?? 0)
 
   return (
     <Modal title={entry.name} onClose={onClose}>
