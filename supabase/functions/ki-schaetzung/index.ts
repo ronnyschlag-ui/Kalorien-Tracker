@@ -21,9 +21,10 @@ const str = { anyOf: [{ type: 'string' }, { type: 'null' }] }
 const FOOD_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['items', 'hinweis', 'waage_g'],
+  required: ['items', 'hinweis', 'waage_g', 'anteil'],
   properties: {
     waage_g: { ...num, description: 'Gewicht in Gramm, wenn eine Küchenwaage mit Anzeige im Bild zu sehen ist, sonst null' },
+    anteil: { ...num, description: 'Nur bei Zutatenlisten/Rezepten mit Vermerk wie "davon 2/3 rechnen" oder "halbe Portion": gegessener Anteil als Dezimalzahl (z. B. 0.667), sonst null' },
     items: {
       type: 'array',
       items: {
@@ -72,6 +73,8 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
 - Bei einem Screenshot einer Bestellung oder eines Warenkorbs: jede Position einzeln, mit Anzahl (z. B. "2x") und Preis bzw. Aufpreis in Euro, genau wie angezeigt. Ist eine Position teurer als üblich, könnte sie mehrfach bestellt sein; die Anzahl dann nur eintragen, wenn sie sichtbar ist.
 - Ist eine Küchenwaage mit Anzeige zu sehen, trage den angezeigten Wert in waage_g ein. Die Mengen aller Komponenten sollen dann zusammen etwa diesem Gewicht minus Schale/Teller entsprechen (Pappschale ca. 20 g, Teller ca. 400 g, falls nicht tariert).
+- Bei einer (handgeschriebenen) Zutatenliste oder einem Rezept: jede Zutat einzeln mit der GANZEN angegebenen Menge. Stehen dort Kalorien pro 100 g, nutze genau diese Werte (sicherheit "hoch").
+- Steht ein Vermerk wie "davon 2/3 rechnen", "nur die Hälfte" oder "1 von 4 Portionen", trage den Anteil als Dezimalzahl in anteil ein (2/3 = 0.667). Die Mengen der Zutaten NICHT selbst kürzen, das macht die App. Ohne Vermerk ist anteil null.
 - Ist kein Essen zu sehen, gib eine leere Liste zurück und erkläre es im Hinweis.`
 
 const SPORT_PROMPT = `Das Bild ist ein Screenshot einer Trainingseinheit (z. B. Polar Flow, Garmin, Apple Health).

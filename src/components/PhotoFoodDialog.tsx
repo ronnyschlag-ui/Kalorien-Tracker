@@ -8,6 +8,7 @@ import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
+import { parseShare, shareFromText, SHARE_PRESETS } from '../lib/share'
 import { DD_GROUPS, DD_ITEMS, ddCountFromCart, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
 interface Row {
@@ -33,6 +34,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   /** Gewogenes Gesamtgewicht (Waage) und Gewicht der Schale */
   const [weight, setWeight] = useState('')
   const [tare, setTare] = useState(() => localStorage.getItem('foto_schale_g') ?? '20')
+  /** Anteil, der tatsächlich gegessen wurde (z. B. „2/3“ vom ganzen Rezept) */
+  const [shareText, setShareText] = useState('1')
+  const share = parseShare(shareText) ?? 1
   const preview = useMemo(() => URL.createObjectURL(file), [file])
   const byId = useMemo(() => new Map(d.foods.map((f) => [f.id, f])), [d.foods])
 
@@ -42,6 +46,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       .then((r) => {
         if (!alive) return
         setHint(r.hinweis)
+        // „davon 2/3 rechnen“ o. Ä. auf dem Zettel: Anteil übernehmen
+        const anteil = r.anteil != null && r.anteil > 0 && r.anteil < 1 ? r.anteil : shareFromText(r.hinweis)
+        if (anteil) setShareText(SHARE_PRESETS.find((p) => Math.abs(p.value - anteil) < 0.01)?.label ?? String(Math.round(anteil * 100)) + ' %')
         const rs: Row[] = r.items.map((ai, i) => {
           const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
           return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
@@ -95,8 +102,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
 
   const update = (key: number, patch: Partial<Row>) => setRows((rs) => rs!.map((r) => (r.key === key ? { ...r, ...patch } : r)))
 
+  /** Eintrag einer Zeile; die Menge wird mit dem gegessenen Anteil multipliziert */
   function itemOf(r: Row): TemplateItem | null {
-    const a = num(r.amount) ?? 0
+    const a = (num(r.amount) ?? 0) * share
     if (a <= 0) return null
     if (r.choice.startsWith('dd:')) return ddItem(DD_ITEMS[Number(r.choice.slice(3))], a, d.foods)
     if (r.choice === 'ai') {
@@ -130,7 +138,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   /** kcal der KI-Schätzung direkt überschreiben (bezogen auf die aktuelle Menge) */
   function setAiKcal(r: Row, v: string) {
     const k = num(v)
-    const a = num(r.amount) ?? 0
+    const a = (num(r.amount) ?? 0) * share
     if (k === null || k < 0 || a <= 0) return
     const f = r.ai.menge / a
     update(r.key, { ai: { ...r.ai, kcal: k * f } })
@@ -291,6 +299,28 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
               </button>
             )}
             <p className="muted small">Tipp: Schale vorher auf der Waage mit TARE auf 0 stellen, dann hier 0 bei Schale eintragen. Pappschale Salatbar ca. 20 g.</p>
+          </div>
+        )}
+        {rows && rows.length > 0 && (
+          <div className="voice-row">
+            <b className="small">🍽️ Davon gegessen (z. B. 2/3 vom ganzen Rezept)</b>
+            <div className="chips">
+              {SHARE_PRESETS.map((p) => (
+                <button key={p.label} className={'chip' + (Math.abs(share - p.value) < 0.001 ? ' on' : '')} onClick={() => setShareText(p.label)}>
+                  {p.label === '1' ? 'alles' : p.label}
+                </button>
+              ))}
+            </div>
+            <div className="row">
+              <label className="grow small">Anteil (Bruch, % oder Zahl)</label>
+              <input inputMode="text" className="w120" value={shareText} onChange={(e) => setShareText(e.target.value)} />
+            </div>
+            {parseShare(shareText) == null && <p className="warn small">Bitte z. B. 2/3, 50 % oder 0,5 eintragen.</p>}
+            {share !== 1 && (
+              <p className="muted small">
+                Die Mengen oben sind das ganze Rezept. Eingetragen wird nur dein Anteil ({fmt(Math.round(share * 100))} %): {fmt(total)} kcal statt {fmt(Math.round(total / share))} kcal.
+              </p>
+            )}
           </div>
         )}
         {ddMode && rows && (
