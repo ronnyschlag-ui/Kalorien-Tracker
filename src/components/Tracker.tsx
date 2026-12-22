@@ -2,7 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { useData } from '../DataContext'
 import { bodyAt, calcBmr, entryValues, streak, summarizeDay, weekBudget } from '../lib/calc'
 import { addDays, formatLong, today } from '../lib/date'
-import { fmt, num, uid } from '../lib/format'
+import { fmt, num, numSteps, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
 import { useSwipe } from '../lib/swipe'
 import { fmtSleep } from '../lib/sleep'
@@ -91,7 +91,10 @@ function StepsCard({ date, sportSteps, dailySteps, stepsKcal, level, activityKca
   }
   const current = d.days.find((x) => x.date === date)?.steps ?? null
   const [val, setVal] = useState(current === null ? '' : String(current))
-  const dirty = (num(val) ?? null) !== current
+  const entered = numSteps(val)
+  const dirty = entered !== current
+  // Die Uhr zählt die Sportschritte mit, die Gesamtzahl kann also nie darunter liegen
+  const tooLow = entered !== null && entered < sportSteps
 
   return (
     <div className="card">
@@ -111,8 +114,13 @@ function StepsCard({ date, sportSteps, dailySteps, stepsKcal, level, activityKca
         <label className="grow">Gesamtschritte des Tages (laut Uhr)</label>
         <input inputMode="numeric" className="w120" value={val} onChange={(e) => setVal(e.target.value)} placeholder="0" />
       </div>
+      {tooLow && (
+        <p className="warn small" role="alert">
+          ⚠️ Beim Sport hattest du schon {fmt(sportSteps)} Schritte. Die Gesamtschritte müssen mindestens so hoch sein.
+        </p>
+      )}
       {dirty && (
-        <button className="btn primary full" onClick={() => d.setSteps(date, num(val))}>
+        <button className="btn primary full" disabled={tooLow} onClick={() => d.setSteps(date, entered)}>
           Schritte speichern
         </button>
       )}
@@ -528,7 +536,7 @@ function SportForm({ act, onClose }: { act: Activity; onClose: () => void }) {
         id: act.id || uid(),
         type: type.trim() || 'Sport',
         duration_min: num(dur),
-        steps: num(steps),
+        steps: numSteps(steps),
         kcal: counted,
         note: joinPolarNote(note, share > 0 ? Math.round(entered) : null),
       },

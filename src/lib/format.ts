@@ -12,6 +12,12 @@ export function num(v: string): number | null {
   return Number.isFinite(n) ? n : null
 }
 
+/** Liest eine Schrittzahl; Punkt oder Komma vor drei Ziffern ist ein Tausenderzeichen („17.000“) */
+export function numSteps(v: string): number | null {
+  const t = v.trim()
+  return num(/^\d{1,3}([.,]\d{3})+$/.test(t) ? t.replace(/[.,]/g, '') : t)
+}
+
 export function uid(): string {
   return crypto.randomUUID()
 }
