@@ -11,6 +11,7 @@ const ICONS: Record<string, string> = {
   Radfahren: '🚴',
   'Radfahren (Ergometer)': '🚲',
   'Cross-Trainer': '🦿',
+  Endlostreppe: '🪜',
   Krafttraining: '🏋️',
   Rudergerät: '🚣',
   Walking: '🚶',

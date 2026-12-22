@@ -261,6 +261,7 @@ const SPORT_SYNONYMS: [RegExp, string][] = [
   [/yoga/, 'Yoga'],
   [/angel|fischen|spinnfisch|raubfisch/, 'Angeln (Boot, stehend)'],
   [/\bems\b|eagle ?fit|reizstrom|elektro ?muskel/, 'EMS-Training'],
+  [/treppe|stair|\bstepper\b/, 'Endlostreppe'],
 ]
 
 /** ordnet einen Text (Sprache, Polar-Screenshot, alte Einträge) einer deiner Sportarten zu */

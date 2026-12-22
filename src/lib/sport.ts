@@ -11,6 +11,8 @@ export const MET: Record<string, number> = {
   Radfahren: 7,
   'Radfahren (Ergometer)': 6.8,
   'Cross-Trainer': 5.5,
+  // Stair treadmill ergometer (Compendium 2024, Code 02065)
+  Endlostreppe: 9.3,
   Krafttraining: 5,
   Rudergerät: 7,
   Schwimmen: 6,

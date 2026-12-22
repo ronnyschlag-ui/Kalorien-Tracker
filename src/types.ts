@@ -185,6 +185,7 @@ export const MAIN_SPORTS = [
   'Radfahren',
   'Radfahren (Ergometer)',
   'Cross-Trainer',
+  'Endlostreppe',
   'Krafttraining',
   'Rudergerät',
   'Schwimmen',
