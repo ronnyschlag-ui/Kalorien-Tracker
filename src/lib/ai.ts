@@ -20,6 +20,8 @@ export interface AiFoodResult {
   hinweis: string
   /** Gewicht von einer sichtbaren Küchenwaage (erst ab neuer Version der KI-Funktion) */
   waage_g?: number | null
+  /** Gewicht von Schale/Teller auf der Waage, 0 = keine bzw. tariert (erst ab neuer Version der KI-Funktion) */
+  schale_g?: number | null
   /** gegessener Anteil, z. B. 0,667 bei „davon 2/3“ auf einer Zutatenliste (erst ab neuer Version der KI-Funktion) */
   anteil?: number | null
 }

@@ -8,6 +8,7 @@ import { amountFor, matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
+import { rollAlternatives, tareFor } from '../lib/scale'
 import { parseShare, shareFromText, SHARE_PRESETS } from '../lib/share'
 import { DD_GROUPS, DD_ITEMS, ddCountFromCart, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
@@ -51,7 +52,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         if (anteil) setShareText(SHARE_PRESETS.find((p) => Math.abs(p.value - anteil) < 0.01)?.label ?? String(Math.round(anteil * 100)) + ' %')
         const rs: Row[] = r.items.map((ai, i) => {
           const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
-          return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: m.candidates.slice(0, 5).map((c) => c.id), amount: String(ai.menge).replace('.', ','), on: true, q: '' }
+          return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: [...new Set([...rollAlternatives(ai.name, d.foods), ...m.candidates.slice(0, 5).map((c) => c.id)])], amount: String(ai.menge).replace('.', ','), on: true, q: '' }
         })
         // Dean & David nur bei eindeutigem Hinweis automatisch (Warenkorb-Screenshot der D&D-App).
         // Gleiche Zutaten gibt es auch an anderen Salatbars, daher sonst nur per Knopf.
@@ -63,7 +64,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         // Waage auf dem Foto abgelesen: Gewicht übernehmen und verteilen
         if (r.waage_g && r.waage_g > 0) {
           setWeight(String(Math.round(r.waage_g)))
-          start = distribute(start, r.waage_g - (num(tare) ?? 0))
+          const t = tareFor(r, num(tare) ?? 0)
+          setTare(String(t))
+          start = distribute(start, r.waage_g - t)
         }
         setRows(start)
       })
@@ -123,9 +126,11 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       const n = ddCountFromCart(it, r.ai.anzahl, r.ai.preis_eur) ?? ddPortions(it, r.ai.menge, r.ai.einheit)
       return update(r.key, { choice, amount: String(n).replace('.', ',') })
     }
-    if (choice === 'ai') return update(r.key, { choice, amount: String(r.ai.menge).replace('.', ',') })
+    // Aktuelles (z. B. gewogenes) Gewicht beim Wechsel der Auswahl behalten
+    const amount = r.ai.einheit === 'Stück' || r.choice.startsWith('dd:') ? r.ai.menge : Math.round(gramsOf(r) || r.ai.menge)
+    if (choice === 'ai') return update(r.key, { choice, amount: String(amount).replace('.', ',') })
     const f = byId.get(choice)!
-    const amt = amountFor({ text: '', amount: r.ai.menge, unit: r.ai.einheit === 'Stück' ? 'stk' : r.ai.einheit, unitWord: null, query: '', size: null }, f)
+    const amt = amountFor({ text: '', amount, unit: r.ai.einheit === 'Stück' ? 'stk' : r.ai.einheit, unitWord: null, query: '', size: null }, f)
     update(r.key, { choice, amount: String(amt).replace('.', ',') })
   }
 
@@ -293,12 +298,12 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
                 }}
               />
             </div>
-            {netWeight > 0 && (
+            {netWeight > 0 && Math.abs(netWeight - sumGrams) >= 1 && (
               <button className="btn primary" onClick={() => setRows((rs) => distribute(rs!, netWeight))}>
                 {fmt(netWeight)} g Essen auf die Zutaten verteilen (bisher {fmt(Math.round(sumGrams))} g)
               </button>
             )}
-            <p className="muted small">Tipp: Schale vorher auf der Waage mit TARE auf 0 stellen, dann hier 0 bei Schale eintragen. Pappschale Salatbar ca. 20 g.</p>
+            <p className="muted small">Liegt das Essen direkt auf der Waage oder hast du die Schale mit TARE auf 0 gestellt, gehört bei Schale eine 0 hin. Pappschale Salatbar ca. 20 g.</p>
           </div>
         )}
         {rows && rows.length > 0 && (

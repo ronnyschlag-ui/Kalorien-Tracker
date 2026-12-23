@@ -21,9 +21,10 @@ const str = { anyOf: [{ type: 'string' }, { type: 'null' }] }
 const FOOD_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['items', 'hinweis', 'waage_g', 'anteil'],
+  required: ['items', 'hinweis', 'waage_g', 'schale_g', 'anteil'],
   properties: {
     waage_g: { ...num, description: 'Gewicht in Gramm, wenn eine Küchenwaage mit Anzeige im Bild zu sehen ist, sonst null' },
+    schale_g: { ...num, description: 'Nur mit Küchenwaage: Gewicht von Schale/Teller, das im angezeigten Wert steckt. 0, wenn das Essen direkt auf der Waage liegt oder tariert wurde. null, wenn keine Waage zu sehen ist' },
     anteil: { ...num, description: 'Nur bei Zutatenlisten/Rezepten mit Vermerk wie "davon 2/3 rechnen" oder "halbe Portion": gegessener Anteil als Dezimalzahl (z. B. 0.667), sonst null' },
     items: {
       type: 'array',
@@ -72,7 +73,8 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
 - Bei einem Screenshot einer Bestellung oder eines Warenkorbs: jede Position einzeln, mit Anzahl (z. B. "2x") und Preis bzw. Aufpreis in Euro, genau wie angezeigt. Ist eine Position teurer als üblich, könnte sie mehrfach bestellt sein; die Anzahl dann nur eintragen, wenn sie sichtbar ist.
-- Ist eine Küchenwaage mit Anzeige zu sehen, trage den angezeigten Wert in waage_g ein. Die Mengen aller Komponenten sollen dann zusammen etwa diesem Gewicht minus Schale/Teller entsprechen (Pappschale ca. 20 g, Teller ca. 400 g, falls nicht tariert).
+- Brot und Brötchen: Bestimme die Sorte nach Krustenfarbe und Belag, nicht nach der Form. Dunkle, rotbraune Kruste, oft mit Mehl, Schrot oder Flocken bestreut = "Roggenbrötchen". Viele sichtbare Körner = "Körnerbrötchen". Glänzend braun mit Salz = "Laugenbrötchen". "Kaisersemmel" nur bei heller, goldgelber Kruste mit sternförmigem Einschnitt. Nenne im Namen genau eine Sorte, die zum Hinweis passt, und nutze die Nährwerte dieser Sorte (Roggenbrötchen ca. 230 kcal pro 100 g).
+- Ist eine Küchenwaage mit Anzeige zu sehen, lies den Wert Ziffer für Ziffer ab und trage ihn in waage_g ein. Liegt das Essen direkt auf der Waage, ist schale_g 0. Steht eine Schale oder ein Teller darauf, schätze deren Gewicht in schale_g (Pappschale ca. 20 g, Teller ca. 400 g), oder 0, wenn der Wert zeigt, dass tariert wurde. Die Mengen aller Komponenten müssen zusammen waage_g minus schale_g ergeben.
 - Bei einer (handgeschriebenen) Zutatenliste oder einem Rezept: jede Zutat einzeln mit der GANZEN angegebenen Menge. Stehen dort Kalorien pro 100 g, nutze genau diese Werte (sicherheit "hoch").
 - Steht ein Vermerk wie "davon 2/3 rechnen", "nur die Hälfte" oder "1 von 4 Portionen", trage den Anteil als Dezimalzahl in anteil ein (2/3 = 0.667). Die Mengen der Zutaten NICHT selbst kürzen, das macht die App. Ohne Vermerk ist anteil null.
 - Ist kein Essen zu sehen, gib eine leere Liste zurück und erkläre es im Hinweis.`
