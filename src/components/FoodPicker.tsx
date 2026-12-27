@@ -113,6 +113,9 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
           />
           {!q && (
             <>
+              <button className="btn full" onClick={() => setOwn(newOwnFood(''))}>
+                ➕ Neues Lebensmittel anlegen
+              </button>
               <div className="subtabs">
                 <button className={tab === 'fav' ? 'on' : ''} onClick={() => setTab('fav')}>
                   ⭐ Favoriten
