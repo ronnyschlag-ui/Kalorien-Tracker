@@ -71,4 +71,37 @@ async function call<T>(mode: 'essen' | 'sport', file: File): Promise<T> {
 }
 
 export const estimateFood = (file: File) => call<AiFoodResult>('essen', file)
+/** Nährwerte eines Lebensmittels, umgerechnet auf 100 g/ml bzw. 1 Stück */
+export interface LabelValues {
+  name: string
+  unit: 'g' | 'stk'
+  kcal: number
+  protein: number
+  carbs: number
+  fat: number
+  fiber: number | null
+}
+
+/**
+ * Liest eine Nährwerttabelle (oder schätzt das Lebensmittel) auf einem Foto.
+ * Die KI-Funktion liefert Werte für eine Menge; hier wird auf 100 g/ml bzw. 1 Stück umgerechnet.
+ */
+export async function readLabel(file: File): Promise<LabelValues> {
+  const r = await estimateFood(file)
+  const it = r.items.find((x) => x.menge > 0)
+  if (!it) throw new Error(r.hinweis || 'Auf dem Foto wurden keine Nährwerte erkannt.')
+  const unit = it.einheit === 'Stück' ? 'stk' : 'g'
+  const f = (unit === 'g' ? 100 : 1) / it.menge
+  const per = (v: number) => Math.round(v * f * 10) / 10
+  return {
+    name: it.name,
+    unit,
+    kcal: Math.round(it.kcal * f),
+    protein: per(it.eiweiss_g),
+    carbs: per(it.kohlenhydrate_g),
+    fat: per(it.fett_g),
+    fiber: it.ballaststoffe_g != null ? per(it.ballaststoffe_g) : null,
+  }
+}
+
 export const readSport = (file: File) => call<AiSportResult>('sport', file)

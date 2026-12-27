@@ -4,6 +4,7 @@ import { bodyAt, calcBmr, entryValues, streak, summarizeDay, weekBudget } from '
 import { addDays, formatLong, today } from '../lib/date'
 import { fmt, num, numSteps, uid } from '../lib/format'
 import { parseSportText, sportTypeFor } from '../lib/voice'
+import { ownFoodFromEntry, resolveOwnFood, type OwnFood } from '../lib/ownFood'
 import { useSwipe } from '../lib/swipe'
 import { fmtSleep } from '../lib/sleep'
 import { ACTIVITY_LEVELS, MAIN_SPORTS, MEALS, SPORT_TYPES, type ActivityLevel, type Activity, type DayOverride, type FoodEntry } from '../types'
@@ -11,6 +12,7 @@ import DateNav from './DateNav'
 import Summary from './Summary'
 import FoodPicker from './FoodPicker'
 import Modal from './Modal'
+import OwnFoodFields, { OwnFoodModes } from './OwnFoodFields'
 import VoiceButton from './VoiceButton'
 import VoiceFoodDialog from './VoiceFoodDialog'
 import BarcodeDialog from './BarcodeDialog'
@@ -388,22 +390,47 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
   const [meal, setMeal] = useState(entry.meal || 'Snacks')
   const [date, setDate] = useState(entry.date)
   const byFood = food && entry.unit !== 'frei'
+  // Menge ohne Lebensmittel in der Datenbank (nicht gespeichert oder gelöscht): Werte anteilig umrechnen
+  const byAmount = !byFood && entry.unit !== 'frei' && entry.amount > 0
+  /** freier Eintrag, der auf kcal pro 100 g / Stück umgestellt wird */
+  const [own, setOwn] = useState<OwnFood | null>(null)
   const a = num(amount) ?? 0
-  const vals = byFood ? entryValues(food, a) : freeVals(entry, num(kcal) ?? 0)
+  const ownRes = own ? resolveOwnFood(own, d.foods) : null
+  const vals = byFood ? entryValues(food, a) : byAmount ? freeVals(entry, Math.round((entry.kcal * a) / entry.amount)) : freeVals(entry, num(kcal) ?? 0)
+  const setMode = (mode: OwnFood['mode']) => setOwn(mode === 'frei' ? null : ownFoodFromEntry(entry, mode))
+
+  async function submit() {
+    if (own) {
+      if (!ownRes) {
+        d.showToast('Bitte Name, Kalorien und Menge eintragen.')
+        return
+      }
+      if (ownRes.newFood) await d.save('foods', [ownRes.newFood])
+      d.save('food_entries', [{ ...entry, ...ownRes.item, meal, date }])
+    } else {
+      d.save('food_entries', [{ ...entry, amount: byFood || byAmount ? a : 1, ...vals, meal, date }])
+    }
+    onClose()
+  }
 
   return (
     <Modal title={entry.name} onClose={onClose}>
       <div className="stack">
-        {byFood ? (
+        {byFood || byAmount ? (
           <div className="row">
             <label className="grow">Menge ({entry.unit === 'g' ? 'Gramm' : 'Stück'})</label>
             <input inputMode="decimal" className="w120" value={amount} onChange={(e) => setAmount(e.target.value)} />
           </div>
+        ) : own ? (
+          <OwnFoodFields value={own} onChange={setOwn} onMode={setMode} />
         ) : (
-          <div className="row">
-            <label className="grow">Kalorien</label>
-            <input inputMode="numeric" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
-          </div>
+          <>
+            <OwnFoodModes mode="frei" onMode={setMode} />
+            <div className="row">
+              <label className="grow">Kalorien gesamt</label>
+              <input inputMode="numeric" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
+            </div>
+          </>
         )}
         <div className="chips">
           {MEALS.map((m) => (
@@ -417,14 +444,11 @@ function EditEntry({ entry, onClose }: { entry: FoodEntry; onClose: () => void }
           <input type="date" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
         </div>
         <p className="center-text">
-          <b>{fmt(vals.kcal)} kcal</b>
+          <b>{own ? (ownRes ? fmt(ownRes.item.kcal) : '–') : fmt(vals.kcal)} kcal</b>
         </p>
         <button
           className="btn primary"
-          onClick={() => {
-            d.save('food_entries', [{ ...entry, amount: byFood ? a : 1, ...vals, meal, date }])
-            onClose()
-          }}
+          onClick={submit}
         >
           Speichern
         </button>

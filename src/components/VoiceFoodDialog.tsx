@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { useData } from '../DataContext'
 import { itemFromFood } from '../lib/calc'
 import { fmt, num } from '../lib/format'
-import { amountFor, matchFood, parseFoodText } from '../lib/voice'
-import { MEALS } from '../types'
+import { amountFor, matchFood, parseFoodText, type ParsedFood } from '../lib/voice'
+import { newOwnFood, resolveOwnFood, type OwnFood } from '../lib/ownFood'
+import { MEALS, type Food, type TemplateItem } from '../types'
 import Modal from './Modal'
+import OwnFoodFields from './OwnFoodFields'
 import VoiceButton from './VoiceButton'
 
 interface Row {
@@ -13,8 +15,16 @@ interface Row {
   foodId: string | null
   candidates: string[]
   amount: string
-  freeKcal: string
+  /** Eingaben, falls nicht in der Datenbank */
+  own: OwnFood
   on: boolean
+}
+
+/** Vorbelegung für ein unbekanntes Lebensmittel: Name ohne Mengenwörter, Menge wie gesprochen */
+function ownFrom(p: ParsedFood): OwnFood {
+  const name = p.query.charAt(0).toUpperCase() + p.query.slice(1)
+  if (p.unit === 'g' || p.unit === 'ml') return newOwnFood(name, 'g', p.amount ?? 100)
+  return p.amount !== null || p.unit ? newOwnFood(name, 'stk', p.amount ?? 1) : newOwnFood(name)
 }
 
 export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose }: { text: string; date: string; meal: string; onClose: () => void }) {
@@ -30,7 +40,7 @@ export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose
         foodId: m.food?.id ?? null,
         candidates: m.candidates.map((c) => c.id),
         amount: String(m.amount).replace('.', ','),
-        freeKcal: '',
+        own: ownFrom(p),
         on: true,
       }
     })
@@ -45,19 +55,26 @@ export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose
     update(r.key, { foodId: id || null, amount: f && p ? String(amountFor(p, f)).replace('.', ',') : r.amount })
   }
 
-  const items = rows
-    .filter((r) => r.on)
-    .map((r) => {
-      const f = r.foodId ? byId.get(r.foodId) : null
-      if (f) return itemFromFood(f, num(r.amount) ?? 0)
-      const k = num(r.freeKcal)
-      return k === null ? null : { food_id: null, name: r.text, unit: 'frei' as const, amount: 1, kcal: Math.round(k) }
-    })
-    .filter((x): x is NonNullable<typeof x> => !!x && x.amount > 0)
+  const items: TemplateItem[] = []
+  const newFoods: Food[] = []
+  for (const r of rows) {
+    if (!r.on) continue
+    const f = r.foodId ? byId.get(r.foodId) : null
+    if (f) {
+      const it = itemFromFood(f, num(r.amount) ?? 0)
+      if (it.amount > 0) items.push(it)
+      continue
+    }
+    const o = resolveOwnFood(r.own, [...d.foods, ...newFoods])
+    if (!o) continue
+    items.push(o.item)
+    if (o.newFood) newFoods.push(o.newFood)
+  }
   const total = items.reduce((s, i) => s + i.kcal, 0)
 
   async function addAll() {
     if (!items.length) return
+    if (newFoods.length) await d.save('foods', newFoods)
     await d.addItems(date, meal, items)
     d.showToast(`${items.length} Einträge in ${meal} ✓`)
     onClose()
@@ -72,7 +89,7 @@ export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose
         {rows.length === 0 && <p>Ich konnte nichts zuordnen. Versuch es z. B. mit „200 Gramm Hähnchenbrust und ein Apfel“.</p>}
         {rows.map((r) => {
           const f = r.foodId ? byId.get(r.foodId) : null
-          const kcal = f ? itemFromFood(f, num(r.amount) ?? 0).kcal : num(r.freeKcal)
+          const kcal = f ? itemFromFood(f, num(r.amount) ?? 0).kcal : resolveOwnFood(r.own, d.foods)?.item.kcal
           return (
             <div key={r.key} className={'voice-row' + (r.on ? '' : ' off')}>
               <div className="row-between">
@@ -87,7 +104,7 @@ export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose
                     {byId.get(id)?.name} ({fmt(byId.get(id)?.kcal)} kcal/{byId.get(id)?.unit === 'g' ? '100 g' : 'Stk.'})
                   </option>
                 ))}
-                <option value="">– nicht in der Datenbank, Kalorien selbst eingeben –</option>
+                <option value="">– nicht in der Datenbank, selbst anlegen –</option>
               </select>
               {f ? (
                 <div className="row">
@@ -95,10 +112,7 @@ export default function VoiceFoodDialog({ text, date, meal: initialMeal, onClose
                   <input inputMode="decimal" className="w120" value={r.amount} onChange={(e) => update(r.key, { amount: e.target.value })} />
                 </div>
               ) : (
-                <div className="row">
-                  <label className="grow small">Kalorien</label>
-                  <input inputMode="numeric" className="w120" value={r.freeKcal} onChange={(e) => update(r.key, { freeKcal: e.target.value })} />
-                </div>
+                <OwnFoodFields compact value={r.own} onChange={(own) => update(r.key, { own })} />
               )}
             </div>
           )

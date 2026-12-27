@@ -5,6 +5,7 @@ import { fmt, num, uid } from '../lib/format'
 import { searchFoods } from '../lib/foodSearch'
 import type { Food, Unit } from '../types'
 import Modal from './Modal'
+import LabelPhotoButton from './LabelPhotoButton'
 import Recipes from './Recipes'
 
 export default function FoodDb() {
@@ -167,6 +168,17 @@ function FoodForm({ food, cats, onClose }: { food: Food; cats: string[]; onClose
           <label className="grow">Kalorien {unit === 'g' ? 'pro 100 g' : 'pro Stück'}</label>
           <input inputMode="decimal" className="w120" value={kcal} onChange={(e) => setKcal(e.target.value)} />
         </div>
+        <LabelPhotoButton
+          onValues={(v) => {
+            setName((n) => n.trim() || v.name)
+            setUnit(v.unit)
+            setKcal(str(v.kcal))
+            setProtein(str(v.protein))
+            setCarbs(str(v.carbs))
+            setFat(str(v.fat))
+            setFiber(str(v.fiber))
+          }}
+        />
         {d.hasMacros && (
           <>
             <p className="muted small">Makros {unit === 'g' ? 'pro 100 g' : 'pro Stück'} (optional):</p>
