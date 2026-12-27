@@ -17,7 +17,7 @@ export default function LabelPhotoButton({ onValues }: { onValues: (v: LabelValu
     setBusy(true)
     try {
       onValues(await readLabel(file))
-      d.showToast('Werte übernommen. Bitte kurz mit der Packung vergleichen.')
+      d.showToast('Werte von der Packung abgelesen. Bitte kurz vergleichen.')
     } catch (e) {
       d.showToast((e as Error).message)
     } finally {
@@ -45,7 +45,7 @@ export default function LabelPhotoButton({ onValues }: { onValues: (v: LabelValu
 
   return (
     <>
-      <p className="muted small">{busy ? '⏳ Nährwerte werden gelesen …' : 'Nährwerttabelle auslesen:'}</p>
+      <p className="muted small">{busy ? '⏳ Nährwerte werden gelesen …' : 'Nährwerte von der Packung ablesen:'}</p>
       <div className="row">
         {button('📸 Kamera', true)}
         {button('🖼️ Galerie', false)}

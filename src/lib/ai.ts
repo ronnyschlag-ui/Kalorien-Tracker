@@ -34,10 +34,9 @@ export interface AiSportResult {
   hinweis: string
 }
 
-/** Verkleinert ein Foto auf max. 1280 px (spart Kosten und Upload-Zeit) */
-export async function prepareImage(file: File): Promise<{ data: string; mediaType: string }> {
+/** Verkleinert ein Foto (spart Kosten und Upload-Zeit) */
+export async function prepareImage(file: File, max = 1280): Promise<{ data: string; mediaType: string }> {
   const bmp = await createImageBitmap(file)
-  const max = 1280
   const s = Math.min(1, max / Math.max(bmp.width, bmp.height))
   const c = document.createElement('canvas')
   c.width = Math.round(bmp.width * s)
@@ -47,9 +46,9 @@ export async function prepareImage(file: File): Promise<{ data: string; mediaTyp
   return { data: url.split(',')[1], mediaType: 'image/jpeg' }
 }
 
-async function call<T>(mode: 'essen' | 'sport', file: File): Promise<T> {
+async function call<T>(mode: 'essen' | 'sport' | 'naehrwerte', file: File, maxPx?: number): Promise<T> {
   if (!supabase) throw new Error('Die KI-Funktion braucht die Cloud-Anmeldung.')
-  const img = await prepareImage(file)
+  const img = await prepareImage(file, maxPx)
   const { data, error } = await supabase.functions.invoke('ki-schaetzung', { body: { mode, image: img.data, mediaType: img.mediaType } })
   if (error) {
     // Fehlermeldung der Funktion auslesen
@@ -71,36 +70,54 @@ async function call<T>(mode: 'essen' | 'sport', file: File): Promise<T> {
 }
 
 export const estimateFood = (file: File) => call<AiFoodResult>('essen', file)
-/** Nährwerte eines Lebensmittels, umgerechnet auf 100 g/ml bzw. 1 Stück */
+interface AiLabelResult {
+  gefunden: boolean
+  name: string
+  bezug: 'g' | 'ml' | 'Stück'
+  bezug_menge: number
+  kcal: number | null
+  kj: number | null
+  eiweiss_g: number | null
+  kohlenhydrate_g: number | null
+  fett_g: number | null
+  ballaststoffe_g: number | null
+  hinweis: string
+}
+
+/** Von der Packung abgelesene Nährwerte pro 100 g/ml bzw. 1 Stück; null = nicht lesbar */
 export interface LabelValues {
   name: string
   unit: 'g' | 'stk'
-  kcal: number
-  protein: number
-  carbs: number
-  fat: number
+  kcal: number | null
+  protein: number | null
+  carbs: number | null
+  fat: number | null
   fiber: number | null
 }
 
-/**
- * Liest eine Nährwerttabelle (oder schätzt das Lebensmittel) auf einem Foto.
- * Die KI-Funktion liefert Werte für eine Menge; hier wird auf 100 g/ml bzw. 1 Stück umgerechnet.
- */
+/** Liest die gedruckten Nährwerte einer Packung ab, ohne zu schätzen */
 export async function readLabel(file: File): Promise<LabelValues> {
-  const r = await estimateFood(file)
-  const it = r.items.find((x) => x.menge > 0)
-  if (!it) throw new Error(r.hinweis || 'Auf dem Foto wurden keine Nährwerte erkannt.')
-  const unit = it.einheit === 'Stück' ? 'stk' : 'g'
-  const f = (unit === 'g' ? 100 : 1) / it.menge
-  const per = (v: number) => Math.round(v * f * 10) / 10
+  let r: AiLabelResult
+  try {
+    r = await call<AiLabelResult>('naehrwerte', file, 2000)
+  } catch (e) {
+    // ältere KI-Funktion kennt den Modus noch nicht
+    if ((e as Error).message === 'Ungültige Anfrage.') throw new Error('Zum Ablesen der Packung muss die KI-Funktion in Supabase einmal aktualisiert werden.')
+    throw e
+  }
+  if (!r.gefunden || !(r.bezug_menge > 0)) throw new Error('Keine Nährwerttabelle lesbar. ' + r.hinweis)
+  const unit = r.bezug === 'Stück' ? 'stk' : 'g'
+  const f = (unit === 'g' ? 100 : 1) / r.bezug_menge
+  // Bei „pro 100 g“ bleibt jede Zahl genau wie gedruckt
+  const per = (v: number | null) => (v === null ? null : f === 1 ? v : Math.round(v * f * 10) / 10)
   return {
-    name: it.name,
+    name: r.name,
     unit,
-    kcal: Math.round(it.kcal * f),
-    protein: per(it.eiweiss_g),
-    carbs: per(it.kohlenhydrate_g),
-    fat: per(it.fett_g),
-    fiber: it.ballaststoffe_g != null ? per(it.ballaststoffe_g) : null,
+    kcal: per(r.kcal ?? (r.kj === null ? null : Math.round(r.kj / 4.184))),
+    protein: per(r.eiweiss_g),
+    carbs: per(r.kohlenhydrate_g),
+    fat: per(r.fett_g),
+    fiber: per(r.ballaststoffe_g),
   }
 }
 
