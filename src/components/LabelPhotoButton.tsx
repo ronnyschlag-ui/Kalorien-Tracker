@@ -1,15 +1,19 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useData } from '../DataContext'
 import { readLabel, type LabelValues } from '../lib/ai'
 import { supabase } from '../lib/backend'
 
-/** Nährwerttabelle fotografieren und die Werte übernehmen */
+/** Nährwerttabelle fotografieren (Kamera oder Galerie) und die Werte übernehmen */
 export default function LabelPhotoButton({ onValues }: { onValues: (v: LabelValues) => void }) {
   const d = useData()
   const [busy, setBusy] = useState(false)
+  /** Vorschau, damit ein versehentlich gewähltes Bild sofort auffällt */
+  const [preview, setPreview] = useState<string | null>(null)
+  useEffect(() => () => void (preview && URL.revokeObjectURL(preview)), [preview])
   if (!supabase) return null
 
   async function read(file: File) {
+    setPreview(URL.createObjectURL(file))
     setBusy(true)
     try {
       onValues(await readLabel(file))
@@ -21,12 +25,13 @@ export default function LabelPhotoButton({ onValues }: { onValues: (v: LabelValu
     }
   }
 
-  return (
-    <label className="btn center-text">
-      {busy ? '⏳ Nährwerte werden gelesen …' : '📸 Nährwerttabelle fotografieren'}
+  const button = (label: string, camera: boolean) => (
+    <label className="btn grow center-text">
+      {label}
       <input
         type="file"
         accept="image/*"
+        capture={camera ? 'environment' : undefined}
         hidden
         disabled={busy}
         onChange={(e) => {
@@ -36,5 +41,16 @@ export default function LabelPhotoButton({ onValues }: { onValues: (v: LabelValu
         }}
       />
     </label>
+  )
+
+  return (
+    <>
+      <p className="muted small">{busy ? '⏳ Nährwerte werden gelesen …' : 'Nährwerttabelle auslesen:'}</p>
+      <div className="row">
+        {button('📸 Kamera', true)}
+        {button('🖼️ Galerie', false)}
+      </div>
+      {preview && <img src={preview} alt="Gewähltes Foto" className="photo-preview" />}
+    </>
   )
 }
