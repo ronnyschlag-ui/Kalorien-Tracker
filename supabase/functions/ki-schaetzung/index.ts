@@ -90,18 +90,32 @@ const LABEL_SCHEMA = {
 const BODY_SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['gewicht_kg', 'koerperfett_prozent', 'fettmasse_kg', 'datum', 'hinweis'],
+  required: ['messungen', 'hinweis'],
   properties: {
-    gewicht_kg: { ...num, description: 'Angezeigtes Körpergewicht in kg mit allen Nachkommastellen, null wenn nicht lesbar' },
-    koerperfett_prozent: { ...num, description: 'Angezeigter Körperfettanteil in Prozent, null wenn keine Prozentangabe zu sehen ist' },
-    fettmasse_kg: { ...num, description: 'Angezeigte Körperfettmasse in kg, null wenn nicht zu sehen' },
-    datum: { ...str, description: 'Datum der Messung als JJJJ-MM-TT, nur wenn es mit Tag, Monat und Jahr sichtbar ist, sonst null' },
+    messungen: {
+      type: 'array',
+      description: 'Jede Messung auf dem Bild einzeln, älteste zuerst. Leer, wenn keine Messwerte lesbar sind',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['datum', 'gewicht_kg', 'koerperfett_prozent', 'fettmasse_kg'],
+        properties: {
+          datum: { ...str, description: 'Datum dieser Messung als JJJJ-MM-TT, nur wenn es mit Tag, Monat und Jahr sichtbar ist, sonst null' },
+          gewicht_kg: { ...num, description: 'Angezeigtes Körpergewicht in kg mit allen Nachkommastellen, null wenn nicht lesbar' },
+          koerperfett_prozent: { ...num, description: 'Angezeigter Körperfettanteil in Prozent, null wenn keine Prozentangabe zu sehen ist' },
+          fettmasse_kg: { ...num, description: 'Angezeigte Körperfettmasse in kg, null wenn nicht zu sehen' },
+        },
+      },
+    },
     hinweis: { type: 'string', description: 'Ein kurzer Satz auf Deutsch, z. B. welcher Wert unleserlich ist. Leer, wenn nichts.' },
   },
 }
 
 const BODY_PROMPT = `Das Bild ist ein Screenshot aus der App einer Körperwaage oder ein Foto vom Display einer Personenwaage. Lies die Messwerte ab. Schätze und berechne nichts.
 - Übernimm jede Zahl Ziffer für Ziffer mit allen Nachkommastellen. Punkt und Komma sind beide Dezimaltrennzeichen.
+- Meist zeigt das Bild eine Messung. Ein Vergleich ("Datenvergleich") oder Verlauf zeigt mehrere: gib dann jede einzeln mit ihrem eigenen Datum zurück und ordne jeden Wert der Spalte bzw. Zeile seines Datums zu.
+- Veränderungen und Differenzen (z. B. "-1.05kg", "-0.5%", Pfeile, "Gewichtsveränderung") sind keine Messwerte. Lass sie weg.
+- Datumsangaben wie 22/12/2026 oder 22.12.2026 sind Tag, Monat, Jahr.
 - gewicht_kg ist das gesamte Körpergewicht ("Gewicht"), nicht Muskelmasse, Magermasse, Zielgewicht oder eine Veränderung.
 - koerperfett_prozent ist der Fettanteil in Prozent ("Körperfett", "Fettmasse 15.8%"). Verwechsle ihn nicht mit Körperwasser, Protein, viszeralem Fett oder BMI. Steht die Fettmasse nur in kg da, trage sie in fettmasse_kg ein und lass koerperfett_prozent auf null.
 - Nur kg-Werte übernehmen. Zeigt die Waage eine andere Einheit (lb, st), setze gewicht_kg auf null und sage es im Hinweis.

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData } from '../DataContext'
-import { readBody } from '../lib/ai'
+import { readBody, type BodyValues } from '../lib/ai'
 import { calcBmr } from '../lib/calc'
 import { formatShort, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
@@ -12,7 +12,8 @@ import RealityCheck from './RealityCheck'
 
 export default function Body() {
   const d = useData()
-  const [edit, setEdit] = useState<BodyLog | null>(null)
+  /** null = geschlossen, 'neu' = neue Messung, sonst die angetippte Messung */
+  const [edit, setEdit] = useState<BodyLog | 'neu' | null>(null)
   const bmr = calcBmr(d.settingsData, d.body_logs, today())
   const logs = useMemo(() => [...d.body_logs].sort((a, b) => b.date.localeCompare(a.date)), [d.body_logs])
   const chart = useMemo(
@@ -20,17 +21,12 @@ export default function Body() {
     [logs],
   )
 
-  function openNew() {
-    const existing = d.body_logs.find((l) => l.date === today())
-    setEdit(existing ?? { id: '', date: today(), weight: bmr.weight, body_fat: bmr.bodyFat, waist: null, note: null })
-  }
-
   return (
     <>
       <div className="card">
         <div className="row-between">
           <h3>⚖️ Aktuell</h3>
-          <button className="btn small primary" onClick={openNew}>
+          <button className="btn small primary" onClick={() => setEdit('neu')}>
             + Messung
           </button>
         </div>
@@ -78,7 +74,7 @@ export default function Body() {
         ))}
         {!logs.length && <p className="muted small">Noch keine Messung. Tippe auf „+ Messung“.</p>}
       </div>
-      {edit && <BodyForm log={edit} onClose={() => setEdit(null)} />}
+      {edit && <BodyForm log={edit === 'neu' ? null : edit} onClose={() => setEdit(null)} />}
     </>
   )
 }
@@ -140,41 +136,74 @@ function BmrCard() {
   )
 }
 
-function BodyForm({ log, onClose }: { log: BodyLog; onClose: () => void }) {
+const toText = (v: number | null | undefined) => v?.toString().replace('.', ',') ?? ''
+
+/** log = vorhandene Messung bearbeiten, null = neue Messung eintragen */
+function BodyForm({ log, onClose }: { log: BodyLog | null; onClose: () => void }) {
   const d = useData()
-  const [date, setDate] = useState(log.date)
-  const [weight, setWeight] = useState(log.weight?.toString().replace('.', ',') ?? '')
-  const [bf, setBf] = useState(log.body_fat?.toString().replace('.', ',') ?? '')
-  const [waist, setWaist] = useState(log.waist?.toString().replace('.', ',') ?? '')
-  const [note, setNote] = useState(log.note ?? '')
+  const logOn = (day: string) => d.body_logs.find((l) => l.date === day && l.id !== log?.id)
+  const [date, setDate] = useState(log?.date ?? today())
+  const [start] = useState(() => {
+    if (log) return log
+    const last = calcBmr(d.settingsData, d.body_logs, today())
+    return logOn(today()) ?? { weight: last.weight, body_fat: last.bodyFat, waist: null, note: null }
+  })
+  const [weight, setWeight] = useState(toText(start.weight))
+  const [bf, setBf] = useState(toText(start.body_fat))
+  const [waist, setWaist] = useState(toText(start.waist))
+  const [note, setNote] = useState(start.note ?? '')
+  /** mehrere Messungen auf einem Bild */
+  const [several, setSeveral] = useState<BodyValues[] | null>(null)
+  const sameDay = logOn(date)
+
+  /** Neue Messung: beim Tageswechsel die dort schon gespeicherten Werte zeigen, selbst Eingetipptes bleibt stehen */
+  function changeDate(day: string) {
+    setDate(day)
+    if (log) return
+    const next = logOn(day)
+    if (next && weight === toText(sameDay?.weight ?? start.weight)) setWeight(toText(next.weight))
+    if (next && bf === toText(sameDay?.body_fat ?? start.body_fat)) setBf(toText(next.body_fat))
+    if (waist === toText(sameDay?.waist)) setWaist(toText(next?.waist))
+    if (note === (sameDay?.note ?? '')) setNote(next?.note ?? '')
+  }
 
   async function readScale(file: File) {
-    const v = await readBody(file)
-    if (v.weight !== null) setWeight(v.weight.toString().replace('.', ','))
-    if (v.bodyFat !== null) setBf(v.bodyFat.toString().replace('.', ','))
+    const found = await readBody(file)
+    if (found.length > 1) {
+      setSeveral(found)
+      return `${found.length} Messungen abgelesen. Bitte kurz vergleichen.`
+    }
+    const v = found[0]
+    const otherDay = v.date && v.date !== date ? v.date : null
+    // Beim Bearbeiten das Datum nicht selbst umstellen, sonst würde die Messung verschoben
+    if (otherDay && !log) changeDate(otherDay)
+    if (v.weight !== null) setWeight(toText(v.weight))
+    if (v.bodyFat !== null) setBf(toText(v.bodyFat))
     if (v.weight === null) return 'Nur Körperfett gefunden. Bitte das Gewicht prüfen.'
     if (v.bodyFat === null) return 'Nur Gewicht gefunden. Bitte das Körperfett prüfen.'
-    // Datum nicht selbst umstellen, sonst würde eine vorhandene Messung verschoben
-    if (v.date && v.date !== date) return `Werte abgelesen. Auf dem Bild steht der ${formatShort(v.date)} – bitte das Datum prüfen.`
+    if (otherDay) return log ? `Werte abgelesen. Auf dem Bild steht der ${formatShort(otherDay)} Bitte das Datum prüfen.` : `Werte vom ${formatShort(otherDay)} abgelesen. Bitte kurz vergleichen.`
     return 'Werte von der Waage abgelesen. Bitte kurz vergleichen.'
   }
 
   function submit() {
-    const sameDay = d.body_logs.find((l) => l.date === date && l.id !== log.id)
-    const id = log.id || sameDay?.id || uid()
+    // Neue Messung: nur die Messung desselben Tages ersetzen, nie die eines anderen Tages
+    const id = log?.id ?? sameDay?.id ?? uid()
     d.save('body_logs', [{ id, date, weight: num(weight), body_fat: num(bf), waist: num(waist), note: note.trim() || null }])
-    if (log.id && sameDay) d.remove('body_logs', [sameDay.id])
+    if (log && sameDay) d.remove('body_logs', [sameDay.id])
     onClose()
   }
 
+  if (several) return <SeveralForm values={several} onClose={onClose} />
+
   return (
-    <Modal title={log.id ? 'Messung bearbeiten' : 'Neue Messung'} onClose={onClose}>
+    <Modal title={log ? 'Messung bearbeiten' : 'Neue Messung'} onClose={onClose}>
       <div className="stack">
         <PhotoReadButtons label="Werte von der Waage ablesen (Foto oder Screenshot):" busyLabel="Waage wird gelesen …" onPhoto={readScale} />
         <div className="row">
           <label className="grow">Datum</label>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          <input type="date" value={date} onChange={(e) => changeDate(e.target.value)} />
         </div>
+        {sameDay && <p className="muted small">Für diesen Tag gibt es schon eine Messung. Sie wird beim Speichern ersetzt.</p>}
         <div className="row">
           <label className="grow">Gewicht (kg)</label>
           <input inputMode="decimal" className="w120" value={weight} onChange={(e) => setWeight(e.target.value)} autoFocus />
@@ -188,10 +217,10 @@ function BodyForm({ log, onClose }: { log: BodyLog; onClose: () => void }) {
           <input inputMode="decimal" className="w120" value={waist} onChange={(e) => setWaist(e.target.value)} />
         </div>
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Notiz (optional)" />
-        <button className="btn primary" onClick={submit}>
+        <button className="btn primary" onClick={submit} disabled={!date}>
           Speichern
         </button>
-        {log.id && (
+        {log && (
           <button
             className="btn danger"
             onClick={() => {
@@ -202,6 +231,66 @@ function BodyForm({ log, onClose }: { log: BodyLog; onClose: () => void }) {
             Löschen
           </button>
         )}
+      </div>
+    </Modal>
+  )
+}
+
+/** Mehrere von einem Bild abgelesene Messungen prüfen und unter ihrem jeweiligen Datum speichern */
+function SeveralForm({ values, onClose }: { values: BodyValues[]; onClose: () => void }) {
+  const d = useData()
+  const [rows, setRows] = useState(() => values.map((v) => ({ date: v.date ?? '', weight: toText(v.weight), bf: toText(v.bodyFat) })))
+  const change = (i: number, patch: Partial<(typeof rows)[number]>) => setRows(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)))
+  const dates = rows.map((r) => r.date)
+  const missingDate = dates.includes('')
+  const sameDate = !missingDate && new Set(dates).size < dates.length
+
+  function submit() {
+    d.save(
+      'body_logs',
+      rows.map((r) => {
+        const old = d.body_logs.find((l) => l.date === r.date)
+        return {
+          id: old?.id ?? uid(),
+          date: r.date,
+          weight: num(r.weight) ?? old?.weight ?? null,
+          body_fat: num(r.bf) ?? old?.body_fat ?? null,
+          waist: old?.waist ?? null,
+          note: old?.note ?? null,
+        }
+      }),
+    )
+    onClose()
+  }
+
+  return (
+    <Modal title={`${rows.length} Messungen gefunden`} onClose={onClose}>
+      <div className="stack">
+        {rows.map((r, i) => (
+          <div key={i} className="card stack">
+            <div className="row">
+              <label className="grow">Datum</label>
+              <input type="date" value={r.date} onChange={(e) => change(i, { date: e.target.value })} />
+            </div>
+            <div className="row">
+              <label className="grow">Gewicht (kg)</label>
+              <input inputMode="decimal" className="w120" value={r.weight} onChange={(e) => change(i, { weight: e.target.value })} />
+            </div>
+            <div className="row">
+              <label className="grow">Körperfett (%)</label>
+              <input inputMode="decimal" className="w120" value={r.bf} onChange={(e) => change(i, { bf: e.target.value })} />
+            </div>
+            {d.body_logs.some((l) => l.date === r.date) && <p className="muted small">Für diesen Tag gibt es schon eine Messung. Gewicht und Körperfett werden ersetzt.</p>}
+            <button className="btn small" onClick={() => setRows(rows.filter((_, j) => j !== i))}>
+              Nicht übernehmen
+            </button>
+          </div>
+        ))}
+        {missingDate && <p className="muted small">Bitte bei jeder Messung das Datum eintragen.</p>}
+        {sameDate && <p className="muted small">Pro Tag ist nur eine Messung möglich. Bitte ein Datum ändern oder eine Messung weglassen.</p>}
+        <button className="btn primary" onClick={submit} disabled={!rows.length || missingDate || sameDate}>
+          {rows.length === 1 ? 'Speichern' : 'Alle speichern'}
+        </button>
       </div>
     </Modal>
   )
