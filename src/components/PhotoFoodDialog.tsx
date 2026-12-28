@@ -8,7 +8,7 @@ import { matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
-import { rollAlternatives, tareFor, totalGrams } from '../lib/scale'
+import { mergeSame, rollAlternatives, tareFor, totalGrams } from '../lib/scale'
 import { parseShare, shareFromText, SHARE_PRESETS } from '../lib/share'
 import { DD_GROUPS, DD_ITEMS, ddCountFromCart, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
@@ -36,6 +36,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   const [hint, setHint] = useState('')
   const [err, setErr] = useState<string | null>(null)
   const [ddMode, setDdMode] = useState(false)
+  const [onlyRolls, setOnlyRolls] = useState(false)
   /** Gewogenes Gesamtgewicht (Waage) und Gewicht der Schale */
   const [weight, setWeight] = useState('')
   const [tare, setTare] = useState(() => localStorage.getItem('foto_schale_g') ?? '20')
@@ -54,7 +55,8 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         // „davon 2/3 rechnen“ o. Ä. auf dem Zettel: Anteil übernehmen
         const anteil = r.anteil != null && r.anteil > 0 && r.anteil < 1 ? r.anteil : shareFromText(r.hinweis)
         if (anteil) setShareText(SHARE_PRESETS.find((p) => Math.abs(p.value - anteil) < 0.01)?.label ?? String(Math.round(anteil * 100)) + ' %')
-        const rs: Row[] = r.items.map((ai, i) => {
+        const merged = mergeSame(r.items)
+        const rs: Row[] = merged.map((ai, i) => {
           const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
           const candidates = [...new Set([...rollAlternatives(ai.name, d.foods), ...m.candidates.slice(0, 5).map((c) => c.id)])]
           const gewicht_g = totalGrams(ai, byId.get(candidates[0]))
@@ -74,6 +76,10 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
           setTare(String(t))
           start = distribute(start, r.waage_g - t)
         }
+        // Nur Brötchen: kein Teller, der abgezogen werden müsste
+        const rolls = merged.length > 0 && merged.every((x) => rollAlternatives(x.name, d.foods).length > 0)
+        setOnlyRolls(rolls)
+        if (rolls && !r.waage_g) setTare('0')
         setRows(start)
       })
       .catch((e: Error) => alive && setErr(e.message))
@@ -252,7 +258,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         {!rows && !err && <p className="center muted">KI schätzt … (ca. 5–15 Sekunden)</p>}
         {err && <p className="warn">{err}</p>}
         {rows && rows.length === 0 && !ddMode && <p>Keine Lebensmittel erkannt. {hint}</p>}
-        {rows && (
+        {rows && !onlyRolls && (
           <button className={'btn' + (ddMode ? '' : ' primary')} onClick={toggleDD}>
             {ddMode ? '✓ Dean & David-Werte aktiv (tippen zum Ausschalten)' : '🥗 Das ist von Dean & David: offizielle Werte nehmen'}
           </button>
@@ -265,7 +271,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
             <div key={r.key} className={'voice-row' + (r.on ? '' : ' off')}>
               <div className="row-between">
                 <label className="small">
-                  <input type="checkbox" checked={r.on} onChange={(e) => update(r.key, { on: e.target.checked })} /> <b>{r.ai.name}</b>{' '}
+                  <input type="checkbox" checked={r.on} onChange={(e) => update(r.key, { on: e.target.checked })} /> <b>{f?.name ?? r.ai.name}</b>{' '}
                   {r.choice.startsWith('dd:') ? (
                     <span className="conf hoch">offiziell D&amp;D</span>
                   ) : r.choice === 'ai' ? (

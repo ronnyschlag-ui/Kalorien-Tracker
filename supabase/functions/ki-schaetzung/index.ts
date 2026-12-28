@@ -100,7 +100,14 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
 - Bei einem Screenshot einer Bestellung oder eines Warenkorbs: jede Position einzeln, mit Anzahl (z. B. "2x") und Preis bzw. Aufpreis in Euro, genau wie angezeigt. Ist eine Position teurer als üblich, könnte sie mehrfach bestellt sein; die Anzahl dann nur eintragen, wenn sie sichtbar ist.
-- Brot und Brötchen: Bestimme die Sorte nach Krustenfarbe und Belag, nicht nach der Form. Dunkle, rotbraune Kruste, oft mit Mehl, Schrot oder Flocken bestreut = "Roggenbrötchen". Rundum dicht mit Schrot oder Kleie bedeckt, oft kastenförmig = "Vollkornbrötchen"; ob Dinkel oder Roggen, ist von außen nicht erkennbar, also nicht in den Namen schreiben, sondern im Hinweis nennen. Viele sichtbare Körner = "Körnerbrötchen". Glänzend braun mit Salz = "Laugenbrötchen". "Kaisersemmel" nur bei heller, goldgelber Kruste mit sternförmigem Einschnitt. Nenne im Namen genau eine Sorte, die zum Hinweis passt, und nutze die Nährwerte dieser Sorte (Roggenbrötchen ca. 230 kcal pro 100 g).
+- Brot und Brötchen: Bestimme die Sorte in dieser Reihenfolge und nimm den ersten Treffer:
+  1. Oberfläche dicht mit Schrot, Kleie oder Getreideflocken bedeckt, oft kastenförmig oder eckig = "Vollkornbrötchen". Das gilt auch bei sehr dunkler Kruste.
+  2. Viele ganze Körner oder Saaten (Sonnenblume, Kürbis, Sesam, Mohn) = "Körnerbrötchen".
+  3. Glatt, glänzend braun, meist mit Salz = "Laugenbrötchen".
+  4. Rund, rotbraune, überwiegend glatte Kruste, höchstens leicht mit Mehl oder einzelnen Flocken bestreut = "Roggenbrötchen".
+  5. Helle, goldgelbe Kruste = "Brötchen hell", mit sternförmigem Einschnitt "Kaisersemmel".
+  Eine dunkle Farbe allein bedeutet nicht Roggen. Die Getreideart (Dinkel, Roggen, Weizen) ist bei Vollkorn von außen nicht erkennbar: nicht in den Namen schreiben, sondern im Hinweis kurz erwähnen. Nutze die Nährwerte der genannten Sorte (Vollkornbrötchen ca. 240, Roggenbrötchen ca. 230 kcal pro 100 g).
+- Mehrere gleiche Stücke (z. B. zwei gleiche Brötchen) sind EINE Position mit der gemeinsamen Menge, nicht mehrere Positionen.
 - Ist eine Küchenwaage mit Anzeige zu sehen, lies den Wert Ziffer für Ziffer ab und trage ihn in waage_g ein. Liegt das Essen direkt auf der Waage, ist schale_g 0. Steht eine Schale oder ein Teller darauf, schätze deren Gewicht in schale_g (Pappschale ca. 20 g, Teller ca. 400 g), oder 0, wenn der Wert zeigt, dass tariert wurde. Die Mengen aller Komponenten müssen zusammen waage_g minus schale_g ergeben.
 - Bei einer (handgeschriebenen) Zutatenliste oder einem Rezept: jede Zutat einzeln mit der GANZEN angegebenen Menge. Stehen dort Kalorien pro 100 g, nutze genau diese Werte (sicherheit "hoch").
 - Steht ein Vermerk wie "davon 2/3 rechnen", "nur die Hälfte" oder "1 von 4 Portionen", trage den Anteil als Dezimalzahl in anteil ein (2/3 = 0.667). Die Mengen der Zutaten NICHT selbst kürzen, das macht die App. Ohne Vermerk ist anteil null.

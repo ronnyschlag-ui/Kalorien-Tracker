@@ -28,6 +28,30 @@ export function totalGrams(ai: AiFoodItem, similar: Food | undefined): number | 
   return perGram > 0 && ai.kcal > 0 ? Math.round(ai.kcal / perGram) : null
 }
 
+/** Gleiche Lebensmittel, die die KI einzeln aufführt (z. B. zwei gleiche Brötchen), zu einer Zeile zusammenfassen. Bestellungen bleiben, wie sie sind */
+export function mergeSame(items: AiFoodItem[]): AiFoodItem[] {
+  const out: AiFoodItem[] = []
+  for (const x of items) {
+    const i = x.anzahl == null && x.preis_eur == null ? out.findIndex((o) => o.name === x.name && o.einheit === x.einheit && o.anzahl == null && o.preis_eur == null) : -1
+    if (i < 0) {
+      out.push(x)
+      continue
+    }
+    const o = out[i]
+    out[i] = {
+      ...o,
+      menge: o.menge + x.menge,
+      gewicht_g: o.gewicht_g && x.gewicht_g ? o.gewicht_g + x.gewicht_g : null,
+      kcal: o.kcal + x.kcal,
+      eiweiss_g: o.eiweiss_g + x.eiweiss_g,
+      kohlenhydrate_g: o.kohlenhydrate_g + x.kohlenhydrate_g,
+      fett_g: o.fett_g + x.fett_g,
+      ballaststoffe_g: o.ballaststoffe_g != null && x.ballaststoffe_g != null ? o.ballaststoffe_g + x.ballaststoffe_g : undefined,
+    }
+  }
+  return out
+}
+
 const ROLLS = ['Roggenbrötchen', 'Vollkorn-Dinkelbrötchen', 'Vollkornbrötchen', 'Körnerbrötchen', 'Mehrkornbrötchen', 'Bäcker-Brötchen', 'Laugenbrötchen']
 const ROLL_WORDS = ['vollkorn', 'dinkel', 'roggen', 'korner', 'mehrkorn', 'laugen']
 

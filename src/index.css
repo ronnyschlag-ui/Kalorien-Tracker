@@ -151,3 +151,19 @@ input[type='checkbox'] { width: auto; }
 .check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
 .check input { width: auto; margin-top: 3px; }
 .w60 { width: 60px !important; flex: 0 0 60px; text-align: right; }
+
+.update-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  z-index: 49;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #16a34a;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.5);
+}
