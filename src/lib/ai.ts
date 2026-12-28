@@ -50,7 +50,7 @@ export async function prepareImage(file: File, max = 1280): Promise<{ data: stri
   return { data: url.split(',')[1], mediaType: 'image/jpeg' }
 }
 
-async function call<T>(mode: 'essen' | 'sport' | 'naehrwerte', file: File, maxPx?: number): Promise<T> {
+async function call<T>(mode: 'essen' | 'sport' | 'naehrwerte' | 'koerper', file: File, maxPx?: number): Promise<T> {
   if (!supabase) throw new Error('Die KI-Funktion braucht die Cloud-Anmeldung.')
   const img = await prepareImage(file, maxPx)
   const { data, error } = await supabase.functions.invoke('ki-schaetzung', { body: { mode, image: img.data, mediaType: img.mediaType } })
@@ -126,3 +126,38 @@ export async function readLabel(file: File): Promise<LabelValues> {
 }
 
 export const readSport = (file: File) => call<AiSportResult>('sport', file)
+
+interface AiBodyResult {
+  gewicht_kg: number | null
+  koerperfett_prozent: number | null
+  fettmasse_kg: number | null
+  datum: string | null
+  hinweis: string
+}
+
+/** Von der Körperwaage abgelesene Werte; null = nicht lesbar */
+export interface BodyValues {
+  weight: number | null
+  bodyFat: number | null
+  /** Datum der Messung (JJJJ-MM-TT), falls auf dem Bild sichtbar */
+  date: string | null
+}
+
+/** Liest Gewicht und Körperfett von einem Waagen-Screenshot oder einem Foto der Waage ab */
+export async function readBody(file: File): Promise<BodyValues> {
+  let r: AiBodyResult
+  try {
+    r = await call<AiBodyResult>('koerper', file, 2000)
+  } catch (e) {
+    // ältere KI-Funktion kennt den Modus noch nicht
+    if ((e as Error).message === 'Ungültige Anfrage.') throw new Error('Zum Ablesen der Waage muss die KI-Funktion in Supabase einmal aktualisiert werden.')
+    throw e
+  }
+  const inRange = (v: number | null, min: number, max: number) => (v !== null && v >= min && v <= max ? v : null)
+  const weight = inRange(r.gewicht_kg, 20, 400)
+  // Zeigt die Waage das Fett nur in kg, den Anteil daraus berechnen
+  const percent = r.koerperfett_prozent ?? (weight && r.fettmasse_kg ? Math.round((r.fettmasse_kg / weight) * 1000) / 10 : null)
+  const bodyFat = inRange(percent, 2, 75)
+  if (weight === null && bodyFat === null) throw new Error('Kein Gewicht lesbar. ' + r.hinweis)
+  return { weight, bodyFat, date: r.datum }
+}

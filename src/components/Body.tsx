@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useData } from '../DataContext'
+import { readBody } from '../lib/ai'
 import { calcBmr } from '../lib/calc'
 import { formatShort, today } from '../lib/date'
 import { fmt, num, uid } from '../lib/format'
 import type { BodyLog } from '../types'
 import Modal from './Modal'
+import PhotoReadButtons from './PhotoReadButtons'
 import RealityCheck from './RealityCheck'
 
 export default function Body() {
@@ -146,6 +148,17 @@ function BodyForm({ log, onClose }: { log: BodyLog; onClose: () => void }) {
   const [waist, setWaist] = useState(log.waist?.toString().replace('.', ',') ?? '')
   const [note, setNote] = useState(log.note ?? '')
 
+  async function readScale(file: File) {
+    const v = await readBody(file)
+    if (v.weight !== null) setWeight(v.weight.toString().replace('.', ','))
+    if (v.bodyFat !== null) setBf(v.bodyFat.toString().replace('.', ','))
+    if (v.weight === null) return 'Nur Körperfett gefunden. Bitte das Gewicht prüfen.'
+    if (v.bodyFat === null) return 'Nur Gewicht gefunden. Bitte das Körperfett prüfen.'
+    // Datum nicht selbst umstellen, sonst würde eine vorhandene Messung verschoben
+    if (v.date && v.date !== date) return `Werte abgelesen. Auf dem Bild steht der ${formatShort(v.date)} – bitte das Datum prüfen.`
+    return 'Werte von der Waage abgelesen. Bitte kurz vergleichen.'
+  }
+
   function submit() {
     const sameDay = d.body_logs.find((l) => l.date === date && l.id !== log.id)
     const id = log.id || sameDay?.id || uid()
@@ -157,6 +170,7 @@ function BodyForm({ log, onClose }: { log: BodyLog; onClose: () => void }) {
   return (
     <Modal title={log.id ? 'Messung bearbeiten' : 'Neue Messung'} onClose={onClose}>
       <div className="stack">
+        <PhotoReadButtons label="Werte von der Waage ablesen (Foto oder Screenshot):" busyLabel="Waage wird gelesen …" onPhoto={readScale} />
         <div className="row">
           <label className="grow">Datum</label>
           <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />

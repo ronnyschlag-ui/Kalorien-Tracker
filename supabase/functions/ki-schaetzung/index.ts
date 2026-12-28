@@ -1,5 +1,5 @@
 // Supabase Edge Function "ki-schaetzung"
-// Schätzt Essen auf Fotos bzw. liest Polar-Screenshots mit Claude aus.
+// Schätzt Essen auf Fotos bzw. liest Polar-Screenshots, Nährwerttabellen und Körperwaagen mit Claude aus.
 // Benötigte Secrets (Supabase -> Edge Functions -> Secrets):
 //   ANTHROPIC_API_KEY  = dein Schlüssel von console.anthropic.com
 //   ALLOWED_EMAILS     = E-Mail-Adressen, die die KI nutzen dürfen (mit Komma getrennt)
@@ -87,6 +87,26 @@ const LABEL_SCHEMA = {
   },
 }
 
+const BODY_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['gewicht_kg', 'koerperfett_prozent', 'fettmasse_kg', 'datum', 'hinweis'],
+  properties: {
+    gewicht_kg: { ...num, description: 'Angezeigtes Körpergewicht in kg mit allen Nachkommastellen, null wenn nicht lesbar' },
+    koerperfett_prozent: { ...num, description: 'Angezeigter Körperfettanteil in Prozent, null wenn keine Prozentangabe zu sehen ist' },
+    fettmasse_kg: { ...num, description: 'Angezeigte Körperfettmasse in kg, null wenn nicht zu sehen' },
+    datum: { ...str, description: 'Datum der Messung als JJJJ-MM-TT, nur wenn es mit Tag, Monat und Jahr sichtbar ist, sonst null' },
+    hinweis: { type: 'string', description: 'Ein kurzer Satz auf Deutsch, z. B. welcher Wert unleserlich ist. Leer, wenn nichts.' },
+  },
+}
+
+const BODY_PROMPT = `Das Bild ist ein Screenshot aus der App einer Körperwaage oder ein Foto vom Display einer Personenwaage. Lies die Messwerte ab. Schätze und berechne nichts.
+- Übernimm jede Zahl Ziffer für Ziffer mit allen Nachkommastellen. Punkt und Komma sind beide Dezimaltrennzeichen.
+- gewicht_kg ist das gesamte Körpergewicht ("Gewicht"), nicht Muskelmasse, Magermasse, Zielgewicht oder eine Veränderung.
+- koerperfett_prozent ist der Fettanteil in Prozent ("Körperfett", "Fettmasse 15.8%"). Verwechsle ihn nicht mit Körperwasser, Protein, viszeralem Fett oder BMI. Steht die Fettmasse nur in kg da, trage sie in fettmasse_kg ein und lass koerperfett_prozent auf null.
+- Nur kg-Werte übernehmen. Zeigt die Waage eine andere Einheit (lb, st), setze gewicht_kg auf null und sage es im Hinweis.
+- Felder, die nicht sichtbar oder unleserlich sind, setze auf null. Erfinde keine Werte.`
+
 const LABEL_PROMPT = `Auf dem Foto ist eine Verpackung mit einer Nährwerttabelle. Lies die gedruckten Werte ab. Schätze und berechne nichts.
 - Nimm die Spalte "pro 100 g" bzw. "pro 100 ml". Nur wenn es sie nicht gibt, nimm die Portionsspalte mit ihrer Menge.
 - Übernimm jede Zahl genau so, wie sie gedruckt ist, mit Nachkommastellen. Bei "< 0,5 g" nimm 0.5.
@@ -121,6 +141,7 @@ const MODES: Record<string, { schema: unknown; prompt: string }> = {
   essen: { schema: FOOD_SCHEMA, prompt: FOOD_PROMPT },
   sport: { schema: SPORT_SCHEMA, prompt: SPORT_PROMPT },
   naehrwerte: { schema: LABEL_SCHEMA, prompt: LABEL_PROMPT },
+  koerper: { schema: BODY_SCHEMA, prompt: BODY_PROMPT },
 }
 
 Deno.serve(async (req) => {
