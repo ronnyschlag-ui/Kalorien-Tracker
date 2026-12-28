@@ -4,11 +4,11 @@ import { estimateFood, type AiFoodItem } from '../lib/ai'
 import { itemFromFood } from '../lib/calc'
 import { estimateFiber } from '../lib/fiber'
 import { fmt, num } from '../lib/format'
-import { amountFor, matchFood, parseFoodText } from '../lib/voice'
+import { matchFood, parseFoodText } from '../lib/voice'
 import { MEALS, type TemplateItem } from '../types'
 import Modal from './Modal'
 import { searchFoods } from '../lib/foodSearch'
-import { rollAlternatives, tareFor } from '../lib/scale'
+import { rollAlternatives, tareFor, totalGrams } from '../lib/scale'
 import { parseShare, shareFromText, SHARE_PRESETS } from '../lib/share'
 import { DD_GROUPS, DD_ITEMS, ddCountFromCart, ddItem, ddPortions, matchDD, type DDItem } from '../lib/deananddavid'
 
@@ -21,9 +21,13 @@ interface Row {
   dd: number | null
   candidates: string[]
   amount: string
+  /** true = Menge ist in Gramm eingegeben, obwohl die Auswahl in Stück rechnet */
+  inGrams: boolean
   on: boolean
   q: string
 }
+
+const toText = (n: number) => String(n).replace('.', ',')
 
 export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { file: File; date: string; meal: string; onClose: () => void }) {
   const d = useData()
@@ -52,7 +56,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
         if (anteil) setShareText(SHARE_PRESETS.find((p) => Math.abs(p.value - anteil) < 0.01)?.label ?? String(Math.round(anteil * 100)) + ' %')
         const rs: Row[] = r.items.map((ai, i) => {
           const m = matchFood({ text: ai.name, amount: ai.menge, unit: ai.einheit === 'Stück' ? 'stk' : ai.einheit, unitWord: null, query: parseFoodText(ai.name)[0]?.query ?? ai.name.toLowerCase(), size: null }, d.foods)
-          return { key: i, ai, choice: 'ai', dd: matchDD(ai.name), candidates: [...new Set([...rollAlternatives(ai.name, d.foods), ...m.candidates.slice(0, 5).map((c) => c.id)])], amount: String(ai.menge).replace('.', ','), on: true, q: '' }
+          const candidates = [...new Set([...rollAlternatives(ai.name, d.foods), ...m.candidates.slice(0, 5).map((c) => c.id)])]
+          const gewicht_g = totalGrams(ai, byId.get(candidates[0]))
+          return { key: i, ai: { ...ai, gewicht_g }, choice: 'ai', dd: matchDD(ai.name), candidates, amount: toText(ai.menge), inGrams: false, on: true, q: '' }
         })
         // Dean & David nur bei eindeutigem Hinweis automatisch (Warenkorb-Screenshot der D&D-App).
         // Gleiche Zutaten gibt es auch an anderen Salatbars, daher sonst nur per Knopf.
@@ -77,27 +83,48 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [file])
 
+  /** Rechnet die Auswahl dieser Zeile in Stück? */
+  function inPieces(r: Row, choice = r.choice): boolean {
+    if (choice.startsWith('dd:')) return false
+    return choice === 'ai' ? r.ai.einheit === 'Stück' : byId.get(choice)?.unit === 'stk'
+  }
+  /** Gewicht eines Stücks; null = nicht bekannt */
+  function pieceGrams(r: Row, choice = r.choice): number | null {
+    if (choice === 'ai') return r.ai.gewicht_g && r.ai.menge > 0 ? r.ai.gewicht_g / r.ai.menge : null
+    return byId.get(choice)?.grams || null
+  }
+  /** Menge in der Einheit der Auswahl: eingegebene Gramm werden bei Stück umgerechnet */
+  function amountOf(r: Row): number {
+    const a = num(r.amount) ?? 0
+    if (!r.inGrams) return a
+    const g = pieceGrams(r)
+    return g ? Math.round((a / g) * 1000) / 1000 : a
+  }
   /** Gramm einer Zeile (für die Gewichtsverteilung); null = nicht in Gramm */
   function gramsOf(r: Row): number | null {
     const a = num(r.amount) ?? 0
     if (r.choice.startsWith('dd:')) return a * DD_ITEMS[Number(r.choice.slice(3))].grams
-    if (r.choice === 'ai') return r.ai.einheit === 'Stück' ? null : a
-    const f = byId.get(r.choice)
-    if (!f) return null
-    return f.unit === 'g' ? a : f.grams ? a * f.grams : null
+    if (!inPieces(r) || r.inGrams) return a
+    const g = pieceGrams(r)
+    return g ? a * g : null
   }
-  /** Ist die Menge dieser Zeile frei in Gramm verteilbar? (D&D-Portionen und Stück bleiben fest) */
-  const scalable = (r: Row) => r.on && !r.choice.startsWith('dd:') && (r.choice === 'ai' ? r.ai.einheit !== 'Stück' : byId.get(r.choice)?.unit === 'g')
+  /** Zeilen, auf die das Gewicht verteilt wird. D&D-Portionen und Stück bleiben fest, außer es liegen nur Stücke auf der Waage */
+  function scalableRows(rs: Row[]): Set<number> {
+    const on = rs.filter((r) => r.on)
+    const loose = on.filter((r) => !r.choice.startsWith('dd:') && !inPieces(r))
+    const pieces = on.every((r) => inPieces(r)) ? on.filter((r) => pieceGrams(r)) : []
+    return new Set((loose.length ? loose : pieces).map((r) => r.key))
+  }
 
   /** Nettogewicht anteilig auf die Zutaten verteilen (Verhältnis der KI-Schätzung bleibt) */
   function distribute(rs: Row[], net: number): Row[] {
-    const fixed = rs.filter((r) => r.on && !scalable(r)).reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
-    const sc = rs.filter(scalable)
-    const sum = sc.reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
+    const sc = scalableRows(rs)
+    const sum = rs.filter((r) => sc.has(r.key)).reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
+    const fixed = rs.filter((r) => r.on && !sc.has(r.key)).reduce((s, r) => s + (gramsOf(r) ?? 0), 0)
     const rest = net - fixed
     if (!(sum > 0) || !(rest > 0)) return rs
     const k = rest / sum
-    return rs.map((r) => (scalable(r) ? { ...r, amount: String(Math.max(1, Math.round((num(r.amount) ?? 0) * k))) } : r))
+    return rs.map((r) => (sc.has(r.key) ? { ...r, amount: String(Math.max(1, Math.round((gramsOf(r) ?? 0) * k))), inGrams: inPieces(r) } : r))
   }
 
   const netWeight = Math.max(0, (num(weight) ?? 0) - (num(tare) ?? 0))
@@ -107,13 +134,13 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
 
   /** Eintrag einer Zeile; die Menge wird mit dem gegessenen Anteil multipliziert */
   function itemOf(r: Row): TemplateItem | null {
-    const a = (num(r.amount) ?? 0) * share
+    const a = amountOf(r) * share
     if (a <= 0) return null
     if (r.choice.startsWith('dd:')) return ddItem(DD_ITEMS[Number(r.choice.slice(3))], a, d.foods)
     if (r.choice === 'ai') {
       const f = r.ai.menge > 0 ? a / r.ai.menge : 1
       const k = (v: number) => Math.round(v * f * 10) / 10
-      const unitLabel = r.ai.einheit === 'Stück' ? `${fmt(a, a % 1 ? 1 : 0)} Stk.` : `${fmt(a)} ${r.ai.einheit}`
+      const unitLabel = r.inGrams ? `${fmt((num(r.amount) ?? 0) * share)} g` : r.ai.einheit === 'Stück' ? `${fmt(a, a % 1 ? 1 : 0)} Stk.` : `${fmt(a)} ${r.ai.einheit}`
       return { food_id: null, name: `${r.ai.name} (${unitLabel}, KI)`, unit: 'frei', amount: 1, kcal: Math.round(r.ai.kcal * f), protein: k(r.ai.eiweiss_g), carbs: k(r.ai.kohlenhydrate_g), fat: k(r.ai.fett_g), fiber: r.ai.ballaststoffe_g != null ? k(r.ai.ballaststoffe_g) : r.ai.einheit !== 'Stück' ? estimateFiber(r.ai.name, a) : null }
     }
     const food = byId.get(r.choice)
@@ -124,14 +151,26 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
     if (choice.startsWith('dd:')) {
       const it = DD_ITEMS[Number(choice.slice(3))]
       const n = ddCountFromCart(it, r.ai.anzahl, r.ai.preis_eur) ?? ddPortions(it, r.ai.menge, r.ai.einheit)
-      return update(r.key, { choice, amount: String(n).replace('.', ',') })
+      return update(r.key, { choice, amount: toText(n), inGrams: false })
     }
-    // Aktuelles (z. B. gewogenes) Gewicht beim Wechsel der Auswahl behalten
-    const amount = r.ai.einheit === 'Stück' || r.choice.startsWith('dd:') ? r.ai.menge : Math.round(gramsOf(r) || r.ai.menge)
-    if (choice === 'ai') return update(r.key, { choice, amount: String(amount).replace('.', ',') })
-    const f = byId.get(choice)!
-    const amt = amountFor({ text: '', amount, unit: r.ai.einheit === 'Stück' ? 'stk' : r.ai.einheit, unitWord: null, query: '', size: null }, f)
-    update(r.key, { choice, amount: String(amt).replace('.', ',') })
+    // Eingegebenes bzw. gewogenes Gewicht beim Wechsel der Auswahl behalten
+    const pieces = inPieces(r, choice)
+    const weighed = !r.choice.startsWith('dd:') && (r.inGrams || !inPieces(r))
+    if (pieces) {
+      if (weighed && pieceGrams(r, choice)) return update(r.key, { choice, amount: toText(Math.round(gramsOf(r) ?? 0)), inGrams: true })
+      return update(r.key, { choice, amount: inPieces(r) && !r.inGrams ? r.amount : toText(r.ai.einheit === 'Stück' ? r.ai.menge : 1), inGrams: false })
+    }
+    const grams = r.choice.startsWith('dd:') ? null : gramsOf(r)
+    const fallback = r.ai.einheit === 'Stück' ? (r.ai.gewicht_g ?? r.ai.menge * 100) : r.ai.menge
+    update(r.key, { choice, amount: toText(Math.round(grams || fallback)), inGrams: false })
+  }
+
+  /** Zwischen Stück und Gramm umschalten; die Menge wird umgerechnet */
+  function setInGrams(r: Row, inGrams: boolean) {
+    const g = pieceGrams(r)
+    if (!g || inGrams === r.inGrams) return
+    const amount = inGrams ? Math.round(gramsOf(r) ?? 0) : Math.round(amountOf(r) * 100) / 100
+    update(r.key, { inGrams, amount: toText(amount) })
   }
 
   function pickFromSearch(r: Row, id: string) {
@@ -143,7 +182,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
   /** kcal der KI-Schätzung direkt überschreiben (bezogen auf die aktuelle Menge) */
   function setAiKcal(r: Row, v: string) {
     const k = num(v)
-    const a = (num(r.amount) ?? 0) * share
+    const a = amountOf(r) * share
     if (k === null || k < 0 || a <= 0) return
     const f = r.ai.menge / a
     update(r.key, { ai: { ...r.ai, kcal: k * f } })
@@ -159,6 +198,7 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       dd: i,
       candidates: [],
       amount: '1',
+      inGrams: false,
       on: true,
       q: '',
     }
@@ -177,9 +217,9 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
       if (on) {
         const it = DD_ITEMS[r.dd]
         const n = ddCountFromCart(it, r.ai.anzahl, r.ai.preis_eur) ?? ddPortions(it, r.ai.menge, r.ai.einheit)
-        return { ...r, choice: `dd:${r.dd}`, amount: String(n).replace('.', ',') }
+        return { ...r, choice: `dd:${r.dd}`, amount: toText(n), inGrams: false }
       }
-      return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: String(r.ai.menge).replace('.', ',') } : r
+      return r.choice.startsWith('dd:') ? { ...r, choice: 'ai', amount: toText(r.ai.menge), inGrams: false } : r
     })
     // Blattsalatmix ist in jeder Bowl enthalten
     const salad = DD_ITEMS.findIndex((x) => x.name === 'Blattsalatmix')
@@ -267,13 +307,24 @@ export default function PhotoFoodDialog({ file, date, meal: m0, onClose }: { fil
                 </div>
               )}
               <div className="row">
-                <label className="grow small">Menge ({r.choice.startsWith('dd:') ? `Portionen à ${DD_ITEMS[Number(r.choice.slice(3))].grams} g` : f ? (f.unit === 'g' ? 'Gramm' : 'Stück') : r.ai.einheit === 'Stück' ? 'Stück' : r.ai.einheit})</label>
+                <label className="grow small">Menge ({r.choice.startsWith('dd:') ? `Portionen à ${DD_ITEMS[Number(r.choice.slice(3))].grams} g` : f ? (f.unit === 'g' || r.inGrams ? 'Gramm' : 'Stück') : r.ai.einheit === 'Stück' ? (r.inGrams ? 'Gramm' : 'Stück') : r.ai.einheit})</label>
                 <input inputMode="decimal" className="w120" value={r.amount} onChange={(e) => update(r.key, { amount: e.target.value })} />
               </div>
+              {inPieces(r) && pieceGrams(r) && (
+                <div className="chips">
+                  <button className={'chip' + (r.inGrams ? '' : ' on')} onClick={() => setInGrams(r, false)}>
+                    Stück
+                  </button>
+                  <button className={'chip' + (r.inGrams ? ' on' : '')} onClick={() => setInGrams(r, true)}>
+                    ⚖️ Gramm (gesamt)
+                  </button>
+                  {r.inGrams && it && <span className="muted small">{fmt((it.kcal / ((num(r.amount) ?? 0) * share)) * 100)} kcal pro 100 g</span>}
+                </div>
+              )}
               {r.choice === 'ai' && it && (
                 <div className="row">
                   <label className="grow small">kcal gesamt (änderbar)</label>
-                  <input key={r.amount} inputMode="decimal" className="w120" defaultValue={String(it.kcal)} onBlur={(e) => setAiKcal(r, e.target.value)} />
+                  <input key={r.amount + r.inGrams} inputMode="decimal" className="w120" defaultValue={String(it.kcal)} onBlur={(e) => setAiKcal(r, e.target.value)} />
                 </div>
               )}
             </div>

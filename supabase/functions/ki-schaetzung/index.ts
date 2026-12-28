@@ -31,11 +31,12 @@ const FOOD_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['name', 'menge', 'einheit', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'sicherheit', 'anzahl', 'preis_eur'],
+        required: ['name', 'menge', 'einheit', 'gewicht_g', 'kcal', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'sicherheit', 'anzahl', 'preis_eur'],
         properties: {
           name: { type: 'string', description: 'Kurzer deutscher Name, z. B. "Schnitzel paniert" oder "Pommes frites"' },
           menge: { type: 'number', description: 'Geschätzte Menge in der angegebenen Einheit' },
           einheit: { type: 'string', enum: ['g', 'ml', 'Stück'] },
+          gewicht_g: { ...num, description: 'Nur bei einheit "Stück": geschätztes Gesamtgewicht aller Stücke zusammen in Gramm, sonst null' },
           kcal: { type: 'number', description: 'Kalorien für die gesamte geschätzte Menge' },
           eiweiss_g: { type: 'number' },
           kohlenhydrate_g: { type: 'number' },
@@ -99,7 +100,7 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 - Steht eine Nährwerttabelle oder Kalorienangabe auf dem Bild, nutze diese Werte und setze sicherheit auf "hoch".
 - Gib kcal und Makros für die geschätzte Menge an, nicht pro 100 g.
 - Bei einem Screenshot einer Bestellung oder eines Warenkorbs: jede Position einzeln, mit Anzahl (z. B. "2x") und Preis bzw. Aufpreis in Euro, genau wie angezeigt. Ist eine Position teurer als üblich, könnte sie mehrfach bestellt sein; die Anzahl dann nur eintragen, wenn sie sichtbar ist.
-- Brot und Brötchen: Bestimme die Sorte nach Krustenfarbe und Belag, nicht nach der Form. Dunkle, rotbraune Kruste, oft mit Mehl, Schrot oder Flocken bestreut = "Roggenbrötchen". Viele sichtbare Körner = "Körnerbrötchen". Glänzend braun mit Salz = "Laugenbrötchen". "Kaisersemmel" nur bei heller, goldgelber Kruste mit sternförmigem Einschnitt. Nenne im Namen genau eine Sorte, die zum Hinweis passt, und nutze die Nährwerte dieser Sorte (Roggenbrötchen ca. 230 kcal pro 100 g).
+- Brot und Brötchen: Bestimme die Sorte nach Krustenfarbe und Belag, nicht nach der Form. Dunkle, rotbraune Kruste, oft mit Mehl, Schrot oder Flocken bestreut = "Roggenbrötchen". Rundum dicht mit Schrot oder Kleie bedeckt, oft kastenförmig = "Vollkornbrötchen"; ob Dinkel oder Roggen, ist von außen nicht erkennbar, also nicht in den Namen schreiben, sondern im Hinweis nennen. Viele sichtbare Körner = "Körnerbrötchen". Glänzend braun mit Salz = "Laugenbrötchen". "Kaisersemmel" nur bei heller, goldgelber Kruste mit sternförmigem Einschnitt. Nenne im Namen genau eine Sorte, die zum Hinweis passt, und nutze die Nährwerte dieser Sorte (Roggenbrötchen ca. 230 kcal pro 100 g).
 - Ist eine Küchenwaage mit Anzeige zu sehen, lies den Wert Ziffer für Ziffer ab und trage ihn in waage_g ein. Liegt das Essen direkt auf der Waage, ist schale_g 0. Steht eine Schale oder ein Teller darauf, schätze deren Gewicht in schale_g (Pappschale ca. 20 g, Teller ca. 400 g), oder 0, wenn der Wert zeigt, dass tariert wurde. Die Mengen aller Komponenten müssen zusammen waage_g minus schale_g ergeben.
 - Bei einer (handgeschriebenen) Zutatenliste oder einem Rezept: jede Zutat einzeln mit der GANZEN angegebenen Menge. Stehen dort Kalorien pro 100 g, nutze genau diese Werte (sicherheit "hoch").
 - Steht ein Vermerk wie "davon 2/3 rechnen", "nur die Hälfte" oder "1 von 4 Portionen", trage den Anteil als Dezimalzahl in anteil ein (2/3 = 0.667). Die Mengen der Zutaten NICHT selbst kürzen, das macht die App. Ohne Vermerk ist anteil null.

@@ -25749,5 +25749,27 @@
 "carbs": 0.0,
 "fat": 5.0,
 "fiber": 0.0
+},
+{
+"category": "Brot & Backwaren",
+"name": "Vollkorn-Dinkelbrötchen",
+"unit": "g",
+"grams": 100,
+"kcal": 245,
+"protein": 9.5,
+"carbs": 41.0,
+"fat": 3.0,
+"fiber": 7.0
+},
+{
+"category": "Brot & Backwaren",
+"name": "Vollkorn-Dinkelbrötchen (1 Stück, 80 g)",
+"unit": "stk",
+"grams": 80,
+"kcal": 196,
+"protein": 7.6,
+"carbs": 32.8,
+"fat": 2.4,
+"fiber": 5.6
 }
 ]

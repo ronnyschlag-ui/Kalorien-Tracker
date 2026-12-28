@@ -4,6 +4,8 @@ export interface AiFoodItem {
   name: string
   menge: number
   einheit: 'g' | 'ml' | 'Stück'
+  /** Nur bei Stück: geschätztes Gesamtgewicht aller Stücke (erst ab neuer Version der KI-Funktion) */
+  gewicht_g?: number | null
   kcal: number
   eiweiss_g: number
   kohlenhydrate_g: number
