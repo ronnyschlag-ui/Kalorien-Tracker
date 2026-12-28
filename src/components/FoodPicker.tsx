@@ -4,15 +4,17 @@ import { entryValues, itemFromFood } from '../lib/calc'
 import { fmt, num, uid } from '../lib/format'
 import { productToFood, searchProducts, type OffProduct } from '../lib/openfoodfacts'
 import { searchFoods } from '../lib/foodSearch'
+import { newOwnFood, resolveOwnFood, type OwnFood } from '../lib/ownFood'
 import type { Food, MealTemplate } from '../types'
+import OwnFoodFields from './OwnFoodFields'
 
 export default function FoodPicker({ date, meal }: { date: string; meal: string }) {
   const d = useData()
   const [q, setQ] = useState('')
   const [sel, setSel] = useState<Food | null>(null)
   const [amount, setAmount] = useState('')
-  const [free, setFree] = useState(false)
-  const [freeKcal, setFreeKcal] = useState('')
+  /** Lebensmittel, das nicht in der Datenbank ist */
+  const [own, setOwn] = useState<OwnFood | null>(null)
   const [tab, setTab] = useState<'fav' | 'vorlagen' | 'zuletzt'>('fav')
   const favIds = d.settingsData.favorites ?? []
   const templates = d.settingsData.templates ?? []
@@ -62,15 +64,14 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
     setSel(f)
     setAmount(f.unit === 'g' ? '100' : '1')
     setQ('')
-    setFree(false)
+    setOwn(null)
   }
 
   function reset() {
     setSel(null)
     setAmount('')
     setQ('')
-    setFree(false)
-    setFreeKcal('')
+    setOwn(null)
   }
 
   async function add() {
@@ -78,10 +79,14 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
       const a = num(amount) ?? 0
       if (a <= 0) return
       await d.addItems(date, meal, [itemFromFood(sel, a)])
-    } else if (free) {
-      const k = num(freeKcal)
-      if (!q.trim() || k === null) return
-      await d.addItems(date, meal, [{ food_id: null, name: q.trim(), unit: 'frei', amount: 1, kcal: Math.round(k) }])
+    } else if (own) {
+      const r = resolveOwnFood(own, d.foods)
+      if (!r) {
+        d.showToast('Bitte Name, Kalorien und Menge eintragen.')
+        return
+      }
+      if (r.newFood) await d.save('foods', [r.newFood])
+      await d.addItems(date, meal, [r.item])
     }
     d.showToast(`Eingetragen in ${meal} ✓`)
     reset()
@@ -93,24 +98,24 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
   }
 
   const a = num(amount) ?? 0
-  const preview = sel ? entryValues(sel, a) : null
+  const preview = sel ? entryValues(sel, a) : own ? (resolveOwnFood(own, d.foods)?.item ?? null) : null
   const isFav = sel ? favIds.includes(sel.id) : false
 
   return (
     <div className="picker">
-      {!sel && (
+      {!sel && !own && (
         <>
           <input
             className="search"
             placeholder="🔍 Lebensmittel suchen …"
             value={q}
-            onChange={(e) => {
-              setQ(e.target.value)
-              setFree(false)
-            }}
+            onChange={(e) => setQ(e.target.value)}
           />
           {!q && (
             <>
+              <button className="btn full" onClick={() => setOwn(newOwnFood(''))}>
+                ➕ Neues Lebensmittel anlegen
+              </button>
               <div className="subtabs">
                 <button className={tab === 'fav' ? 'on' : ''} onClick={() => setTab('fav')}>
                   ⭐ Favoriten
@@ -156,7 +161,7 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
               </div>
             </>
           )}
-          {q && !free && (
+          {q && (
             <div className="results">
               {results.map((f) => (
                 <button key={f.id} className="result" onClick={() => choose(f)}>
@@ -193,18 +198,18 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
                   ))}
                 </>
               )}
-              <button className="result free" onClick={() => setFree(true)}>
-                ➕ „{q}“ ohne Datenbank mit eigenen Kalorien eintragen
+              <button className="result free" onClick={() => setOwn(newOwnFood(q.trim()))}>
+                ➕ „{q}“ selbst anlegen (kcal pro 100 g oder pro Stück)
               </button>
             </div>
           )}
         </>
       )}
 
-      {(sel || free) && (
+      {(sel || own) && (
         <div className="picked stack">
           <div className="row-between">
-            <b>{sel ? sel.name : q}</b>
+            <b>{sel ? sel.name : 'Eigenes Lebensmittel'}</b>
             <span>
               {sel && (
                 <button className="icon-btn" onClick={() => d.toggleFavorite(sel.id)} aria-label="Favorit" title="Favorit">
@@ -235,10 +240,7 @@ export default function FoodPicker({ date, meal }: { date: string; meal: string 
               </div>
             </>
           ) : (
-            <div className="row">
-              <label className="grow">Kalorien</label>
-              <input inputMode="numeric" className="w120" value={freeKcal} onChange={(e) => setFreeKcal(e.target.value)} autoFocus />
-            </div>
+            own && <OwnFoodFields value={own} onChange={setOwn} />
           )}
           {preview && preview.protein != null && (
             <p className="muted small center-text">

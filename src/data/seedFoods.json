@@ -25727,5 +25727,27 @@
 "carbs": 0.3,
 "fat": 0.8,
 "fiber": 4.7
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Lammlachs gebraten",
+"unit": "g",
+"grams": 100,
+"kcal": 180,
+"protein": 28.0,
+"carbs": 0.0,
+"fat": 7.5,
+"fiber": 0.0
+},
+{
+"category": "Fleisch & Wurst",
+"name": "Lammlachs roh",
+"unit": "g",
+"grams": 100,
+"kcal": 129,
+"protein": 21.0,
+"carbs": 0.0,
+"fat": 5.0,
+"fiber": 0.0
 }
 ]

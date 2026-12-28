@@ -67,6 +67,32 @@ const SPORT_SCHEMA = {
   },
 }
 
+const LABEL_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['gefunden', 'name', 'bezug', 'bezug_menge', 'kcal', 'kj', 'eiweiss_g', 'kohlenhydrate_g', 'fett_g', 'ballaststoffe_g', 'hinweis'],
+  properties: {
+    gefunden: { type: 'boolean', description: 'true nur, wenn auf dem Bild gedruckte Nährwertangaben lesbar sind' },
+    name: { type: 'string', description: 'Produktname laut Packung, leer wenn nicht sichtbar' },
+    bezug: { type: 'string', enum: ['g', 'ml', 'Stück'], description: 'Einheit der abgelesenen Spalte. Stück nur, wenn es keine Gramm- oder ml-Angabe gibt' },
+    bezug_menge: { type: 'number', description: 'Menge, auf die sich die abgelesene Spalte bezieht, z. B. 100 bei "pro 100 g"' },
+    kcal: { ...num, description: 'gedruckter kcal-Wert, null wenn nicht lesbar' },
+    kj: { ...num, description: 'gedruckter kJ-Wert, null wenn nicht lesbar' },
+    eiweiss_g: num,
+    kohlenhydrate_g: num,
+    fett_g: num,
+    ballaststoffe_g: num,
+    hinweis: { type: 'string', description: 'Ein kurzer Satz auf Deutsch, z. B. welcher Wert unleserlich ist. Leer, wenn nichts.' },
+  },
+}
+
+const LABEL_PROMPT = `Auf dem Foto ist eine Verpackung mit einer Nährwerttabelle. Lies die gedruckten Werte ab. Schätze und berechne nichts.
+- Nimm die Spalte "pro 100 g" bzw. "pro 100 ml". Nur wenn es sie nicht gibt, nimm die Portionsspalte mit ihrer Menge.
+- Übernimm jede Zahl genau so, wie sie gedruckt ist, mit Nachkommastellen. Bei "< 0,5 g" nimm 0.5.
+- Ordne jeden Wert der richtigen Zeile zu, auch wenn die Packung gewölbt ist. "davon gesättigte Fettsäuren" ist nicht Fett, "davon Zucker" ist nicht Kohlenhydrate. Verwechsle kJ nicht mit kcal.
+- Fehlt ein Wert oder ist er unleserlich, setze ihn auf null. Erfinde keine Werte aus Erfahrung mit ähnlichen Produkten.
+- Sind keine Nährwertangaben lesbar, setze gefunden auf false und sage im Hinweis kurz, was zu sehen ist.`
+
 const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Essen oder Trinken, eine Verpackung oder eine Nährwerttabelle.
 - Liste jedes erkennbare Lebensmittel bzw. jede Komponente einzeln auf (z. B. Fleisch, Beilage, Soße, Salat getrennt).
 - Schätze die Menge realistisch anhand von Tellergröße, Besteck und typischen Portionen. Sichtbares Öl, Butter und Soßen mit einrechnen.
@@ -82,6 +108,12 @@ const FOOD_PROMPT = `Du hilfst bei einem Kalorien-Tagebuch. Auf dem Foto ist Ess
 const SPORT_PROMPT = `Das Bild ist ein Screenshot einer Trainingseinheit (z. B. Polar Flow, Garmin, Apple Health).
 Lies Sportart, Datum, Dauer, Kalorien, Distanz und Durchschnittspuls genau so ab, wie sie angezeigt werden. Rechne Dauer hh:mm:ss in Minuten um.
 Felder, die nicht sichtbar sind, setze auf null. Erfinde keine Werte.`
+
+const MODES: Record<string, { schema: unknown; prompt: string }> = {
+  essen: { schema: FOOD_SCHEMA, prompt: FOOD_PROMPT },
+  sport: { schema: SPORT_SCHEMA, prompt: SPORT_PROMPT },
+  naehrwerte: { schema: LABEL_SCHEMA, prompt: LABEL_PROMPT },
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -100,7 +132,7 @@ Deno.serve(async (req) => {
     }
 
     const { mode, image, mediaType } = await req.json()
-    if (!image || (mode !== 'essen' && mode !== 'sport')) return json({ error: 'Ungültige Anfrage.' }, 400)
+    if (!image || !(mode in MODES)) return json({ error: 'Ungültige Anfrage.' }, 400)
 
     const client = new Anthropic({ apiKey: Deno.env.get('ANTHROPIC_API_KEY') })
     const params = {
@@ -108,13 +140,13 @@ Deno.serve(async (req) => {
       max_tokens: 8000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      output_config: { effort: 'low', format: { type: 'json_schema', schema: mode === 'essen' ? FOOD_SCHEMA : SPORT_SCHEMA } },
+      output_config: { effort: 'low', format: { type: 'json_schema', schema: MODES[mode].schema } },
       messages: [
         {
           role: 'user',
           content: [
             { type: 'image', source: { type: 'base64', media_type: mediaType || 'image/jpeg', data: image } },
-            { type: 'text', text: mode === 'essen' ? FOOD_PROMPT : SPORT_PROMPT },
+            { type: 'text', text: MODES[mode].prompt },
           ],
         },
       ],
